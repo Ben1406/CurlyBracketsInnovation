@@ -62,8 +62,9 @@ body {
 }
 
 .navbar button {
-    padding: 8px 14px;
-    margin-left: 48px;
+    width: 80px;
+    padding: 8px;
+    margin-left: 24px;
     border: 1px solid rgba(255, 255, 255, 0.6);
     border-radius: 8px;
     background: transparent;
@@ -75,18 +76,6 @@ body {
 .navbar button:hover {
     background: white;
     color: black;
-}
-
-.title1 {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 12px;
-    margin-bottom: 12px;
-    font-size: 1.4em;
-    font-weight: 600;
-    height: 32px;
-    background-color: rgba(255, 255, 255, 0.1);
 }
 
 .lions-logo {
@@ -110,7 +99,7 @@ body {
     pointer-events: all;
 }
 
-.login-box {
+.modal-login-body {
     width: 320px;
     padding: 28px;
     backdrop-filter: blur(25px);
@@ -124,7 +113,7 @@ body {
     opacity: 0;
 }
 
-.modal-login.active .login-box {
+.modal-login.active .modal-login-body {
     transform: scale(1) translateY(0);
     opacity: 1;
 }
@@ -137,14 +126,15 @@ body {
     font-size: 20px;
 }
 
-.login-box h2 {
+.modal-login-body h2 {
+    width: 100%;
     text-align: center;
     margin-bottom: 20px;
 }
 
-.login-box input {
-    width: 100%;
-    padding: 11px 11px 11px 11px;
+.modal-login-body input {
+    width: 298px;
+    padding: 11px;
     margin-bottom: 12px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     background: rgba(255, 255, 255, 0.2);
@@ -153,11 +143,11 @@ body {
     transition: 0.2s;
 }
 
-.login-box input::placeholder {
+.modal-login-body input::placeholder {
     color: rgba(255, 255, 255, 0.7);
 }
 
-.login-box input::focus {
+.modal-login-body input::focus {
     border-color: #ffd54f;
     background: rgba(255, 255, 255, 0.3);
 }

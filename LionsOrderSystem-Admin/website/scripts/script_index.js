@@ -20,6 +20,11 @@ function openLogin()
     sessionStorage.removeItem("login");
 
     const modalLogin = document.getElementById("modal-login");
+    const user = document.getElementById("user");
+    user.value = "";
+    const pass = document.getElementById("pass");
+    pass.value = "";
+
     modalLogin.classList.add("active");
     showUsername();
 }
@@ -43,8 +48,10 @@ async function userLogin()
 
     const bruger = {
         initialer: user.value,
-        navn: "admin",
-        adgangskode: pass.value
+        navn: "",
+        mail: "",
+        adgangskode: pass.value,
+        ordrebesked: false
     };
 
     await fetch(getFetchPrefix() + '/api/Users/ValidateUser', {
@@ -93,12 +100,14 @@ function checkIfUserIsLoggedIn()
 
 function showUsername()
 {
-    const usernameElement = document.getElementById("user-name");
-    const login = JSON.parse(sessionStorage.getItem("login")) || [];
-    if (login.length > 0 && login[0].navn.length > 0)
+    const loginButton = document.getElementById("user-login");
+    const loginUser = JSON.parse(sessionStorage.getItem("login")) || [];
+    if (loginUser.length > 0 && loginUser[0].navn.length > 0)
     {
-        usernameElement.textContent = login[0].navn;
+        loginButton.textContent = loginUser[0].initialer;
+        console.log("Logged in as: " + loginUser[0].initialer);
     } else {
-        usernameElement.textContent = "";
+        loginButton.textContent = "Login";
+        console.log("Logged out");
     }
 }

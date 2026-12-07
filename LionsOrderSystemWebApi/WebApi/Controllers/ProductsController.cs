@@ -1,6 +1,6 @@
-using WebApi.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using WebApi.Data;
 
 namespace WebApi.Controllers;
 
@@ -20,8 +20,16 @@ public class ProductsController : ControllerBase
     {
         try
         {
-            var produkter = _dbContext.Produkter.Where(p => p.gruppenavn == gruppenavn).OrderBy(p => p.id).ToList();
-            return await Task.FromResult(Ok(produkter));
+            if (gruppenavn == "Alle")
+            {
+                var produkter = _dbContext.Produkter.OrderBy(p => p.id).ToList();
+                return await Task.FromResult(Ok(produkter));
+            }
+            else
+            {
+                var produkter = _dbContext.Produkter.Where(p => p.gruppenavn == gruppenavn).OrderBy(p => p.id).ToList();
+                return await Task.FromResult(Ok(produkter));
+            }
         }
         catch (Exception ex)
         {
@@ -37,13 +45,86 @@ public class ProductsController : ControllerBase
         {
             var produkt = _dbContext.Produkter.FirstOrDefault(p => p.id == id);
 
-            if (produkt is null) return NotFound("Produkt med id blev ikke fundet.");
+            if (produkt is null) return NotFound("");
             return await Task.FromResult(Ok(produkt));
         }
         catch (Exception ex)
         {
             Log.Write($"Fejlede under GetProductById: {ex}");
             return NotFound("Fejlede under GetProductById");
+        }
+    }
+
+    [HttpPost("ModifyProduct")]
+    public async Task<ActionResult<bool>> ModifyProduct(Produkter produkt)
+    {
+        try
+        {
+            var dbProdukt = _dbContext.Produkter.FirstOrDefault(p => p.id == produkt.id);
+            if (dbProdukt is null || dbProdukt.id != produkt.id)
+            {
+                return await Task.FromResult(Ok(false));
+            }
+
+            dbProdukt.aktiv = produkt.aktiv;
+            dbProdukt.udsolgt = produkt.udsolgt;
+            dbProdukt.ikkefrigivet = produkt.ikkefrigivet;
+            dbProdukt.gruppenavn = produkt.gruppenavn;
+            dbProdukt.billedenavn = produkt.billedenavn;
+            dbProdukt.beskrivelse = produkt.beskrivelse;
+            dbProdukt.beskrivelse2 = produkt.beskrivelse2;
+            dbProdukt.normalprisperstyk = produkt.normalprisperstyk;
+            dbProdukt.tilbudsprisperstyk = produkt.tilbudsprisperstyk;
+            dbProdukt.tilbudminstyk = produkt.tilbudminstyk;
+            dbProdukt.vægtperstyk = produkt.vægtperstyk;
+
+            await _dbContext.SaveChangesAsync();
+
+            return await Task.FromResult(Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under ModifyProduct: {ex}");
+            return NotFound("Fejlede under ModifyProduct");
+        }
+    }
+
+    [HttpPost("CreateProduct")]
+    public async Task<ActionResult<bool>> CreateProduct(Produkter produkt)
+    {
+        try
+        {
+            var dbProdukt = _dbContext.Produkter.FirstOrDefault(p => p.id == produkt.id);
+            if (dbProdukt is not null && dbProdukt.id == produkt.id)
+            {
+                return await Task.FromResult(Ok(false));
+            }
+
+            var nytProdukt = new Produkter
+            {
+                id = produkt.id,
+                aktiv = produkt.aktiv,
+                udsolgt = produkt.udsolgt,
+                ikkefrigivet = produkt.ikkefrigivet,
+                gruppenavn = produkt.gruppenavn,
+                billedenavn = produkt.billedenavn,
+                beskrivelse = produkt.beskrivelse,
+                beskrivelse2 = produkt.beskrivelse2,
+                normalprisperstyk = produkt.normalprisperstyk,
+                tilbudsprisperstyk = produkt.tilbudsprisperstyk,
+                tilbudminstyk = produkt.tilbudminstyk,
+                vægtperstyk = produkt.vægtperstyk
+            };
+
+            _dbContext.Produkter.Add(nytProdukt);
+            await _dbContext.SaveChangesAsync();
+
+            return await Task.FromResult(Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under CreateProduct: {ex}");
+            return NotFound("Fejlede under CreateProduct");
         }
     }
 }

@@ -1,0 +1,90 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lions Club Vinderup</title>
+    <link rel="stylesheet" href="website\styles\style_produkt.css">
+    <script type="text/javascript" src="website\scripts\script_produkt.js" defer></script>
+</head>
+<body onload="pageLoaded()">
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="produkter.html">Produkter</a></li>
+            <li><a href="adresser.html">Adresser</a></li>
+            <li><a href="ordrer.html">Ordrer</a></li>
+            <li><a href="leveringsplan.html">Leveringsplan</a></li>
+        </ul>
+        <button id="user-login" onclick="openLogin()">Login</button>
+        <label class="user-name" id="user-name"></label>
+    </nav>
+
+    <div class="title1">
+        <p id="title1">PRODUKT</p>
+    </div>
+
+    <div class="product-form" id="product-form">
+        <div>
+            <span id="label-field">Id</span>
+            <input id="input-field" class="prod-id" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Aktiv</span>
+            <input id="input-field" class="prod-aktiv" type="checkbox" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Udsolgt</span>
+            <input id="input-field" class="prod-udsolgt" type="checkbox" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Ikke Frigivet</span>
+            <input id="input-field" class="prod-ikkefrigivet" type="checkbox" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Gruppe navn</span>
+            <input id="input-field" class="prod-gruppenavn" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Billede navn</span>
+            <input id="input-field" class="prod-billedenavn" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Beskrivelse</span>
+            <input id="input-field" class="prod-beskrivelse" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Beskrivelse 2</span>
+            <input id="input-field" class="prod-beskrivelse2" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Normalpris pr. styk (kr)</span>
+            <input id="input-field" class="prod-normalprisperstyk" type="number" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Tilbudspris pr. styk (kr)</span>
+            <input id="input-field" class="prod-tilbudsprisperstyk" type="number" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Tilbud mindste styk (stk)</span>
+            <input id="input-field" class="prod-tilbudminstyk" type="number" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Vægt pr. styk (gram)</span>
+            <input id="input-field" class="prod-vægtperstyk" type="number" value=""></input>
+        </div>
+            <span id="label-field"></span>
+            <button id="button-field" class="save-button" onclick="saveProduct()">Gem</button>
+        </div>
+    </div>
+
+    <div class="modal-login" id="modal-login">
+        <div class="modal-login-body">
+            <span class="modal-close" id="modal-close" onclick="closeLogin()">&times;</span>
+            <h2>Login</h2>
+            <input id="user" type="text" placeholder="Initialer"></input>
+            <input id="pass" type="password" placeholder="Adgangskode"></input>
+            <button type="submit" class="login-button" id="login-button" onclick="userLogin()">Login</button>
+        </div>
+    </div>
+</body>
+</html>

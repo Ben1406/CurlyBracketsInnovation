@@ -12,5 +12,7 @@ public class Brugere
     public required string initialer { get; set; } = null!;
 
     public required string navn { get; set; } = null!;
+    public required string mail { get; set; } = null!;
     public required string adgangskode { get; set; } = null!;
+    public required bool ordrebesked { get; set; }
 }
