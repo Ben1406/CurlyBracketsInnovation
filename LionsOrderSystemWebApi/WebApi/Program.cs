@@ -38,7 +38,7 @@ if (app.Environment.IsDevelopment())
 if (app.Environment.IsProduction())
 {
     app.UseCors(options => options
-    .WithOrigins("https://lcvinderup.dk")
+    .WithOrigins("https://lcvinderup.dk", "https://admin.lcvinderup.dk")
     .AllowAnyHeader()
     .AllowAnyMethod());
 }

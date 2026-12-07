@@ -8,7 +8,7 @@ function pageLoaded() {
 
 function getFetchPrefix()
 {
-    var prefix = "";
+    var prefix = "https://lcvinderup.dk";
     if (window.location.hostname == "127.0.0.1")
     {
         prefix = "https://localhost:44373";

@@ -8,7 +8,7 @@ function pageLoaded() {
 
 function getFetchPrefix()
 {
-    var prefix = "";
+    var prefix = "https://lcvinderup.dk";
     if (window.location.hostname == "127.0.0.1")
     {
         prefix = "https://localhost:44373";
@@ -58,7 +58,7 @@ async function userLogin()
         ordrebesked: false
     };
 
-    await fetch(getFetchPrefix() + '/api/Users/ValidateUser', {
+    await fetch( '/api/Users/ValidateUser', {
         method: "POST",
         body: JSON.stringify(bruger),
         headers: {
