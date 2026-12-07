@@ -36,7 +36,7 @@ function closeLogin()
     const modalLogin = document.getElementById("modal-login");
     modalLogin.classList.remove("active");
     showUsername();
-    displayProducts();
+    displayAddresses();
 }
 
 async function userLogin()
@@ -119,13 +119,13 @@ function showUsername()
 async function displayProducts()
 {
     const tableHeader = document.getElementById("table-header");
+    tableHeader.innerHTML = "";
     const tableBody = document.getElementById("table-body");
+    tableBody.innerHTML = "";
 
     const login = JSON.parse(sessionStorage.getItem("login")) || [];
     if (login.length == 0 || login[0].navn.length == 0)
     {
-        tableHeader.innerHTML = "";
-        tableBody.innerHTML = "";
         return;
     }
 
@@ -167,6 +167,7 @@ async function displayProducts()
     tableHeader.appendChild(tableHeaderRow);
 
     const tableHeaderColumnCreate = document.createElement("th");
+    tableHeaderColumnCreate.classList.add("th-button");
     const createButton = document.createElement("button");
     createButton.textContent = "OPRET NYT";
     createButton.classList.add("create-button");
@@ -221,11 +222,16 @@ async function displayProducts()
         copyButton.classList.add("copy-button");
         copyButton.onclick = () => copyProduct(data.id);
         tableBodyColumnEdit.appendChild(copyButton);
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Slet";
+        deleteButton.classList.add("delete-button");
+        deleteButton.onclick = () => deleteProduct(data.id);
+        tableBodyColumnEdit.appendChild(deleteButton);
         tableBodyRow.appendChild(tableBodyColumnEdit);
 
         tableBody.appendChild(tableBodyRow);
     }))
-    .catch(error => console.log(error));   
+    .catch(error => console.log(error));
 }
 
 function editProduct(productId)
@@ -236,6 +242,23 @@ function editProduct(productId)
 function copyProduct(productId)
 {
     window.location.href = "produkt.html?mode=copy&id=" + productId;
+}
+
+async function deleteProduct(productId)
+{
+    if (!confirm(`Er du sikker på, at du vil slette produktet '${productId}'?`)) return;
+
+    const response = await fetch(getFetchPrefix() + '/api/Products/DeleteProductById?id=' + productId, {
+        method: "DELETE"
+    });
+
+    if (!response.ok)
+    {
+        console.log("Error: " + response.statusText);
+        return;
+    }
+
+    displayProducts();
 }
 
 function createProduct()

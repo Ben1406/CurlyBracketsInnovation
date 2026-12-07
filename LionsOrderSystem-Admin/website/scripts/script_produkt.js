@@ -160,6 +160,22 @@ async function displayProduct()
     const prodTilbudminstyk = document.getElementsByClassName("prod-tilbudminstyk")[0];
     const prodVægtperstyk = document.getElementsByClassName("prod-vægtperstyk")[0];
 
+    if (paramMode == "create")
+    {
+        prodId.value = "";
+        prodAktiv.checked = false;
+        prodUdsolgt.checked = false;
+        prodIkkeFrigivet.checked = false;
+        prodGruppenavn.value = "";
+        prodBilledenavn.value = "";
+        prodBeskrivelse.value = "";
+        prodBeskrivelse2.value = "";
+        prodNormalprisperstyk.value = 0;
+        prodTilbudsprisperstyk.value = 0;
+        prodTilbudminstyk.value = 0;
+        prodVægtperstyk.value = 0;
+    }
+
     if (paramMode == "edit" || paramMode == "copy")
     {
         try {
@@ -195,7 +211,7 @@ async function displayProduct()
     }
 }
 
-function saveProduct()
+async function saveProduct()
 {
     const prodId = document.getElementsByClassName("prod-id")[0];
     const prodAktiv = document.getElementsByClassName("prod-aktiv")[0];
@@ -234,10 +250,6 @@ function saveProduct()
         return;
     }
 
-    var url_string = window.location.href;
-    var url = new URL(url_string);
-    var paramMode = url.searchParams.get("mode");
-
     const product = {
         id: prodId.value,
         aktiv: prodAktiv.checked ?? false,
@@ -253,37 +265,26 @@ function saveProduct()
         vægtperstyk: prodVægtperstyk.value ?? 0
     };
 
+    var url_string = window.location.href;
+    var url = new URL(url_string);
+    var paramMode = url.searchParams.get("mode");
+
     if (paramMode == "edit")
     {
-        postModifyProduct(product);
+        await postProduct(product, '/api/Products/ModifyProduct');
     }
 
     if (paramMode == "copy" || paramMode == "create")
     {
-        postCreateProduct(product);
+        await postProduct(product, '/api/Products/CreateProduct');
     }
+
+    window.location.href = "produkter.html";
 }
 
-async function postModifyProduct(product)
+async function postProduct(product, url)
 {
-    const response = await fetch(getFetchPrefix() + '/api/Products/ModifyProduct', {
-        method: "POST",
-        body: JSON.stringify(product),
-        headers: {
-            'Content-Type': 'application/json'
-        }
-    });
-
-    if (!response.ok)
-    {
-        console.log("Error: " + response.statusText);
-        return;
-    }
-}
-
-async function postCreateProduct(product)
-{
-    const response = await fetch(getFetchPrefix() + '/api/Products/CreateProduct', {
+    const response = await fetch(getFetchPrefix() + url, {
         method: "POST",
         body: JSON.stringify(product),
         headers: {

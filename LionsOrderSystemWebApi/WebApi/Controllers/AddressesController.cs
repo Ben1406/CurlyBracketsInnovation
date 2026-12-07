@@ -29,4 +29,47 @@ public class AddressesController : ControllerBase
             return NotFound("Fejlede under GetAllAddresses");
         }
     }
+
+    [HttpGet("GetAddressById/{id}")]
+    public async Task<ActionResult<Produkter?>> GetAddressById(string id)
+    {
+        try
+        {
+            var adresse = _dbContext.Adresser.FirstOrDefault(p => p.id == id);
+
+            if (adresse is null) return NotFound("");
+            return await Task.FromResult(Ok(adresse));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under GetAddressById: {ex}");
+            return NotFound("Fejlede under GetAddressById");
+        }
+    }
+
+    [HttpPost("ModifyAddress")]
+    public async Task<ActionResult<bool>> ModifyAddress(Adresser adresse)
+    {
+        try
+        {
+            var dbAdresse = _dbContext.Adresser.FirstOrDefault(p => p.id == adresse.id);
+            if (dbAdresse is null || dbAdresse.id != dbAdresse.id)
+            {
+                return await Task.FromResult(Ok(false));
+            }
+
+            dbAdresse.x_aktiv = adresse.x_aktiv;
+            dbAdresse.x_område = adresse.x_område;
+            dbAdresse.x_rute = adresse.x_rute;
+
+            await _dbContext.SaveChangesAsync();
+
+            return await Task.FromResult(Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under ModifyAddress: {ex}");
+            return NotFound("Fejlede under ModifyAddress");
+        }
+    }
 }

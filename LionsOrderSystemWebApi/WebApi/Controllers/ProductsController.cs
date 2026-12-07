@@ -127,4 +127,27 @@ public class ProductsController : ControllerBase
             return NotFound("Fejlede under CreateProduct");
         }
     }
+
+    [HttpDelete("DeleteProductById")]
+    public async Task<ActionResult<bool>> DeleteProductById(string id)
+    {
+        try
+        {
+            var dbProdukt = _dbContext.Produkter.FirstOrDefault(p => p.id == id);
+            if (dbProdukt is null || dbProdukt.id != id)
+            {
+                return await Task.FromResult(Ok(false));
+            }
+
+            _dbContext.Produkter.Remove(dbProdukt);
+            await _dbContext.SaveChangesAsync();
+
+            return await Task.FromResult(Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under DeleteProduct: {ex}");
+            return NotFound("Fejlede under DeleteProduct");
+        }
+    }
 }

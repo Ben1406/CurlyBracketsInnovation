@@ -208,6 +208,8 @@ body {
 }
 
 .save-button {
+    width: 88px;
+    margin-right: 220px;
     font-size: 12px;
     font-weight: normal;
     padding: 6px 24px 6px 24px;

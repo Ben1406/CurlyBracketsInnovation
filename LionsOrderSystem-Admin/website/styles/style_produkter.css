@@ -171,7 +171,7 @@ body {
     flex-direction: column;
     align-items: center;
     text-align: left;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: normal;
 }
 
@@ -180,7 +180,7 @@ body {
 }
 
 .item-table th, .item-table td {
-    padding: 6px 12px 6px 12px;
+    padding: 4px 12px 4px 12px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     font-weight: normal;
 }
@@ -197,8 +197,13 @@ body {
     text-align: right;
 }
 
+.item-table .th-button {
+    display: flex;
+    justify-content: center;
+}
+
 .item-table button {
-    padding: 6px 12px 6px 12px;
+    padding: 4px 12px 4px 12px;
     margin: 0px 2px 0px 2px;
     border: none;
     border-radius: 8px;
@@ -210,7 +215,6 @@ body {
 
 .item-table button:hover {
     background-color: green;
-
 }
 
 .item-table .create-button {

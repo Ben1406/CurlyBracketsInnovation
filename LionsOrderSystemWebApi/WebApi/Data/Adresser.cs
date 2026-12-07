@@ -9,7 +9,7 @@ namespace WebApi.Data;
 public class Adresser
 {
     [Key]
-    public string id { get; set; } = null!;
+    public required string id { get; set; } = null!;
 
     public int? status { get; set; }
     public int? darstatus { get; set; }
