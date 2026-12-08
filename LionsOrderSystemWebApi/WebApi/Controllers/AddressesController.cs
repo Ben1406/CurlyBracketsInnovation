@@ -16,12 +16,20 @@ public class AddressesController : ControllerBase
     }
 
     [HttpGet("GetAllAddresses")]
-    public async Task<ActionResult<List<Adresser>>> GetAllAddresses()
+    public async Task<ActionResult<List<Adresser>>> GetAllAddresses(bool onlyActive)
     {
         try
         {
-            var adresser = _dbContext.Adresser.Where(a => a.x_aktiv == true).OrderBy(p => p.betegnelse).ToList();
-            return await Task.FromResult(Ok(adresser));
+            if (onlyActive)
+            {
+                var adresser = _dbContext.Adresser.Where(a => a.x_aktiv == true).OrderBy(a => a.betegnelse).ToList();
+                return await Task.FromResult(Ok(adresser));
+            }
+            else
+            {
+                var adresser = _dbContext.Adresser.OrderBy(a => a.betegnelse).ToList();
+                return await Task.FromResult(Ok(adresser));
+            }
         }
         catch (Exception ex)
         {
@@ -35,7 +43,7 @@ public class AddressesController : ControllerBase
     {
         try
         {
-            var adresse = _dbContext.Adresser.FirstOrDefault(p => p.id == id);
+            var adresse = _dbContext.Adresser.FirstOrDefault(a => a.id == id);
 
             if (adresse is null) return NotFound("");
             return await Task.FromResult(Ok(adresse));
@@ -52,7 +60,7 @@ public class AddressesController : ControllerBase
     {
         try
         {
-            var dbAdresse = _dbContext.Adresser.FirstOrDefault(p => p.id == adresse.id);
+            var dbAdresse = _dbContext.Adresser.FirstOrDefault(a => a.id == adresse.id);
             if (dbAdresse is null || dbAdresse.id != dbAdresse.id)
             {
                 return await Task.FromResult(Ok(false));
@@ -61,7 +69,6 @@ public class AddressesController : ControllerBase
             dbAdresse.x_aktiv = adresse.x_aktiv;
             dbAdresse.x_område = adresse.x_område;
             dbAdresse.x_rute = adresse.x_rute;
-
             await _dbContext.SaveChangesAsync();
 
             return await Task.FromResult(Ok(true));
@@ -70,6 +77,29 @@ public class AddressesController : ControllerBase
         {
             Log.Write($"Fejlede under ModifyAddress: {ex}");
             return NotFound("Fejlede under ModifyAddress");
+        }
+    }
+
+    [HttpPost("ActivateAddress")]
+    public async Task<ActionResult<bool>> ActivateAddress(string id, bool activate)
+    {
+        try
+        {
+            var dbAdresse = _dbContext.Adresser.FirstOrDefault(a => a.id == id);
+            if (dbAdresse is null || dbAdresse.id != dbAdresse.id)
+            {
+                return await Task.FromResult(Ok(false));
+            }
+
+            dbAdresse.x_aktiv = activate;
+            await _dbContext.SaveChangesAsync();
+
+            return await Task.FromResult(Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under ActivateAddress: {ex}");
+            return NotFound("Fejlede under ActivateAddress");
         }
     }
 }

@@ -8,11 +8,17 @@ function pageLoaded() {
 
 function getFetchPrefix()
 {
-    var prefix = "https://lcvinderup.dk";
+    var prefix = "";
+
     if (window.location.hostname == "127.0.0.1")
     {
         prefix = "https://localhost:44373";
     }
+    if (window.location.hostname == "lcvinderup.dk" || window.location.hostname == "admin.lcvinderup.dk")
+    {
+        prefix = "https://lcvinderup.dk";
+    }
+
     return prefix;
 }
 
@@ -159,7 +165,7 @@ async function displayAddresses()
     tableHeaderRow.appendChild(tableHeaderColumnCreate);
     tableHeader.appendChild(tableHeaderRow);
 
-    await fetch(getFetchPrefix() + '/api/Addresses/GetAllAddresses')
+    await fetch(getFetchPrefix() + '/api/Addresses/GetAllAddresses?onlyActive=false')
     .then(res => { return res.json(); })
     .then(data => data.forEach(data => {
         const tableBodyRow = document.createElement("tr");
@@ -167,6 +173,7 @@ async function displayAddresses()
         const tableBodyColumnAktiv = document.createElement("td");
         tableBodyColumnAktiv.id = "center-text";
         tableBodyColumnAktiv.textContent = data.x_aktiv == true ? "X" : "";
+        tableBodyColumnAktiv.classList.add("active-id-" + data.id);
         tableBodyRow.appendChild(tableBodyColumnAktiv);
 
         const tableBodyColumnOmråde = document.createElement("td");
@@ -188,12 +195,12 @@ async function displayAddresses()
         const editButton = document.createElement("button");
         editButton.textContent = "Ret";
         editButton.classList.add("edit-button");
-        editButton.onclick = () => editProduct(data.id);
+        editButton.onclick = () => editAddress(data.id);
         tableBodyColumnEdit.appendChild(editButton);
         const copyButton = document.createElement("button");
         copyButton.textContent = data.x_aktiv ? "De-aktivér" : "Aktivér";
         copyButton.classList.add("activate-button");
-        copyButton.onclick = () => activateProduct(data.id, data.x_aktiv);
+        copyButton.onclick = () => activateAddress(data, copyButton);
         tableBodyColumnEdit.appendChild(copyButton);
         tableBodyRow.appendChild(tableBodyColumnEdit);
 
@@ -202,12 +209,28 @@ async function displayAddresses()
     .catch(error => console.log(error));
 }
 
-function editProduct(addressId)
+function editAddress(addressId)
 {
     window.location.href = "adresse.html?mode=edit&id=" + addressId;
 }
 
-function activateProduct(addressId, activated)
+async function activateAddress(data, copyButton)
 {
+    data.x_aktiv = !data.x_aktiv;
+
+    const response = await fetch(getFetchPrefix() + '/api/Addresses/ActivateAddress?id=' + data.id + "&activate=" + data.x_aktiv, {
+        method: "POST"
+    });
+
+    if (!response.ok)
+    {
+        console.log("Error: " + response.statusText);
+        return;
+    }
+
+    const tableBody = document.getElementById("table-body");
+    var targetActiveCell = tableBody.getElementsByClassName("active-id-" + data.id)[0];
+    targetActiveCell.textContent = data.x_aktiv == true ? "X" : "";
     
+    copyButton.textContent = data.x_aktiv == true ? "De-aktivér" : "Aktivér";
 }

@@ -34,6 +34,8 @@ body {
 .navbar {
     display: flex;
     justify-content: center;
+    position: sticky;
+    top: 0;
     align-items: center;
     background-color: var(--line-clr);
 }

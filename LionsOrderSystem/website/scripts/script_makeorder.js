@@ -9,10 +9,16 @@ function pageLoaded() {
 function getFetchPrefix()
 {
     var prefix = "";
+
     if (window.location.hostname == "127.0.0.1")
     {
         prefix = "https://localhost:44373";
     }
+    if (window.location.hostname == "lcvinderup.dk" || window.location.hostname == "admin.lcvinderup.dk")
+    {
+        prefix = "https://lcvinderup.dk";
+    }
+
     return prefix;
 }
 
@@ -64,7 +70,7 @@ async function fillAddresses() {
     const addrOptions = document.querySelector(".addr-options");
     const addressInput = document.getElementById("addressInput");
 
-    await fetch(getFetchPrefix() + '/api/addresses/GetAllAddresses')
+    await fetch(getFetchPrefix() + '/api/Addresses/GetAllAddresses?onlyActive=true')
     .then(res => { return res.json(); })
     .then(data => data.forEach(data => {
         const addrOption = document.createElement("div");

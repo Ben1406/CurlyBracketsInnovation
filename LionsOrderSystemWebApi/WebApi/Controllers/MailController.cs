@@ -78,7 +78,7 @@ public class MailController : ControllerBase
             bodyHTML.AppendLine(@"<p style=""margin: 0; font-size: 16px; line-height: 1.5;"">");
             if (ordre?.betalingsmetode == "mobilepay")
             {
-                bodyHTML.AppendLine($@"Indbetal <strong>kr. {ordre.totalpris:#0.00}</strong> med MobilePay på nr. <strong>88345</strong> og skriv <strong>{ordre.ordreid}</strong> i beskedfeltet.");
+                bodyHTML.AppendLine($@"Send <strong>kr. {ordre.totalpris:#0.00}</strong> med MobilePay/Vipps til nr. <strong>88345</strong> og skriv <strong>{ordre.ordreid}</strong> i beskedfeltet.");
             }
             if (ordre?.betalingsmetode == "bank")
             {

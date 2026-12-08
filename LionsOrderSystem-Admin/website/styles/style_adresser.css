@@ -34,6 +34,8 @@ body {
 .navbar {
     display: flex;
     justify-content: center;
+    position: sticky;
+    top: 0;
     align-items: center;
     background-color: var(--line-clr);
 }
@@ -200,21 +202,21 @@ body {
 .item-table button {
     padding: 4px 12px 4px 12px;
     margin: 0px 2px 0px 2px;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 8px;
-    background-color: #ffd54f;
-    color: black;
+    background-color: steelblue;
+    color: white;
     font-weight: bold;
     cursor: pointer;
 }
 
 .item-table button:hover {
-    background-color: green;
+    background-color: orange;
 }
 
 .item-table .create-button {
-    background-color: Transparent;
+    background-color: steelblue;
     border: 1px solid rgba(255, 255, 255, 0.35);
     color: white;
-    font-weight: normal;
+    font-weight: bold;
 }

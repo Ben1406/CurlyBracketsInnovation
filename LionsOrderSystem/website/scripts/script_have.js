@@ -11,10 +11,16 @@ function pageLoaded() {
 function getFetchPrefix()
 {
     var prefix = "";
+
     if (window.location.hostname == "127.0.0.1")
     {
         prefix = "https://localhost:44373";
     }
+    if (window.location.hostname == "lcvinderup.dk" || window.location.hostname == "admin.lcvinderup.dk")
+    {
+        prefix = "https://lcvinderup.dk";
+    }
+
     return prefix;
 }
 

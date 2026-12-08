@@ -8,11 +8,17 @@ function pageLoaded() {
 
 function getFetchPrefix()
 {
-    var prefix = "https://lcvinderup.dk";
+    var prefix = "";
+
     if (window.location.hostname == "127.0.0.1")
     {
         prefix = "https://localhost:44373";
     }
+    if (window.location.hostname == "lcvinderup.dk" || window.location.hostname == "admin.lcvinderup.dk")
+    {
+        prefix = "https://lcvinderup.dk";
+    }
+
     return prefix;
 }
 
@@ -58,7 +64,7 @@ async function userLogin()
         ordrebesked: false
     };
 
-    await fetch( '/api/Users/ValidateUser', {
+    await fetch(getFetchPrefix() + '/api/Users/ValidateUser', {
         method: "POST",
         body: JSON.stringify(bruger),
         headers: {
@@ -148,10 +154,10 @@ async function displayProducts()
     tableHeaderRow.appendChild(tableHeaderColumnUdsolgt);
     tableHeader.appendChild(tableHeaderRow);
 
-    const tableHeaderColumnFrigivet = document.createElement("th");
-    tableHeaderColumnFrigivet.id = "center-text";
-    tableHeaderColumnFrigivet.textContent = "Frigivet";
-    tableHeaderRow.appendChild(tableHeaderColumnFrigivet);
+    const tableHeaderColumnIkkefrigivet = document.createElement("th");
+    tableHeaderColumnIkkefrigivet.id = "center-text";
+    tableHeaderColumnIkkefrigivet.textContent = "Ikke Frigivet";
+    tableHeaderRow.appendChild(tableHeaderColumnIkkefrigivet);
     tableHeader.appendChild(tableHeaderRow);
 
     const tableHeaderColumnBeskrivelse = document.createElement("th");
@@ -169,7 +175,7 @@ async function displayProducts()
     const tableHeaderColumnCreate = document.createElement("th");
     tableHeaderColumnCreate.classList.add("th-button");
     const createButton = document.createElement("button");
-    createButton.textContent = "OPRET NYT";
+    createButton.textContent = "OPRET NY";
     createButton.classList.add("create-button");
     createButton.onclick = () => createProduct();
     tableHeaderColumnCreate.appendChild(createButton);
@@ -196,10 +202,10 @@ async function displayProducts()
         tableBodyColumnUdsolgt.textContent = data.udsolgt == true ? "X" : "";
         tableBodyRow.appendChild(tableBodyColumnUdsolgt);
 
-        const tableBodyColumnFrigivet = document.createElement("td");
-        tableBodyColumnFrigivet.id = "center-text";
-        tableBodyColumnFrigivet.textContent = data.ikkefrigivet == true ? "" : "X";
-        tableBodyRow.appendChild(tableBodyColumnFrigivet);
+        const tableBodyColumnIkkefrigivet = document.createElement("td");
+        tableBodyColumnIkkefrigivet.id = "center-text";
+        tableBodyColumnIkkefrigivet.textContent = data.ikkefrigivet == true ? "X" : "";
+        tableBodyRow.appendChild(tableBodyColumnIkkefrigivet);
 
         const tableBodyColumnBeskrivelse = document.createElement("td");
         tableBodyColumnBeskrivelse.id = "left-text";
@@ -246,7 +252,7 @@ function copyProduct(productId)
 
 async function deleteProduct(productId)
 {
-    if (!confirm(`Er du sikker på, at du vil slette produktet '${productId}'?`)) return;
+    if (!confirm("Er du sikker på, at du vil slette produktet?")) return;
 
     const response = await fetch(getFetchPrefix() + '/api/Products/DeleteProductById?id=' + productId, {
         method: "DELETE"

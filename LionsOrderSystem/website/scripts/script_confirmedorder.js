@@ -8,10 +8,16 @@ function pageLoaded() {
 function getFetchPrefix()
 {
     var prefix = "";
+
     if (window.location.hostname == "127.0.0.1")
     {
         prefix = "https://localhost:44373";
     }
+    if (window.location.hostname == "lcvinderup.dk" || window.location.hostname == "admin.lcvinderup.dk")
+    {
+        prefix = "https://lcvinderup.dk";
+    }
+
     return prefix;
 }
 
@@ -113,7 +119,7 @@ async function displayOrderItems() {
     grandtotalElement.textContent = grandtotalFormat;
 
     var paymentText = "";
-    if (paymentMethod == "mobilepay") paymentText = "Indbetal " + grandtotalFormat + " med MobilePay på nr. 88345 og skriv ' " + orderId + " ' i besked-feltet.";
+    if (paymentMethod == "mobilepay") paymentText = "Send " + grandtotalFormat + " med MobilePay/Vipps til nr. 88345 og skriv ' " + orderId + " ' i besked-feltet.";
     if (paymentMethod == "bank") paymentText = "Overfør " + grandtotalFormat + " til reg.nr. 9070 kontonr. 2021032452 og skriv ' " + orderId + " ' i tekst-til-modtager-feltet." ;
     paymentElement.textContent = paymentText;
 

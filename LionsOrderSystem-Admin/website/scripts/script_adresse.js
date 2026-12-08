@@ -8,11 +8,17 @@ function pageLoaded() {
 
 function getFetchPrefix()
 {
-    var prefix = "https://lcvinderup.dk";
+    var prefix = "";
+
     if (window.location.hostname == "127.0.0.1")
     {
         prefix = "https://localhost:44373";
     }
+    if (window.location.hostname == "lcvinderup.dk" || window.location.hostname == "admin.lcvinderup.dk")
+    {
+        prefix = "https://lcvinderup.dk";
+    }
+
     return prefix;
 }
 
@@ -179,14 +185,14 @@ async function saveAddress()
         x_rute: addrRute.value === '' ? null : addrRute.value
     };
 
-    await postAddress(address, '/api/Addresses/ModifyAddress');
+    await postAddress(address);
 
     window.location.href = "adresser.html";
 }
 
-async function postAddress(address, url)
+async function postAddress(address)
 {
-    const response = await fetch(getFetchPrefix() + url, {
+    const response = await fetch(getFetchPrefix() + '/api/Addresses/ModifyAddress', {
         method: "POST",
         body: JSON.stringify(address),
         headers: {
