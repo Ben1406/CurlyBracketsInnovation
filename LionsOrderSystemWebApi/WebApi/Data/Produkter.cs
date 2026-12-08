@@ -22,4 +22,5 @@ public class Produkter
     public required int tilbudsprisperstyk { get; set; }
     public required int tilbudminstyk { get; set; }
     public required int vægtperstyk { get; set; }
+    public required bool slettet { get; set; }
 }

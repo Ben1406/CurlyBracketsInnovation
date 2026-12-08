@@ -163,3 +163,26 @@ body {
     font-weight: 600;
     cursor: pointer;
 }
+
+.dashboard {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+    gap: 60px;
+}
+
+.products, .addresses, .orders {
+    width: 200px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.box-title {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+.box-value {
+    margin-top: 10px;
+}

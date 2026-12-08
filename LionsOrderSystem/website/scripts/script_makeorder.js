@@ -268,7 +268,8 @@ async function createOrderInDb(fullname, address, phone, mail, paymentmethod, de
         leveringsmetode: deliverymethod,
         totalpris: grandtotal,
         betalingsmetode: paymentmethod,
-        note: note
+        note: note,
+        slettet: false
     };
 
     const response = await fetch(getFetchPrefix() + '/api/Orders/SetNewOrder', {

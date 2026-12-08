@@ -3,6 +3,7 @@ let body = document.querySelector('body')
 function pageLoaded() {
     checkIfUserIsLoggedIn();
     showUsername();
+    displayDashbord();
 }
 
 function getFetchPrefix()
@@ -33,6 +34,7 @@ function openLogin()
 
     modalLogin.classList.add("active");
     showUsername();
+    displayDashbord();
 }
 
 function closeLogin()
@@ -40,12 +42,14 @@ function closeLogin()
     const modalLogin = document.getElementById("modal-login");
     modalLogin.classList.remove("active");
     showUsername();
+    displayDashbord();
 }
 
 async function userLogin()
 {
     sessionStorage.removeItem("login");
     showUsername();
+    displayDashbord();
 
     var name = "";
 
@@ -90,6 +94,7 @@ async function userLogin()
     const modalLogin = document.getElementById("modal-login");
     modalLogin.classList.remove("active");
     showUsername();
+    displayDashbord();
 }
 
 function checkIfUserIsLoggedIn()
@@ -116,4 +121,79 @@ function showUsername()
         loginButton.textContent = "Login";
         console.log("Logged out");
     }
+}
+
+function displayDashbord()
+{
+    const dashboard = document.getElementsByClassName("dashboard")[0];
+
+    const login = JSON.parse(sessionStorage.getItem("login")) || [];
+    if (login.length == 0 || login[0].navn.length == 0)
+    {
+        dashboard.style.display = "none";
+        return;
+    }
+
+    dashboard.style.display = "flex";
+
+    updateProducts();
+    updateAddresses();
+    updateOrders();
+}
+
+async function updateProducts()
+{
+    var countActive = 0;
+    var countTotal = 0;
+
+    await fetch(getFetchPrefix() + '/api/Products/GetAllProducts/Alle')
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        countTotal += 1;
+        if (data.aktiv) countActive += 1;
+    }));
+
+    const prodActive = document.getElementById("prod-active");
+    prodActive.textContent = "Aktive: " + countActive;
+
+    const prodTotal = document.getElementById("prod-total");
+    prodTotal.textContent = "I alt: " + countTotal;
+}
+
+async function updateAddresses()
+{
+    var countActive = 0;
+    var countTotal = 0;
+
+    await fetch(getFetchPrefix() + '/api/Addresses/GetAllAddresses?onlyActive=false')
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        countTotal += 1;
+        if (data.x_aktiv) countActive += 1;
+    }));
+
+    const addrActive = document.getElementById("addr-active");
+    addrActive.textContent = "Aktive: " + countActive;
+
+    const addrTotal = document.getElementById("addr-total");
+    addrTotal.textContent = "I alt: " + countTotal;
+}
+
+async function updateOrders()
+{
+    var countBetalt = 0;
+    var countTotal = 0;
+
+    await fetch(getFetchPrefix() + '/api/Orders/GetAllOrders?onlyNotPayed=false')
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        countTotal += 1;
+        if (data.betalingsdato > "2000-01-01") countBetalt += 1;
+    }));
+
+    const ordPaid = document.getElementById("ord-paid");
+    ordPaid.textContent = "Betalt: " + countBetalt;
+
+    const ordTotal = document.getElementById("ord-total");
+    ordTotal.textContent = "Bestilt: " + countTotal;
 }

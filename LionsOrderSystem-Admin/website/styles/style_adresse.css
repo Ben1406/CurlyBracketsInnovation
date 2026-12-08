@@ -211,13 +211,17 @@ body {
 
 .save-button {
     width: 88px;
-    margin-right: 324px;
+    margin-right: 320px;
     font-size: 12px;
-    font-weight: normal;
+    font-weight: bold;
     padding: 6px 24px 6px 24px;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 8px;
-    background-color: #ffd54f;
-    color: black;
+    background-color: steelblue;
+    color: white;
     cursor: pointer;
+}
+
+.save-button:hover {
+    background-color: orange;
 }

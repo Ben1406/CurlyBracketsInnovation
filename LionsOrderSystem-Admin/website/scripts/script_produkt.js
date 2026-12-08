@@ -268,7 +268,8 @@ async function saveProduct()
         normalprisperstyk: prodNormalprisperstyk.value ?? 0,
         tilbudsprisperstyk: prodTilbudsprisperstyk.value ?? 0,
         tilbudminstyk: prodTilbudminstyk.value ?? 0,
-        vægtperstyk: prodVægtperstyk.value ?? 0
+        vægtperstyk: prodVægtperstyk.value ?? 0,
+        slettet: false
     };
 
     var url_string = window.location.href;

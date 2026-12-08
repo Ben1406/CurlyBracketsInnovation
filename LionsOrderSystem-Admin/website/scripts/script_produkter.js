@@ -42,7 +42,7 @@ function closeLogin()
     const modalLogin = document.getElementById("modal-login");
     modalLogin.classList.remove("active");
     showUsername();
-    displayAddresses();
+    displayProducts();
 }
 
 async function userLogin()

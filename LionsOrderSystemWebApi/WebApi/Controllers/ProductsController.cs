@@ -22,12 +22,12 @@ public class ProductsController : ControllerBase
         {
             if (gruppenavn == "Alle")
             {
-                var produkter = _dbContext.Produkter.OrderBy(p => p.id).ToList();
+                var produkter = _dbContext.Produkter.Where(p => p.slettet == false).OrderBy(p => p.id).ToList();
                 return await Task.FromResult(Ok(produkter));
             }
             else
             {
-                var produkter = _dbContext.Produkter.Where(p => p.gruppenavn == gruppenavn).OrderBy(p => p.id).ToList();
+                var produkter = _dbContext.Produkter.Where(p => p.slettet == false && p.gruppenavn == gruppenavn).OrderBy(p => p.id).ToList();
                 return await Task.FromResult(Ok(produkter));
             }
         }
@@ -77,7 +77,7 @@ public class ProductsController : ControllerBase
             dbProdukt.tilbudsprisperstyk = produkt.tilbudsprisperstyk;
             dbProdukt.tilbudminstyk = produkt.tilbudminstyk;
             dbProdukt.vægtperstyk = produkt.vægtperstyk;
-
+            dbProdukt.slettet = produkt.slettet;
             await _dbContext.SaveChangesAsync();
 
             return await Task.FromResult(Ok(true));
@@ -113,7 +113,8 @@ public class ProductsController : ControllerBase
                 normalprisperstyk = produkt.normalprisperstyk,
                 tilbudsprisperstyk = produkt.tilbudsprisperstyk,
                 tilbudminstyk = produkt.tilbudminstyk,
-                vægtperstyk = produkt.vægtperstyk
+                vægtperstyk = produkt.vægtperstyk,
+                slettet = produkt.slettet
             };
 
             _dbContext.Produkter.Add(nytProdukt);
@@ -139,15 +140,15 @@ public class ProductsController : ControllerBase
                 return await Task.FromResult(Ok(false));
             }
 
-            _dbContext.Produkter.Remove(dbProdukt);
+            dbProdukt.slettet = true;
             await _dbContext.SaveChangesAsync();
 
             return await Task.FromResult(Ok(true));
         }
         catch (Exception ex)
         {
-            Log.Write($"Fejlede under DeleteProduct: {ex}");
-            return NotFound("Fejlede under DeleteProduct");
+            Log.Write($"Fejlede under DeleteProductById: {ex}");
+            return NotFound("Fejlede under DeleteProductById");
         }
     }
 }

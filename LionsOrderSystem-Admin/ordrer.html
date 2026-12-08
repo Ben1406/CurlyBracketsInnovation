@@ -1,0 +1,44 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lions Club Vinderup</title>
+    <link rel="stylesheet" href="website\styles\style_ordrer.css">
+    <script type="text/javascript" src="website\scripts\script_ordrer.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@4.1.0/cdn.min.js"></script>
+</head>
+<body onload="pageLoaded()">
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="produkter.html">Produkter</a></li>
+            <li><a href="adresser.html">Adresser</a></li>
+            <li><a href="ordrer.html">Ordrer</a></li>
+            <li><a href="leveringsplan.html">Leveringsplan</a></li>
+        </ul>
+        <button id="user-login" onclick="openLogin()">Login</button>
+        <label class="user-name" id="user-name"></label>
+    </nav>
+
+    <div class="title1">
+        <p>ORDRER</p>
+    </div>
+
+    <div class="table-container">
+        <table class="item-table">
+            <thead id="table-header"></thead>
+            <tbody id="table-body"></tbody>
+        </table>
+    </div>
+
+    <div class="modal-login" id="modal-login">
+        <div class="modal-login-body">
+            <span class="modal-close" id="modal-close" onclick="closeLogin()">&times;</span>
+            <h2>Login</h2>
+            <input id="user" type="text" placeholder="Initialer"></input>
+            <input id="pass" type="password" placeholder="Adgangskode"></input>
+            <button type="submit" class="login-button" id="login-button" onclick="userLogin()">Login</button>
+        </div>
+    </div>
+</body>
+</html>

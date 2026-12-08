@@ -21,6 +21,7 @@ public class Ordrer
     public required int totalpris { get; set; }
     public required string betalingsmetode { get; set; } = null!;
     public string? note { get; set; } = null!;
+    public required bool slettet { get; set; }
 }
 
 [Table("ordrelinjer")]
