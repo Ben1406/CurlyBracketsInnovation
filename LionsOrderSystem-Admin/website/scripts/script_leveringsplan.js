@@ -1,0 +1,501 @@
+let body = document.querySelector('body')
+
+function pageLoaded() {
+    checkIfUserIsLoggedIn();
+    showUsername();
+    displayTeamPlan();
+    displayAreaPlan();
+}
+
+function getFetchPrefix()
+{
+    var prefix = "";
+
+    if (window.location.hostname == "127.0.0.1")
+    {
+        prefix = "https://localhost:44373";
+    }
+    if (window.location.hostname == "lcvinderup.dk" || window.location.hostname == "admin.lcvinderup.dk")
+    {
+        prefix = "https://lcvinderup.dk";
+    }
+
+    return prefix;
+}
+
+function openLogin()
+{
+    sessionStorage.removeItem("login");
+
+    const modalLogin = document.getElementById("modal-login");
+    const user = document.getElementById("user");
+    user.value = "";
+    const pass = document.getElementById("pass");
+    pass.value = "";
+
+    modalLogin.classList.add("active");
+    showUsername();
+    displayTeamPlan();
+    displayAreaPlan();
+}
+
+function closeLogin()
+{
+    const modalLogin = document.getElementById("modal-login");
+    modalLogin.classList.remove("active");
+    showUsername();
+    displayTeamPlan();
+    displayAreaPlan();
+}
+
+async function userLogin()
+{
+    sessionStorage.removeItem("login");
+    showUsername();
+    displayTeamPlan();
+    displayAreaPlan();
+
+    var name = "";
+
+    const user = document.getElementById("user");
+    const pass = document.getElementById("pass");
+
+    const bruger = {
+        initialer: user.value,
+        navn: "",
+        mail: "",
+        adgangskode: pass.value,
+        ordrebesked: false
+    };
+
+    await fetch(getFetchPrefix() + '/api/Users/ValidateUser', {
+        method: "POST",
+        body: JSON.stringify(bruger),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    })
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        name = data.navn
+    }))
+    .catch(error => console.log(error));
+
+    if (name.length == 0)
+    {
+        alert("Initialer eller adgangskode er forkert");
+        showUsername();
+        displayTeamPlan();
+        displayAreaPlan();
+        return;
+    }
+
+    const login = JSON.parse(sessionStorage.getItem("login")) || [];
+    login.push({
+        initialer: user.value,
+        navn: name
+    });
+    sessionStorage.setItem("login", JSON.stringify(login));
+
+    const modalLogin = document.getElementById("modal-login");
+    modalLogin.classList.remove("active");
+    showUsername();
+    displayTeamPlan();
+    displayAreaPlan();
+}
+
+function checkIfUserIsLoggedIn()
+{
+    const login = JSON.parse(sessionStorage.getItem("login")) || [];
+    if (login.length > 0 && login[0].navn.length > 0)
+    {
+        return;
+    }
+ 
+    const modalLogin = document.getElementById("modal-login");
+    modalLogin.classList.add("active");
+}
+
+function showUsername()
+{
+    const loginButton = document.getElementById("user-login");
+    const loginUser = JSON.parse(sessionStorage.getItem("login")) || [];
+    if (loginUser.length > 0 && loginUser[0].navn.length > 0)
+    {
+        loginButton.textContent = loginUser[0].initialer;
+    } else {
+        loginButton.textContent = "Login";
+    }
+}
+
+async function displayTeamPlan()
+{
+    const teamHeader = document.getElementById("team-header");
+    teamHeader.innerHTML = "";
+    const teamBody = document.getElementById("team-body");
+    teamBody.innerHTML = "";
+
+    const login = JSON.parse(sessionStorage.getItem("login")) || [];
+    if (login.length == 0 || login[0].navn.length == 0)
+    {
+        return;
+    }
+
+    const teamHeaderRow = document.createElement("tr");
+    const teamHeaderColumnId = document.createElement("th");
+    teamHeaderColumnId.id = "left-text";
+    teamHeaderColumnId.textContent = "Id";
+    teamHeaderRow.appendChild(teamHeaderColumnId);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnChauffør = document.createElement("th");
+    teamHeaderColumnChauffør.id = "left-text";
+    teamHeaderColumnChauffør.textContent = "Chauffør";
+    teamHeaderRow.appendChild(teamHeaderColumnChauffør);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnTelefon = document.createElement("th");
+    teamHeaderColumnTelefon.id = "left-text";
+    teamHeaderColumnTelefon.textContent = "Telefon";
+    teamHeaderRow.appendChild(teamHeaderColumnTelefon);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnLast = document.createElement("th");
+    teamHeaderColumnLast.id = "center-text";
+    teamHeaderColumnLast.textContent = "Last (kg)";
+    teamHeaderRow.appendChild(teamHeaderColumnLast);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnHjælpere = document.createElement("th");
+    teamHeaderColumnHjælpere.id = "left-text";
+    teamHeaderColumnHjælpere.textContent = "Hjælpere";
+    teamHeaderRow.appendChild(teamHeaderColumnHjælpere);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnRuteA = document.createElement("th");
+    teamHeaderColumnRuteA.id = "center-text";
+    teamHeaderColumnRuteA.textContent = "Rute A";
+    teamHeaderRow.appendChild(teamHeaderColumnRuteA);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnRuteB = document.createElement("th");
+    teamHeaderColumnRuteB.id = "center-text";
+    teamHeaderColumnRuteB.textContent = "Rute B";
+    teamHeaderRow.appendChild(teamHeaderColumnRuteB);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnRuteC = document.createElement("th");
+    teamHeaderColumnRuteC.id = "center-text";
+    teamHeaderColumnRuteC.textContent = "Rute C";
+    teamHeaderRow.appendChild(teamHeaderColumnRuteC);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnRuteD = document.createElement("th");
+    teamHeaderColumnRuteD.id = "center-text";
+    teamHeaderColumnRuteD.textContent = "Rute D";
+    teamHeaderRow.appendChild(teamHeaderColumnRuteD);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnRuteE = document.createElement("th");
+    teamHeaderColumnRuteE.id = "center-text";
+    teamHeaderColumnRuteE.textContent = "Rute E";
+    teamHeaderRow.appendChild(teamHeaderColumnRuteE);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnRuteF = document.createElement("th");
+    teamHeaderColumnRuteF.id = "center-text";
+    teamHeaderColumnRuteF.textContent = "Rute F";
+    teamHeaderRow.appendChild(teamHeaderColumnRuteF);
+    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnCreate = document.createElement("th");
+    teamHeaderColumnCreate.classList.add("th-button");
+    const createButton = document.createElement("button");
+    createButton.textContent = "OPRET NY";
+    createButton.classList.add("create-button");
+    createButton.onclick = () => createTeam();
+    teamHeaderColumnCreate.appendChild(createButton);
+    teamHeaderRow.appendChild(teamHeaderColumnCreate);
+    teamHeader.appendChild(teamHeaderRow);
+
+    await fetch(getFetchPrefix() + '/api/Teams/GetAllTeams')
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        const teamBodyRow = document.createElement("tr");
+
+        const teamBodyColumnId = document.createElement("td");
+        teamBodyColumnId.id = "left-text";
+        teamBodyColumnId.textContent = data.id;
+        teamBodyRow.appendChild(teamBodyColumnId);
+
+        const teamBodyColumnChauffør = document.createElement("td");
+        teamBodyColumnChauffør.id = "left-text";
+        teamBodyColumnChauffør.textContent = data.chauffør;
+        teamBodyRow.appendChild(teamBodyColumnChauffør);
+
+        const teamBodyColumnTelefon = document.createElement("td");
+        teamBodyColumnTelefon.id = "center-text";
+        teamBodyColumnTelefon.textContent = data.telefon;
+        teamBodyRow.appendChild(teamBodyColumnTelefon);
+
+        const teamBodyColumnLast = document.createElement("td");
+        teamBodyColumnLast.id = "center-text";
+        teamBodyColumnLast.textContent = data.last;
+        teamBodyRow.appendChild(teamBodyColumnLast);
+
+        const teamBodyColumnHjælpere= document.createElement("td");
+        teamBodyColumnHjælpere.id = "center-text";
+        teamBodyColumnHjælpere.textContent = data.hjælpere;
+        teamBodyRow.appendChild(teamBodyColumnHjælpere);
+
+        const teamBodyColumnRuteA = document.createElement("td");
+        teamBodyColumnRuteA.id = "center-text";
+        teamBodyColumnRuteA.textContent = data.rute_a;
+        teamBodyRow.appendChild(teamBodyColumnRuteA);
+
+        const teamBodyColumnRuteB = document.createElement("td");
+        teamBodyColumnRuteB.id = "center-text";
+        teamBodyColumnRuteB.textContent = data.rute_b;
+        teamBodyRow.appendChild(teamBodyColumnRuteB);
+
+        const teamBodyColumnRuteC = document.createElement("td");
+        teamBodyColumnRuteC.id = "center-text";
+        teamBodyColumnRuteC.textContent = data.rute_c;
+        teamBodyRow.appendChild(teamBodyColumnRuteC);
+
+        const teamBodyColumnRuteD = document.createElement("td");
+        teamBodyColumnRuteD.id = "center-text";
+        teamBodyColumnRuteD.textContent = data.rute_d;
+        teamBodyRow.appendChild(teamBodyColumnRuteD);
+
+        const teamBodyColumnRuteE = document.createElement("td");
+        teamBodyColumnRuteE.id = "center-text";
+        teamBodyColumnRuteE.textContent = data.rute_e;
+        teamBodyRow.appendChild(teamBodyColumnRuteE);
+
+        const teamBodyColumnRuteF = document.createElement("td");
+        teamBodyColumnRuteF.id = "center-text";
+        teamBodyColumnRuteF.textContent = data.rute_f;
+        teamBodyRow.appendChild(teamBodyColumnRuteF);
+        
+        const teamBodyColumnEdit = document.createElement("td");
+        const editButton = document.createElement("button");
+        editButton.textContent = "Ret";
+        editButton.classList.add("edit-button");
+        editButton.onclick = () => editTeam(data.id);
+        teamBodyColumnEdit.appendChild(editButton);
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Slet";
+        deleteButton.classList.add("delete-button");
+        deleteButton.onclick = () => deleteTeam(data.id);
+        teamBodyColumnEdit.appendChild(deleteButton);
+        teamBodyRow.appendChild(teamBodyColumnEdit);
+
+        teamBody.appendChild(teamBodyRow);
+    }))
+    .catch(error => console.log(error));
+}
+
+function editTeam(teamId)
+{
+    window.location.href = "hold.html?mode=edit&id=" + teamId;
+}
+
+async function deleteTeam(teamId)
+{
+    if (!confirm("Er du sikker på, at du vil slette holdet?")) return;
+
+    const response = await fetch(getFetchPrefix() + '/api/Teams/DeleteTeamById?id=' + teamId, {
+        method: "DELETE"
+    });
+
+    if (!response.ok)
+    {
+        console.log("Error: " + response.statusText);
+        return;
+    }
+
+    displayTeamPlan();
+    displayAreaPlan();
+}
+
+function createTeam()
+{
+    window.location.href = "hold.html?mode=create";
+}
+
+async function displayAreaPlan()
+{
+    const areaHeader = document.getElementById("area-header");
+    areaHeader.innerHTML = "";
+    const areaBody = document.getElementById("area-body");
+    areaBody.innerHTML = "";
+
+    const login = JSON.parse(sessionStorage.getItem("login")) || [];
+    if (login.length == 0 || login[0].navn.length == 0)
+    {
+        return;
+    }
+
+    const areaHeaderRow = document.createElement("tr");
+    const areaHeaderColumnOmråde = document.createElement("th");
+    areaHeaderColumnOmråde.id = "left-text";
+    areaHeaderColumnOmråde.textContent = "Område";
+    areaHeaderRow.appendChild(areaHeaderColumnOmråde);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnVejnavn = document.createElement("th");
+    areaHeaderColumnVejnavn.id = "left-text";
+    areaHeaderColumnVejnavn.textContent = "Vejnavn";
+    areaHeaderRow.appendChild(areaHeaderColumnVejnavn);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnProdukt1 = document.createElement("th");
+    areaHeaderColumnProdukt1.id = "left-text";
+    areaHeaderColumnProdukt1.textContent = "Prod.1";
+    areaHeaderRow.appendChild(areaHeaderColumnProdukt1);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnProdukt2 = document.createElement("th");
+    areaHeaderColumnProdukt2.id = "left-text";
+    areaHeaderColumnProdukt2.textContent = "Prod.2";
+    areaHeaderRow.appendChild(areaHeaderColumnProdukt2);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnProdukt3 = document.createElement("th");
+    areaHeaderColumnProdukt3.id = "left-text";
+    areaHeaderColumnProdukt3.textContent = "Prod.3";
+    areaHeaderRow.appendChild(areaHeaderColumnProdukt3);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnProdukt4 = document.createElement("th");
+    areaHeaderColumnProdukt4.id = "left-text";
+    areaHeaderColumnProdukt4.textContent = "Prod.4";
+    areaHeaderRow.appendChild(areaHeaderColumnProdukt4);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnProdukt5 = document.createElement("th");
+    areaHeaderColumnProdukt5.id = "left-text";
+    areaHeaderColumnProdukt5.textContent = "Prod.5";
+    areaHeaderRow.appendChild(areaHeaderColumnProdukt5);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnSamletantal = document.createElement("th");
+    areaHeaderColumnSamletantal.id = "right-text";
+    areaHeaderColumnSamletantal.textContent = "Antal";
+    areaHeaderRow.appendChild(areaHeaderColumnSamletantal);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnSamletvægt = document.createElement("th");
+    areaHeaderColumnSamletvægt.id = "right-text";
+    areaHeaderColumnSamletvægt.textContent = "Saml.vægt";
+    areaHeaderRow.appendChild(areaHeaderColumnSamletvægt);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnRute = document.createElement("th");
+    areaHeaderColumnRute.id = "right-text";
+    areaHeaderColumnRute.textContent = "Rute";
+    areaHeaderRow.appendChild(areaHeaderColumnRute);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnChauffør = document.createElement("th");
+    areaHeaderColumnChauffør.id = "left-text";
+    areaHeaderColumnChauffør.textContent = "Chauffør";
+    areaHeaderRow.appendChild(areaHeaderColumnChauffør);
+    areaHeader.appendChild(areaHeaderRow);
+
+    const areaHeaderColumnHjælpere = document.createElement("th");
+    areaHeaderColumnHjælpere.id = "left-text";
+    areaHeaderColumnHjælpere.textContent = "Hjælpere";
+    areaHeaderRow.appendChild(areaHeaderColumnHjælpere);
+    areaHeader.appendChild(areaHeaderRow);
+
+    await fetch(getFetchPrefix() + '/api/Teams/GetAreaPlan')
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        const areaBodyRow = document.createElement("tr");
+
+        const areaBodyColumnOmråde = document.createElement("td");
+        areaBodyColumnOmråde.id = "left-text";
+        areaBodyColumnOmråde.textContent = data.område;
+        areaBodyRow.appendChild(areaBodyColumnOmråde);
+
+        const areaBodyColumnVejnavn = document.createElement("td");
+        areaBodyColumnVejnavn.id = "left-text";
+        areaBodyColumnVejnavn.textContent = data.vejnavn;
+        areaBodyRow.appendChild(areaBodyColumnVejnavn);
+
+        const areaBodyColumnProdukt1 = document.createElement("td");
+        areaBodyColumnProdukt1.id = "center-text";
+        areaBodyColumnProdukt1.textContent = data.produktantal1;
+        areaBodyRow.appendChild(areaBodyColumnProdukt1);
+
+        areaBodyColumnProdukt1.style = data.produktnavn1.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt1.style = data.produktnavn1.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt1.textContent = data.produktnavn1;
+
+        const areaBodyColumnProdukt2 = document.createElement("td");
+        areaBodyColumnProdukt2.id = "center-text";
+        areaBodyColumnProdukt2.textContent = data.produktantal2;
+        areaBodyRow.appendChild(areaBodyColumnProdukt2);
+
+        areaBodyColumnProdukt2.style = data.produktnavn2.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt2.style = data.produktnavn2.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt2.textContent = data.produktnavn2;
+
+        const areaBodyColumnProdukt3 = document.createElement("td");
+        areaBodyColumnProdukt3.id = "center-text";
+        areaBodyColumnProdukt3.textContent = data.produktantal3;
+        areaBodyRow.appendChild(areaBodyColumnProdukt3);
+
+        areaBodyColumnProdukt3.style = data.produktnavn3.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt3.style = data.produktnavn3.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt3.textContent = data.produktnavn3;
+
+        const areaBodyColumnProdukt4 = document.createElement("td");
+        areaBodyColumnProdukt4.id = "center-text";
+        areaBodyColumnProdukt4.textContent = data.produktantal4;
+        areaBodyRow.appendChild(areaBodyColumnProdukt4);
+
+        areaBodyColumnProdukt4.style = data.produktnavn4.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt4.style = data.produktnavn4.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt4.textContent = data.produktnavn4;
+
+        const areaBodyColumnProdukt5 = document.createElement("td");
+        areaBodyColumnProdukt5.id = "center-text";
+        areaBodyColumnProdukt5.textContent = data.produktantal5;
+        areaBodyRow.appendChild(areaBodyColumnProdukt5);
+
+        areaBodyColumnProdukt5.style = data.produktnavn5.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt5.style = data.produktnavn5.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        areaHeaderColumnProdukt5.textContent = data.produktnavn5;
+
+        const areaBodyColumnSamletantal = document.createElement("td");
+        areaBodyColumnSamletantal.id = "right-text";
+        areaBodyColumnSamletantal.textContent = data.samletantal;
+        areaBodyRow.appendChild(areaBodyColumnSamletantal);
+        
+        const areaBodyColumnSamletvægt = document.createElement("td");
+        areaBodyColumnSamletvægt.id = "right-text";
+        areaBodyColumnSamletvægt.textContent = data.samletvægt / 1000;
+        areaBodyRow.appendChild(areaBodyColumnSamletvægt);
+
+        const areaBodyColumnRute = document.createElement("td");
+        areaBodyColumnRute.id = "right-text";
+        areaBodyColumnRute.textContent = data.rute;
+        areaBodyRow.appendChild(areaBodyColumnRute);
+
+        const areaBodyColumnChauffør = document.createElement("td");
+        areaBodyColumnChauffør.id = "left-text";
+        areaBodyColumnChauffør.textContent = data.chauffør;
+        areaBodyRow.appendChild(areaBodyColumnChauffør);
+
+        const areaBodyColumnHjælpere = document.createElement("td");
+        areaBodyColumnHjælpere.id = "left-text";
+        areaBodyColumnHjælpere.textContent = data.hjælpere;
+        areaBodyRow.appendChild(areaBodyColumnHjælpere);
+
+        areaBody.appendChild(areaBodyRow);
+    }))
+    .catch(error => console.log(error));
+}

@@ -166,6 +166,7 @@ async function displayProduct()
     const prodBilledenavn = document.getElementsByClassName("prod-billedenavn")[0];
     const prodBeskrivelse = document.getElementsByClassName("prod-beskrivelse")[0];
     const prodBeskrivelse2 = document.getElementsByClassName("prod-beskrivelse2")[0];
+    const prodKortnavn = document.getElementsByClassName("prod-kortnavn")[0];
     const prodNormalprisperstyk = document.getElementsByClassName("prod-normalprisperstyk")[0];
     const prodTilbudsprisperstyk = document.getElementsByClassName("prod-tilbudsprisperstyk")[0];
     const prodTilbudminstyk = document.getElementsByClassName("prod-tilbudminstyk")[0];
@@ -181,6 +182,7 @@ async function displayProduct()
         prodBilledenavn.value = "";
         prodBeskrivelse.value = "";
         prodBeskrivelse2.value = "";
+        prodKortnavn.value = "";
         prodNormalprisperstyk.value = 0;
         prodTilbudsprisperstyk.value = 0;
         prodTilbudminstyk.value = 0;
@@ -209,6 +211,7 @@ async function displayProduct()
             prodBilledenavn.value = data.billedenavn;
             prodBeskrivelse.value = data.beskrivelse;
             prodBeskrivelse2.value = data.beskrivelse2;
+            prodKortnavn.value = data.kortnavn;
             prodNormalprisperstyk.value = data.normalprisperstyk;
             prodTilbudsprisperstyk.value = data.tilbudsprisperstyk;
             prodTilbudminstyk.value = data.tilbudminstyk;
@@ -255,6 +258,7 @@ async function saveProduct()
     const prodBilledenavn = document.getElementsByClassName("prod-billedenavn")[0];
     const prodBeskrivelse = document.getElementsByClassName("prod-beskrivelse")[0];
     const prodBeskrivelse2 = document.getElementsByClassName("prod-beskrivelse2")[0];
+    const prodKortnavn = document.getElementsByClassName("prod-kortnavn")[0];
     const prodNormalprisperstyk = document.getElementsByClassName("prod-normalprisperstyk")[0];
     const prodTilbudsprisperstyk = document.getElementsByClassName("prod-tilbudsprisperstyk")[0];
     const prodTilbudminstyk = document.getElementsByClassName("prod-tilbudminstyk")[0];
@@ -278,6 +282,12 @@ async function saveProduct()
         return;
     }
 
+    if (prodKortnavn.value.length == 0)
+    {
+        alert("Mangler kort navn");
+        return;
+    }
+
     if (prodNormalprisperstyk.value <= 0)
     {
         alert("Mangler produkt normalpris pr. styk");
@@ -293,6 +303,7 @@ async function saveProduct()
         billedenavn: prodBilledenavn.value ?? "",
         beskrivelse: prodBeskrivelse.value ?? "",
         beskrivelse2: prodBeskrivelse2.value ?? "",
+        kortnavn: prodKortnavn.value ?? "",
         normalprisperstyk: prodNormalprisperstyk.value ?? 0,
         tilbudsprisperstyk: prodTilbudsprisperstyk.value ?? 0,
         tilbudminstyk: prodTilbudminstyk.value ?? 0,

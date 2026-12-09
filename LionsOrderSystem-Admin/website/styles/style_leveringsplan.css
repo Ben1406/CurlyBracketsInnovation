@@ -1,0 +1,267 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto&display=swap");
+
+:root {
+    --base-clr: #11121a;
+    --line-clr: #42434a;
+    --hover-clr: #222533;
+    --text-clr: #e6e6ef;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-family: "Poppins", sans-serif;
+    line-height: 1.5rem;
+}
+
+a {
+    color: var(--text-clr);
+    text-decoration: none;
+}
+
+body {
+    display: grid;
+    grid-template-rows: 60px auto auto auto 1fr;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--base-clr);
+    color: var(--text-clr);
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    align-items: center;
+    background-color: var(--line-clr);
+}
+
+.navbar ul {
+    list-style-type: none;
+    background-color: var(--line-clr);
+}
+
+.navbar li {
+    float: left;
+}
+
+.navbar a {
+    padding-left: 25px;
+    padding-right: 25px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    background-color: var(--hover-clr);
+}
+
+
+.navbar button {
+    width: 80px;
+    padding: 8px;
+    margin-left: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.navbar button:hover {
+    background: white;
+    color: black;
+}
+
+.title1 {
+    display: block;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.title2 {
+    display: block;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.modal-login {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-login.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-login-body {
+    width: 320px;
+    padding: 28px;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: white;
+    position: relative;
+    transform: scale(0.92) translateY(20px);
+    opacity: 0;
+}
+
+.modal-login.active .modal-login-body {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.modal-close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.modal-login-body h2 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-login-body input {
+    width: 298px;
+    padding: 11px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+    transition: 0.2s;
+}
+
+.modal-login-body input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.modal-login-body input::focus {
+    border-color: #ffd54f;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.login-button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #ffd54f;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.team-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.team-table th {
+    background-color: var(--line-clr);
+}
+
+.team-table th, .team-table td {
+    padding: 4px 12px 4px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: normal;
+}
+
+.team-table #left-text {
+    text-align: left;
+}
+
+.team-table #center-text {
+    text-align: center;
+}
+
+.team-table #right-text {
+    text-align: right;
+}
+
+.team-table .th-button {
+    display: flex;
+    justify-content: center;
+}
+
+.team-table button {
+    padding: 4px 12px 4px 12px;
+    margin: 0px 2px 0px 2px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: steelblue;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.team-table button:hover {
+    background-color: orange;
+}
+
+.team-table .create-button {
+    background-color: steelblue;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: white;
+    font-weight: bold;
+}
+
+.area-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: left;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.area-table th {
+    background-color: var(--line-clr);
+}
+
+.area-table th, .area-table td {
+    padding: 4px 12px 4px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: normal;
+}
+
+.area-table #left-text {
+    text-align: left;
+}
+
+.area-table #center-text {
+    text-align: center;
+}
+
+.area-table #right-text {
+    text-align: right;
+}

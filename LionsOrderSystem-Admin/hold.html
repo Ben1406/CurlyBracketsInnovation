@@ -1,0 +1,87 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lions Club Vinderup</title>
+    <link rel="stylesheet" href="website\styles\style_hold.css">
+    <script type="text/javascript" src="website\scripts\script_hold.js" defer></script>
+</head>
+<body onload="pageLoaded()">
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="produkter.html">Produkter</a></li>
+            <li><a href="adresser.html">Adresser</a></li>
+            <li><a href="ordrer.html">Ordrer</a></li>
+            <li><a href="leveringsplan.html">Leveringsplan</a></li>
+        </ul>
+        <button id="user-login" onclick="openLogin()">Login</button>
+        <label class="user-name" id="user-name"></label>
+    </nav>
+
+    <div class="title1">
+        <p id="title1">HOLD</p>
+    </div>
+
+    <div class="team-form" id="team-form">
+        <div>
+            <span id="label-field">Id</span>
+            <input id="input-field" class="team-id" type="number" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Chauffør</span>
+            <input id="input-field" class="team-chauffør" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Telefon</span>
+            <input id="input-field" class="team-telefon" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Last</span>
+            <input id="input-field" class="team-last" type="number" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Hjælpere</span>
+            <input id="input-field" class="team-hjælpere" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Rute A</span>
+            <input id="input-field" class="team-rute-a" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Rute B</span>
+            <input id="input-field" class="team-rute-b" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Rute C</span>
+            <input id="input-field" class="team-rute-c" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Rute D</span>
+            <input id="input-field" class="team-rute-d" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Rute E</span>
+            <input id="input-field" class="team-rute-e" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field">Rute F</span>
+            <input id="input-field" class="team-rute-f" type="text" value=""></input>
+        </div>
+        <div>
+            <span id="label-field"></span>
+            <button id="button-field" class="save-button" onclick="saveTeam()">Gem</button>
+        </div>
+    </div>
+
+    <div class="modal-login" id="modal-login">
+        <div class="modal-login-body">
+            <span class="modal-close" id="modal-close" onclick="closeLogin()">&times;</span>
+            <h2>Login</h2>
+            <input id="user" type="text" placeholder="Initialer"></input>
+            <input id="pass" type="password" placeholder="Adgangskode"></input>
+            <button type="submit" class="login-button" id="login-button" onclick="userLogin()">Login</button>
+        </div>
+    </div>
+</body>
+</html>

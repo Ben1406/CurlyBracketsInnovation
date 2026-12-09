@@ -17,7 +17,8 @@ public class Produkter
     public required string gruppenavn { get; set; } = null!;
     public required string billedenavn { get; set; } = null!;
     public required string beskrivelse { get; set; } = null!;
-    public string? beskrivelse2 { get; set; } = null!;
+    public string? beskrivelse2 { get; set; }
+    public required string kortnavn { get; set; } = null!;
     public required int normalprisperstyk { get; set; }
     public required int tilbudsprisperstyk { get; set; }
     public required int tilbudminstyk { get; set; }

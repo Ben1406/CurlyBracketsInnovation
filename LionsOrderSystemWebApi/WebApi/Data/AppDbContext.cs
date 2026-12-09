@@ -11,7 +11,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<Ordrer> Ordrer{ get; set; }
     public DbSet<OrdreLinjer> OrdreLinjer { get; set; }
     public DbSet<Brugere> Brugere { get; set; }
-    public DbSet<SendMailRequest> SendMail { get; set; }
+    public DbSet<Hold> Hold { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {

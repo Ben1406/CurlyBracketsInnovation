@@ -1,0 +1,54 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lions Club Vinderup</title>
+    <link rel="stylesheet" href="website\styles\style_leveringsplan.css">
+    <script type="text/javascript" src="website\scripts\script_leveringsplan.js" defer></script>
+</head>
+<body onload="pageLoaded()">
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="produkter.html">Produkter</a></li>
+            <li><a href="adresser.html">Adresser</a></li>
+            <li><a href="ordrer.html">Ordrer</a></li>
+            <li><a href="leveringsplan.html">Leveringsplan</a></li>
+        </ul>
+        <button id="user-login" onclick="openLogin()">Login</button>
+        <label class="user-name" id="user-name"></label>
+    </nav>
+
+    <div class="title1">
+        <p>LEVERINGSPLAN</p>
+    </div>
+
+    <div class="team-container">
+        <table class="team-table">
+            <thead id="team-header"></thead>
+            <tbody id="team-body"></tbody>
+        </table>
+    </div>
+
+    <div class="title2">
+        <p>OMRÅDE PLAN</p>
+    </div>
+
+    <div class="area-container">
+        <table class="area-table">
+            <thead id="area-header"></thead>
+            <tbody id="area-body"></tbody>
+        </table>
+    </div>
+
+    <div class="modal-login" id="modal-login">
+        <div class="modal-login-body">
+            <span class="modal-close" id="modal-close" onclick="closeLogin()">&times;</span>
+            <h2>Login</h2>
+            <input id="user" type="text" placeholder="Initialer"></input>
+            <input id="pass" type="password" placeholder="Adgangskode"></input>
+            <button type="submit" class="login-button" id="login-button" onclick="userLogin()">Login</button>
+        </div>
+    </div>
+</body>
+</html>

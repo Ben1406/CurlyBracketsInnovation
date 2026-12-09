@@ -83,8 +83,3 @@ public class FilesController(IWebHostEnvironment env) : ControllerBase
         "image/webp"
     ];
 }
-
-public class Files
-{
-    public string Name { get; set; }
-}

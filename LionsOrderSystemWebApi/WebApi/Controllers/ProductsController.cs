@@ -73,6 +73,7 @@ public class ProductsController : ControllerBase
             dbProdukt.billedenavn = produkt.billedenavn;
             dbProdukt.beskrivelse = produkt.beskrivelse;
             dbProdukt.beskrivelse2 = produkt.beskrivelse2;
+            dbProdukt.kortnavn = produkt.kortnavn;
             dbProdukt.normalprisperstyk = produkt.normalprisperstyk;
             dbProdukt.tilbudsprisperstyk = produkt.tilbudsprisperstyk;
             dbProdukt.tilbudminstyk = produkt.tilbudminstyk;
@@ -110,6 +111,7 @@ public class ProductsController : ControllerBase
                 billedenavn = produkt.billedenavn,
                 beskrivelse = produkt.beskrivelse,
                 beskrivelse2 = produkt.beskrivelse2,
+                kortnavn = produkt.kortnavn,
                 normalprisperstyk = produkt.normalprisperstyk,
                 tilbudsprisperstyk = produkt.tilbudsprisperstyk,
                 tilbudminstyk = produkt.tilbudminstyk,
