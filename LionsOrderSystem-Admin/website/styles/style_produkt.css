@@ -24,7 +24,7 @@ a {
 
 body {
     display: grid;
-    grid-template-rows: 60px auto 1fr;
+    grid-template-rows: 60px auto 600px auto 1fr;
     min-height: 100vh;
     min-height: 100dvh;
     background-color: var(--base-clr);
@@ -185,6 +185,14 @@ body {
     font-weight: normal;
 }
 
+.product-form select {
+    width: 312px;
+    margin-right: 0px;
+    padding: 4px 0px 4px 0px;
+    font-size: 16px;
+    font-weight: normal;
+}
+
 .product-form input[type="checkbox"] {
     width: 42px;
     margin-right: 270px;
@@ -209,6 +217,23 @@ body {
     font-weight: normal;
 }
 
+.logo-form {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    height: 180px;
+    width: 120px;
+    border-color: gray;
+    border-width: 1px;
+    border-style: solid;
+    font-size: 12px;
+}
+
+.product-logo {
+    height: 180px;
+    width: 120px;
+}
+
 .save-button {
     width: 88px;
     margin-right: 220px;
@@ -222,6 +247,18 @@ body {
     cursor: pointer;
 }
 
-.save-button:hover {
+.image-button {
+    width: 28px;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: steelblue;
+    color: white;
+    cursor: pointer;
+}
+
+.save-button:hover, .image-button:hover {
     background-color: orange;
 }

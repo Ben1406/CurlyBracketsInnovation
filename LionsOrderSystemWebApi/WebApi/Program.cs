@@ -18,7 +18,6 @@ var app = builder.Build();
 Log.Write("WebApi starter");
 
 app.UsePathBase(new PathString("/api"));
-app.MapHealthChecks(new PathString("/health"));
 
 app.UseHttpsRedirection();
 app.UseRouting();
@@ -34,16 +33,20 @@ if (app.Environment.IsDevelopment())
     .AllowAnyHeader()
     .AllowAnyMethod());
 }
-
-if (app.Environment.IsProduction())
+else
 {
     app.UseCors(options => options
-    .WithOrigins("https://lcvinderup.dk", "https://admin.lcvinderup.dk")
+    .WithOrigins(
+        "https://lcvinderup.dk",
+        "https://www.lcvinderup.dk",
+        "https://admin.lcvinderup.dk"
+        )
     .AllowAnyHeader()
     .AllowAnyMethod());
 }
 
 app.UseAuthorization();
+app.MapHealthChecks(new PathString("/health"));
 app.MapControllers();
 
 var response = await PublicApiClient.SyncAllAddressFor7830();

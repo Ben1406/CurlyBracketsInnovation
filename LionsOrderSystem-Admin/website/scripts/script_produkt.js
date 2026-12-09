@@ -1,9 +1,10 @@
 let body = document.querySelector('body')
 
-function pageLoaded() {
+async function pageLoaded() {
     checkIfUserIsLoggedIn();
     showUsername();
-    displayProduct();
+    await fillLogoList();
+    await displayProduct();
 }
 
 function getFetchPrefix()
@@ -125,11 +126,13 @@ function showUsername()
 async function displayProduct()
 {
     const productForm = document.getElementById("product-form");
+    const logoForm = document.getElementById("logo-form");
 
     const login = JSON.parse(sessionStorage.getItem("login")) || [];
     if (login.length == 0 || login[0].navn.length == 0)
     {
         productForm.style.display = "none";
+        logoForm.style.display = "none";
         return;
     }
 
@@ -141,10 +144,12 @@ async function displayProduct()
     if (paramMode != "edit" && paramMode != "copy" && paramMode != "create")
     {
         productForm.style.display = "none";
+        logoForm.style.display = "none";
         return;
     }
 
     productForm.style.display = "flex";
+    logoForm.style.display = "block";
 
     const title1 = document.getElementById("title1");
     var titleText = "";
@@ -184,37 +189,60 @@ async function displayProduct()
 
     if (paramMode == "edit" || paramMode == "copy")
     {
-        try {
-            await fetch(getFetchPrefix() + '/api/Products/GetProductById/' + paramId)
-            .then(res => { return res.json(); })
-            .then(data => {
-                if (paramMode == "copy")
-                {
-                    prodId.value = "";
-                    prodId.disabled = false;
-                }
-                if (paramMode == "edit")
-                {
-                    prodId.value = data.id;
-                    prodId.disabled = true;
-                }
-                prodAktiv.checked = data.aktiv;
-                prodUdsolgt.checked = data.udsolgt;
-                prodIkkeFrigivet.checked = data.ikkefrigivet;
-                prodGruppenavn.value = data.gruppenavn;
-                prodBilledenavn.value = data.billedenavn;
-                prodBeskrivelse.value = data.beskrivelse;
-                prodBeskrivelse2.value = data.beskrivelse2;
-                prodNormalprisperstyk.value = data.normalprisperstyk;
-                prodTilbudsprisperstyk.value = data.tilbudsprisperstyk;
-                prodTilbudminstyk.value = data.tilbudminstyk;
-                prodVægtperstyk.value = data.vægtperstyk;
-            })
-        } catch (error) {
-            productForm.style.display = "none";
-            return;
-        }
+        await fetch(getFetchPrefix() + '/api/Products/GetProductById/' + paramId)
+        .then(res => { return res.json(); })
+        .then(data => {
+            if (paramMode == "copy")
+            {
+                prodId.value = "";
+                prodId.disabled = false;
+            }
+            if (paramMode == "edit")
+            {
+                prodId.value = data.id;
+                prodId.disabled = true;
+            }
+            prodAktiv.checked = data.aktiv;
+            prodUdsolgt.checked = data.udsolgt;
+            prodIkkeFrigivet.checked = data.ikkefrigivet;
+            prodGruppenavn.value = data.gruppenavn;
+            prodBilledenavn.value = data.billedenavn;
+            prodBeskrivelse.value = data.beskrivelse;
+            prodBeskrivelse2.value = data.beskrivelse2;
+            prodNormalprisperstyk.value = data.normalprisperstyk;
+            prodTilbudsprisperstyk.value = data.tilbudsprisperstyk;
+            prodTilbudminstyk.value = data.tilbudminstyk;
+            prodVægtperstyk.value = data.vægtperstyk;
+
+            displayProductLogo();
+        })
     }
+}
+
+async function displayProductLogo()
+{
+    const productLogo = document.getElementsByClassName("product-logo")[0];
+    const prodBilledenavn = document.getElementsByClassName("prod-billedenavn")[0];
+    const imageName = prodBilledenavn.value;
+
+    productLogo.src = "https://lcvinderup.dk/website/images/" + imageName;
+}
+
+async function fillLogoList()
+{
+    const prodBilledenavn = document.getElementsByClassName("prod-billedenavn")[0];
+    prodBilledenavn.innerHTML = "";
+
+    await fetch(getFetchPrefix() + '/api/Files/GetListOfFiles')
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        const logoOption = document.createElement("option");
+        logoOption.value = data.name;
+        const span = document.createElement("span");
+        span.textContent = data.name;
+        logoOption.appendChild(span);
+        prodBilledenavn.appendChild(logoOption);
+    }));
 }
 
 async function saveProduct()

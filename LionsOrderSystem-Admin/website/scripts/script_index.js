@@ -116,10 +116,8 @@ function showUsername()
     if (loginUser.length > 0 && loginUser[0].navn.length > 0)
     {
         loginButton.textContent = loginUser[0].initialer;
-        console.log("Logged in as: " + loginUser[0].initialer);
     } else {
         loginButton.textContent = "Login";
-        console.log("Logged out");
     }
 }
 
@@ -143,15 +141,20 @@ function displayDashbord()
 
 async function updateProducts()
 {
+    var countSale = 0;
     var countActive = 0;
     var countTotal = 0;
 
     await fetch(getFetchPrefix() + '/api/Products/GetAllProducts/Alle')
     .then(res => { return res.json(); })
     .then(data => data.forEach(data => {
-        countTotal += 1;
+        if (data.aktiv && !data.udsolgt && !data.ikkefrigivet) countSale += 1;
         if (data.aktiv) countActive += 1;
+        countTotal += 1;
     }));
+
+    const prodSale = document.getElementById("prod-sale");
+    prodSale.textContent = "Til salg: " + countSale;
 
     const prodActive = document.getElementById("prod-active");
     prodActive.textContent = "Aktive: " + countActive;
@@ -162,15 +165,20 @@ async function updateProducts()
 
 async function updateAddresses()
 {
+    var countRoutes = 0;
     var countActive = 0;
     var countTotal = 0;
 
     await fetch(getFetchPrefix() + '/api/Addresses/GetAllAddresses?onlyActive=false')
     .then(res => { return res.json(); })
     .then(data => data.forEach(data => {
-        countTotal += 1;
+        if (data.x_rute != null && data.x_rute.length > 0) countRoutes += 1;
         if (data.x_aktiv) countActive += 1;
+        countTotal += 1;
     }));
+
+    const addrRoutes = document.getElementById("addr-routes");
+    addrRoutes.textContent = "Med rute: " + countRoutes;
 
     const addrActive = document.getElementById("addr-active");
     addrActive.textContent = "Aktive: " + countActive;
@@ -181,19 +189,24 @@ async function updateAddresses()
 
 async function updateOrders()
 {
-    var countBetalt = 0;
+    var countPrice = 0;
     var countTotal = 0;
+    var countBetalt = 0;
 
     await fetch(getFetchPrefix() + '/api/Orders/GetAllOrders?onlyNotPayed=false')
     .then(res => { return res.json(); })
     .then(data => data.forEach(data => {
+        countPrice += data.totalpris
         countTotal += 1;
         if (data.betalingsdato > "2000-01-01") countBetalt += 1;
     }));
 
-    const ordPaid = document.getElementById("ord-paid");
-    ordPaid.textContent = "Betalt: " + countBetalt;
+    const ordPrice = document.getElementById("ord-price");
+    ordPrice.textContent = "Beløb: " + countPrice;
 
     const ordTotal = document.getElementById("ord-total");
     ordTotal.textContent = "Bestilt: " + countTotal;
+
+    const ordPaid = document.getElementById("ord-paid");
+    ordPaid.textContent = "Betalt: " + countBetalt;
 }

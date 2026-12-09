@@ -151,28 +151,23 @@ async function displayOrder()
     const ordNote = document.getElementsByClassName("ord-note")[0];
     const ordTotalprice = document.getElementsByClassName("ord-totalprice")[0];
 
-    try {
-        await fetch(getFetchPrefix() + '/api/Orders/GetOrderById/' + paramId)
-        .then(res => { return res.json(); })
-        .then(data => {
-            ordId.value = data.ordreid;
-            ordId.disabled = true;
+    await fetch(getFetchPrefix() + '/api/Orders/GetOrderById/' + paramId)
+    .then(res => { return res.json(); })
+    .then(data => {
+        ordId.value = data.ordreid;
+        ordId.disabled = true;
 
-            ordOrderdate.value = dateFns.format(data.bestillingsdato, "yyyy-MM-dd");
-            ordPaymentdate.value = data.betalingsdato > "2000-01-01" ? dateFns.format(data.betalingsdato, "yyyy-MM-dd") : null;
-            ordName.value = data.navn;
-            ordAddress.value = data.adresse;
-            ordPhone.value = data.telefon;
-            ordMail.value = data.mail;
-            ordDelivery.value = data.leveringsmetode;
-            ordPayment.value = data.betalingsmetode;
-            ordNote.value = data.note;
-            ordTotalprice.value = data.totalpris;
-        })
-    } catch (error) {
-        //orderForm.style.display = "none";
-        return;
-    }
+        ordOrderdate.value = dateFns.format(data.bestillingsdato, "yyyy-MM-dd");
+        ordPaymentdate.value = data.betalingsdato > "2000-01-01" ? dateFns.format(data.betalingsdato, "yyyy-MM-dd") : null;
+        ordName.value = data.navn;
+        ordAddress.value = data.adresse;
+        ordPhone.value = data.telefon;
+        ordMail.value = data.mail;
+        ordDelivery.value = data.leveringsmetode;
+        ordPayment.value = data.betalingsmetode;
+        ordNote.value = data.note;
+        ordTotalprice.value = data.totalpris;
+    })
 }
 
 async function saveOrder()

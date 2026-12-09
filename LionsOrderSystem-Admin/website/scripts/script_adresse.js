@@ -152,23 +152,18 @@ async function displayAddress()
     const addrRute = document.getElementsByClassName("addr-rute")[0];
     const addrBetegnelse = document.getElementsByClassName("addr-betegnelse")[0];
 
-    try {
-        await fetch(getFetchPrefix() + '/api/Addresses/GetAddressById/' + paramId)
-        .then(res => { return res.json(); })
-        .then(data => {
-            addrId.value = data.id;
-            addrId.disabled = true;
-            addrBetegnelse.value = data.betegnelse;
-            addrBetegnelse.disabled = true;
+    await fetch(getFetchPrefix() + '/api/Addresses/GetAddressById/' + paramId)
+    .then(res => { return res.json(); })
+    .then(data => {
+        addrId.value = data.id;
+        addrId.disabled = true;
+        addrBetegnelse.value = data.betegnelse;
+        addrBetegnelse.disabled = true;
 
-            addrAktiv.checked = data.x_aktiv ?? false;
-            addrOmråde.value = data.x_område;
-            addrRute.value = data.x_rute;
-        })
-    } catch (error) {
-        productForm.style.display = "none";
-        return;
-    }
+        addrAktiv.checked = data.x_aktiv ?? false;
+        addrOmråde.value = data.x_område;
+        addrRute.value = data.x_rute;
+    })
 }
 
 async function saveAddress()

@@ -46,7 +46,7 @@
         </div>
         <div>
             <span id="label-field">Billede navn</span>
-            <input id="input-field" class="prod-billedenavn" type="text" value=""></input>
+            <select class="prod-billedenavn" onchange="displayProductLogo()"></select>
         </div>
         <div>
             <span id="label-field">Beskrivelse</span>
@@ -75,6 +75,18 @@
         <div>
             <span id="label-field"></span>
             <button id="button-field" class="save-button" onclick="saveProduct()">Gem</button>
+        </div>
+    </div>
+
+    <div class="logo-form" id="logo-form">
+        <div>
+            <img class="product-logo" src="" alt="venter på foto">
+        </div>
+        <div>
+            <span>Optimal størrelse:</span>
+        </div>
+        <div>
+            <span>180x120 pixels</span>
         </div>
     </div>
 
