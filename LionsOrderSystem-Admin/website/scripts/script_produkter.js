@@ -172,6 +172,12 @@ async function displayProducts()
     tableHeaderRow.appendChild(tableHeaderColumnNormalpris);
     tableHeader.appendChild(tableHeaderRow);
 
+    const tableHeaderColumnOrdreantal = document.createElement("th");
+    tableHeaderColumnOrdreantal.id = "right-text";
+    tableHeaderColumnOrdreantal.textContent = "Ordre antal";
+    tableHeaderRow.appendChild(tableHeaderColumnOrdreantal);
+    tableHeader.appendChild(tableHeaderRow);
+
     const tableHeaderColumnCreate = document.createElement("th");
     tableHeaderColumnCreate.classList.add("th-button");
     const createButton = document.createElement("button");
@@ -216,6 +222,11 @@ async function displayProducts()
         tableBodyColumnNormalpris.id = "right-text";
         tableBodyColumnNormalpris.textContent = data.normalprisperstyk;
         tableBodyRow.appendChild(tableBodyColumnNormalpris);
+
+        const tableBodyColumnOrdreantal = document.createElement("td");
+        tableBodyColumnOrdreantal.id = "right-text";
+        tableBodyColumnOrdreantal.textContent = data.ordreantal;
+        tableBodyRow.appendChild(tableBodyColumnOrdreantal);
 
         const tableBodyColumnEdit = document.createElement("td");
         const editButton = document.createElement("button");

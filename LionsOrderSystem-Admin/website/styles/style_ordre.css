@@ -24,7 +24,7 @@ a {
 
 body {
     display: grid;
-    grid-template-rows: 60px auto 1fr;
+    grid-template-rows: 60px auto auto 1fr;
     min-height: 100vh;
     min-height: 100dvh;
     background-color: var(--base-clr);
@@ -50,6 +50,7 @@ body {
 }
 
 .navbar a {
+
     padding-left: 25px;
     padding-right: 25px;
     padding-top: 18px;
@@ -241,3 +242,36 @@ body {
 .save-button:hover {
     background-color: orange;
 }
+
+.table-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 80px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.item-table th {
+    background-color: var(--line-clr);
+}
+
+.item-table th, .item-table td {
+    padding: 4px 12px 4px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: normal;
+}
+
+.item-table #left-text {
+    text-align: left;
+}
+
+.item-table #center-text {
+    text-align: center;
+}
+
+.item-table #right-text {
+    text-align: right;
+}
+

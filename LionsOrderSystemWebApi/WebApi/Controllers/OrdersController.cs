@@ -89,7 +89,7 @@ public class OrdersController : ControllerBase
         try
         {
             var ordreLinjer = _dbContext.OrdreLinjer.Where(o => o.ordreid == ordreid).OrderBy(o => o.ordrelinjeid).ToList();
-            if (ordreLinjer is null) return NotFound("Ordrelinjer med ordreid blev ikke fundet.");
+            if (ordreLinjer is null) return BadRequest("[]");
             return await Task.FromResult(Ok(ordreLinjer));
         }
         catch (Exception ex)

@@ -42,3 +42,8 @@ public class OrdreLinjer
     public int? tilbudminstyk { get; set; }
     public required int totalpris { get; set; }
 }
+
+public class OrdreMængde
+{
+    public int? Antal { get; set; }
+}

@@ -24,4 +24,7 @@ public class Produkter
     public required int tilbudminstyk { get; set; }
     public required int vægtperstyk { get; set; }
     public required bool slettet { get; set; }
+
+    [NotMapped]
+    public int? ordreantal { get; set; }
 }

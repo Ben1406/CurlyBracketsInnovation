@@ -149,22 +149,34 @@ public class TeamsController : ControllerBase
 
             var produktid1 = "";
             var produktnavn1 = "";
+            var produktantaltotal1 = 0;
             var produktid2 = "";
             var produktnavn2 = "";
+            var produktantaltotal2 = 0;
             var produktid3 = "";
             var produktnavn3 = "";
+            var produktantaltotal3 = 0;
             var produktid4 = "";
             var produktnavn4 = "";
+            var produktantaltotal4 = 0;
             var produktid5 = "";
             var produktnavn5 = "";
+            var produktantaltotal5 = 0;
             var produktid6 = "";
             var produktnavn6 = "";
+            var produktantaltotal6 = 0;
             var produktid7 = "";
             var produktnavn7 = "";
+            var produktantaltotal7 = 0;
             var produktid8 = "";
             var produktnavn8 = "";
+            var produktantaltotal8 = 0;
             var produktid9 = "";
             var produktnavn9 = "";
+            var produktantaltotal9 = 0;
+
+            var totalantal = 0;
+            var totalvægt = 0;
 
             // Hent alle ordrer som ikke er slettet
             // ... som knyttes sammen med 'OrdreLinjer' + 'Produkter' + 'Adresser'
@@ -179,8 +191,8 @@ public class TeamsController : ControllerBase
                 where o.slettet == false
                 select new AreaPlanTemp
                 {
-                    område = o.leveringsmetode == "henter-selv" ? 0 : (a.x_område ?? 99),
-                    rute = o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "99,1"),
+                    område = o.leveringsmetode == "henter-selv" ? 0 : (a.x_område ?? 999),
+                    rute = o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9"),
                     vejnavn = o.leveringsmetode == "henter-selv" ? "Nr. Bjertvej" : (a.vejnavn ?? "Nr. Bjertvej"),
                     produktid = ol.produktid,
                     produktnavn = p.kortnavn,
@@ -201,7 +213,7 @@ public class TeamsController : ControllerBase
             // Generer Områdeplan
             for (var o = 0; o < områder.Count; o++)
             {
-                var område = (områder[o] ?? 99);
+                var område = (områder[o] ?? 999);
 
                 var produktantal1 = 0;
                 var produktantal2 = 0;
@@ -237,54 +249,81 @@ public class TeamsController : ControllerBase
                                 produktid1 = ordrer[ol].produktid;
                                 produktnavn1 = ordrer[ol].produktnavn;
                                 produktantal1 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal1 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                             else if (produktid2 == "" || produktid2 == ordrer[ol].produktid)
                             {
                                 produktid2 = ordrer[ol].produktid;
                                 produktnavn2 = ordrer[ol].produktnavn;
                                 produktantal2 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal2 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                             else if (produktid3 == "" || produktid3 == ordrer[ol].produktid)
                             {
                                 produktid3 = ordrer[ol].produktid;
                                 produktnavn3 = ordrer[ol].produktnavn;
                                 produktantal3 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal3 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                             else if (produktid4 == "" || produktid4 == ordrer[ol].produktid)
                             {
                                 produktid4 = ordrer[ol].produktid;
                                 produktnavn4 = ordrer[ol].produktnavn;
                                 produktantal4 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal4 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                             else if (produktid5 == "" || produktid5 == ordrer[ol].produktid)
                             {
                                 produktid5 = ordrer[ol].produktid;
                                 produktnavn5 = ordrer[ol].produktnavn;
                                 produktantal5 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal5 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                             else if (produktid6 == "" || produktid6 == ordrer[ol].produktid)
                             {
                                 produktid6 = ordrer[ol].produktid;
                                 produktnavn6 = ordrer[ol].produktnavn;
                                 produktantal6 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal6 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                             else if (produktid7 == "" || produktid7 == ordrer[ol].produktid)
                             {
                                 produktid7 = ordrer[ol].produktid;
                                 produktnavn7 = ordrer[ol].produktnavn;
                                 produktantal7 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal7 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                             else if (produktid8 == "" || produktid8 == ordrer[ol].produktid)
                             {
                                 produktid8 = ordrer[ol].produktid;
                                 produktnavn8 = ordrer[ol].produktnavn;
                                 produktantal8 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal8 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                             else if (produktid9 == "" || produktid9 == ordrer[ol].produktid)
                             {
                                 produktid9 = ordrer[ol].produktid;
                                 produktnavn9 = ordrer[ol].produktnavn;
                                 produktantal9 += ordrer[ol].ordreantal ?? 0;
+                                produktantaltotal9 += ordrer[ol].ordreantal ?? 0;
+                                totalantal += ordrer[ol].ordreantal ?? 0;
+                                totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
                         }
                     }
@@ -309,6 +348,22 @@ public class TeamsController : ControllerBase
                     areaPlan.Add(plan);
                 }
             }
+
+            var total = new AreaPlan()
+            {
+                samletantal = totalantal,
+                samletvægt = totalvægt,
+                produktantal1 = produktantaltotal1,
+                produktantal2 = produktantaltotal2,
+                produktantal3 = produktantaltotal3,
+                produktantal4 = produktantaltotal4,
+                produktantal5 = produktantaltotal5,
+                produktantal6 = produktantaltotal6,
+                produktantal7 = produktantaltotal7,
+                produktantal8 = produktantaltotal8,
+                produktantal9 = produktantaltotal9
+            };
+            areaPlan.Add(total);
 
             var hold = _dbContext.Hold.ToList();
 

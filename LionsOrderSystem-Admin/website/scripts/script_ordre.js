@@ -1,9 +1,10 @@
 let body = document.querySelector('body')
 
-function pageLoaded() {
+async function pageLoaded() {
     checkIfUserIsLoggedIn();
     showUsername();
-    displayOrder();
+    await displayOrder();
+    await displayOrderLines();
 }
 
 function getFetchPrefix()
@@ -35,6 +36,7 @@ function openLogin()
     modalLogin.classList.add("active");
     showUsername();
     displayOrder();
+    displayOrderLines();
 }
 
 function closeLogin()
@@ -43,6 +45,7 @@ function closeLogin()
     modalLogin.classList.remove("active");
     showUsername();
     displayOrder();
+    displayOrderLines();
 }
 
 async function userLogin()
@@ -50,6 +53,7 @@ async function userLogin()
     sessionStorage.removeItem("login");
     showUsername();
     displayOrder();
+    displayOrderLines();
 
     var name = "";
 
@@ -82,6 +86,7 @@ async function userLogin()
         alert("Initialer eller adgangskode er forkert");
         showUsername();
         displayOrder();
+        displayOrderLines();
         return;
     }
 
@@ -96,6 +101,7 @@ async function userLogin()
     modalLogin.classList.remove("active");
     showUsername();
     displayOrder();
+    displayOrderLines();
 }
 
 function checkIfUserIsLoggedIn()
@@ -168,6 +174,78 @@ async function displayOrder()
         ordNote.value = data.note;
         ordTotalprice.value = data.totalpris;
     })
+}
+
+async function displayOrderLines()
+{
+    const tableHeader = document.getElementById("table-header");
+    tableHeader.innerHTML = "";
+    const tableBody = document.getElementById("table-body");
+    tableBody.innerHTML = "";
+
+    const login = JSON.parse(sessionStorage.getItem("login")) || [];
+    if (login.length == 0 || login[0].navn.length == 0)
+    {
+        return;
+    }
+
+    var url_string = window.location.href;
+    var url = new URL(url_string);
+    var paramId = url.searchParams.get("id");
+
+    const tableHeaderRow = document.createElement("tr");
+
+    const tableHeaderColumnProductid = document.createElement("th");
+    tableHeaderColumnProductid.id = "left-text";
+    tableHeaderColumnProductid.textContent = "Produkt";
+    tableHeaderRow.appendChild(tableHeaderColumnProductid);
+    tableHeader.appendChild(tableHeaderRow);
+
+    const tableHeaderColumnProduktbeskrivelse = document.createElement("th");
+    tableHeaderColumnProduktbeskrivelse.id = "left-text";
+    tableHeaderColumnProduktbeskrivelse.textContent = "Beskrivelse";
+    tableHeaderRow.appendChild(tableHeaderColumnProduktbeskrivelse);
+    tableHeader.appendChild(tableHeaderRow);
+
+    const tableHeaderColumnAntal = document.createElement("th");
+    tableHeaderColumnAntal.id = "right-text";
+    tableHeaderColumnAntal.textContent = "Antal";
+    tableHeaderRow.appendChild(tableHeaderColumnAntal);
+    tableHeader.appendChild(tableHeaderRow);
+
+    const tableHeaderColumnTotalpris = document.createElement("th");
+    tableHeaderColumnTotalpris.id = "right-text";
+    tableHeaderColumnTotalpris.textContent = "Pris";
+    tableHeaderRow.appendChild(tableHeaderColumnTotalpris);
+    tableHeader.appendChild(tableHeaderRow);
+
+    await fetch(getFetchPrefix() + '/api/Orders/GetAllOrderLines/' + paramId)
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        const tableBodyRow = document.createElement("tr");
+
+        const tableBodyColumnProduktid = document.createElement("td");
+        tableBodyColumnProduktid.id = "left-text";
+        tableBodyColumnProduktid.textContent = data.produktid;
+        tableBodyRow.appendChild(tableBodyColumnProduktid);
+
+        const tableBodyColumnProduktbeskrivelse = document.createElement("td");
+        tableBodyColumnProduktbeskrivelse.id = "left-text";
+        tableBodyColumnProduktbeskrivelse.textContent = data.produktbeskrivelse;
+        tableBodyRow.appendChild(tableBodyColumnProduktbeskrivelse);
+
+        const tableBodyColumnAntal = document.createElement("td");
+        tableBodyColumnAntal.id = "right-text";
+        tableBodyColumnAntal.textContent = data.antal;
+        tableBodyRow.appendChild(tableBodyColumnAntal);
+
+        const tableBodyColumnTotalpris = document.createElement("td");
+        tableBodyColumnTotalpris.id = "right-text";
+        tableBodyColumnTotalpris.textContent = data.totalpris;
+        tableBodyRow.appendChild(tableBodyColumnTotalpris);
+
+        tableBody.appendChild(tableBodyRow);
+    }));
 }
 
 async function saveOrder()

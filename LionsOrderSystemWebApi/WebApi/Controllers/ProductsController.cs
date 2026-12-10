@@ -23,11 +23,21 @@ public class ProductsController : ControllerBase
             if (gruppenavn == "Alle")
             {
                 var produkter = _dbContext.Produkter.Where(p => p.slettet == false).OrderBy(p => p.id).ToList();
+                for (int p = 0; p < produkter.Count; p++)
+                {
+                    var ordreMængde = GetOrderQuantityByProductId(produkter[p].id ?? "");
+                    produkter[p].ordreantal = ordreMængde.Antal;
+                }
                 return await Task.FromResult(Ok(produkter));
             }
             else
             {
                 var produkter = _dbContext.Produkter.Where(p => p.slettet == false && p.gruppenavn == gruppenavn).OrderBy(p => p.id).ToList();
+                for (int p = 0; p < produkter.Count; p++)
+                {
+                    var ordreMængde = GetOrderQuantityByProductId(produkter[p].id ?? "");
+                    produkter[p].ordreantal = ordreMængde.Antal;
+                }
                 return await Task.FromResult(Ok(produkter));
             }
         }
@@ -44,6 +54,9 @@ public class ProductsController : ControllerBase
         try
         {
             var produkt = _dbContext.Produkter.FirstOrDefault(p => p.id == id);
+
+            var ordreMængde = GetOrderQuantityByProductId(produkt?.id ?? "");
+            produkt?.ordreantal = ordreMængde.Antal;
 
             if (produkt is null) return NotFound("");
             return await Task.FromResult(Ok(produkt));
@@ -152,5 +165,28 @@ public class ProductsController : ControllerBase
             Log.Write($"Fejlede under DeleteProductById: {ex}");
             return NotFound("Fejlede under DeleteProductById");
         }
+    }
+
+    private OrdreMængde GetOrderQuantityByProductId(string produktid)
+    {
+        var ordreMængder = (
+        from o in _dbContext.Ordrer
+        join ol in _dbContext.OrdreLinjer on o.ordreid equals ol.ordreid
+            into olx from ol in olx.DefaultIfEmpty()
+        where o.slettet == false && ol.produktid == produktid
+        select new OrdreMængde
+        {
+            Antal = ol.antal
+        })
+        .ToList();
+
+        var antal = 0;
+        for (var m = 0; m < ordreMængder.Count; m++)
+        {
+            antal += ordreMængder[m].Antal ?? 0;
+        }
+
+        var ordreMængde = new OrdreMængde() { Antal = antal };
+        return ordreMængde;
     }
 }

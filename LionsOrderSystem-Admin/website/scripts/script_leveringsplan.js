@@ -244,7 +244,7 @@ async function displayTeamPlan()
         teamBodyRow.appendChild(teamBodyColumnLast);
 
         const teamBodyColumnHjælpere= document.createElement("td");
-        teamBodyColumnHjælpere.id = "center-text";
+        teamBodyColumnHjælpere.id = "left-text";
         teamBodyColumnHjælpere.textContent = data.hjælpere;
         teamBodyRow.appendChild(teamBodyColumnHjælpere);
 
@@ -418,11 +418,13 @@ async function displayAreaPlan()
         const areaBodyColumnOmråde = document.createElement("td");
         areaBodyColumnOmråde.id = "left-text";
         areaBodyColumnOmråde.textContent = data.område;
+        areaBodyColumnOmråde.style = data.område == null ? "border-width: 0px" : areaBodyColumnOmråde.style;
         areaBodyRow.appendChild(areaBodyColumnOmråde);
 
         const areaBodyColumnVejnavn = document.createElement("td");
         areaBodyColumnVejnavn.id = "left-text";
         areaBodyColumnVejnavn.textContent = data.vejnavn;
+        areaBodyColumnVejnavn.style = data.område == null ? "border-width: 0px" : areaBodyColumnVejnavn.style;
         areaBodyRow.appendChild(areaBodyColumnVejnavn);
 
         const areaBodyColumnProdukt1 = document.createElement("td");
@@ -483,16 +485,19 @@ async function displayAreaPlan()
         const areaBodyColumnRute = document.createElement("td");
         areaBodyColumnRute.id = "right-text";
         areaBodyColumnRute.textContent = data.rute;
+        areaBodyColumnRute.style = data.område == null ? "border-width: 0px" : areaBodyColumnRute.style;
         areaBodyRow.appendChild(areaBodyColumnRute);
 
         const areaBodyColumnChauffør = document.createElement("td");
         areaBodyColumnChauffør.id = "left-text";
         areaBodyColumnChauffør.textContent = data.chauffør;
+        areaBodyColumnChauffør.style = data.område == null ? "border-width: 0px" : areaBodyColumnChauffør.style;
         areaBodyRow.appendChild(areaBodyColumnChauffør);
 
         const areaBodyColumnHjælpere = document.createElement("td");
         areaBodyColumnHjælpere.id = "left-text";
         areaBodyColumnHjælpere.textContent = data.hjælpere;
+        areaBodyColumnHjælpere.style = data.område == null ? "border-width: 0px" : areaBodyColumnHjælpere.style;
         areaBodyRow.appendChild(areaBodyColumnHjælpere);
 
         areaBody.appendChild(areaBodyRow);
