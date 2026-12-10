@@ -225,7 +225,7 @@ async function displayProducts()
 
         const tableBodyColumnOrdreantal = document.createElement("td");
         tableBodyColumnOrdreantal.id = "right-text";
-        tableBodyColumnOrdreantal.textContent = data.ordreantal;
+        tableBodyColumnOrdreantal.textContent = data.ordreantal > 0 ? data.ordreantal : null;
         tableBodyRow.appendChild(tableBodyColumnOrdreantal);
 
         const tableBodyColumnEdit = document.createElement("td");
