@@ -42,44 +42,44 @@ public class FilesController(IWebHostEnvironment env) : ControllerBase
         }
     }
 
-    [HttpPost("UploadImage")]
-    [RequestSizeLimit(10_485_760)]
-    public async Task<ActionResult> UploadImage(IFormFile? file)
-    {
-        try
-        {
-            if (file is null || file.Length == 0)
-            {
-                return BadRequest(new { message = "No file uploaded." });
-            }
+    //[HttpPost("UploadImage")]
+    //[RequestSizeLimit(10_485_760)]
+    //public async Task<ActionResult> UploadImage(IFormFile? file)
+    //{
+    //    try
+    //    {
+    //        if (file is null || file.Length == 0)
+    //        {
+    //            return BadRequest(new { message = "No file uploaded." });
+    //        }
 
-            if (!AllowedMimeTypes.Contains(file.ContentType))
-            {
-                return BadRequest(new { message = "Invalid image format." });
-            }
+    //        if (!AllowedMimeTypes.Contains(file.ContentType))
+    //        {
+    //            return BadRequest(new { message = "Invalid image format." });
+    //        }
 
-            var webRoot = env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-            var uploadPath = Path.Combine(webRoot, "website/images");
+    //        var webRoot = env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+    //        var uploadPath = Path.Combine(webRoot, "website/images");
 
-            var safeFileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
-            var fullPath = Path.Combine(uploadPath, safeFileName);
+    //        var safeFileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+    //        var fullPath = Path.Combine(uploadPath, safeFileName);
 
-            await using var stream = new FileStream(fullPath, FileMode.Create);
-            await file.CopyToAsync(stream);
+    //        await using var stream = new FileStream(fullPath, FileMode.Create);
+    //        await file.CopyToAsync(stream);
 
-            return Ok(new { fileName = safeFileName });
-        }
-        catch (Exception ex)
-        {
-            Log.Write($"Fejlede under UploadImage: {ex}");
-            return NotFound("Fejlede under UploadImage");
-        }
-    }
+    //        return Ok(new { fileName = safeFileName });
+    //    }
+    //    catch (Exception ex)
+    //    {
+    //        Log.Write($"Fejlede under UploadImage: {ex}");
+    //        return NotFound("Fejlede under UploadImage");
+    //    }
+    //}
 
-    private static readonly string[] AllowedMimeTypes =
-    [
-        "image/jpeg",
-        "image/png",
-        "image/webp"
-    ];
+    //private static readonly string[] AllowedMimeTypes =
+    //[
+    //    "image/jpeg",
+    //    "image/png",
+    //    "image/webp"
+    //];
 }

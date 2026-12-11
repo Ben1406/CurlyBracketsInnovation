@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WebApi.Controllers;
 
 namespace WebApi.Data;
 

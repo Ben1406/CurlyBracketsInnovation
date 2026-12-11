@@ -107,7 +107,7 @@ public class MailController : ControllerBase
             if (ordre?.leveringsmetode == "stil-i-indkørsel") deliveryText = "Leveres - Stilles i min indkørsel";
             if (ordre?.leveringsmetode == "stil-i-carport") deliveryText = "Leveres - Stilles i min carport/garage";
             if (ordre?.leveringsmetode == "stil-under-halvtag") deliveryText = "Leveres - Stilles under mit halvtag";
-            if (ordre?.leveringsmetode == "stil--på-terrasse") deliveryText = "Leveres - Stilles på min terrasse";
+            if (ordre?.leveringsmetode == "stil-på-terrasse") deliveryText = "Leveres - Stilles på min terrasse";
             if (ordre?.leveringsmetode == "stil-i-trillebør") deliveryText = "Leveres - Stilles i min trillebør";
             if (ordre?.leveringsmetode == "stil-i-skur") deliveryText = "Leveres - Stilles i mit skur";
             if (ordre?.leveringsmetode == "læs-bemærkning") deliveryText = "Har skrevet det i bemærkning";

@@ -1,6 +1,6 @@
 namespace WebApi.Data;
 
-public class AreaPlan
+public class OmrådePlan
 {
     public int id { get; set; }
 
@@ -51,7 +51,7 @@ public class AreaPlan
     public int? produktantal9 { get; set; }
 }
 
-public class AreaPlanTemp
+public class OmrådePlanTemp
 {
     public int? område { get; set; }
     public string? rute { get; set; }

@@ -46,4 +46,5 @@ public class OrdreLinjer
 public class OrdreMængde
 {
     public int? Antal { get; set; }
+    public int? Vægt { get; set; }
 }

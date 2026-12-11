@@ -21,6 +21,42 @@ public class TeamsController : ControllerBase
         try
         {
             var hold = _dbContext.Hold.OrderBy(h => h.id).ToList();
+            for (var h = 0; h < hold.Count; h++)
+            {
+                var ordrer = await (
+                    from o in _dbContext.Ordrer
+                    join ol in _dbContext.OrdreLinjer on o.ordreid equals ol.ordreid
+                        into olx from ol in olx.DefaultIfEmpty()
+                    join p in _dbContext.Produkter on ol.produktid equals p.id
+                        into px from p in px.DefaultIfEmpty()
+                    join a in _dbContext.Adresser on o.adresse equals a.betegnelse
+                        into ax from a in ax.DefaultIfEmpty()
+                    where o.slettet == false && (
+                        (o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9")) == hold[h].rute_a ||
+                        (o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9")) == hold[h].rute_b ||
+                        (o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9")) == hold[h].rute_c ||
+                        (o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9")) == hold[h].rute_d ||
+                        (o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9")) == hold[h].rute_e ||
+                        (o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9")) == hold[h].rute_f)
+                    select new OrdreMængde
+                    {
+                        Antal = ol.antal,
+                        Vægt = ol.antal * p.vægtperstyk
+                    }
+                )
+                .ToListAsync();
+
+                var ordreantal = 0;
+                var ordrevægt = 0;
+
+                for (var o = 0; o < ordrer.Count; o++)
+                {
+                    ordreantal += ordrer[o].Antal ?? 0;
+                    ordrevægt += ordrer[o].Vægt ?? 0;
+                }
+
+                hold[h].ordrevægt = ordrevægt;
+            }
             return await Task.FromResult(Ok(hold));
         }
         catch (Exception ex)
@@ -36,7 +72,7 @@ public class TeamsController : ControllerBase
         try
         {
             var hold = _dbContext.Hold.FirstOrDefault(h => h.id == id);
-
+                
             if (hold is null) return NotFound("");
             return await Task.FromResult(Ok(hold));
         }
@@ -46,7 +82,7 @@ public class TeamsController : ControllerBase
             return NotFound("Fejlede under GetTeamById");
         }
     }
-
+                
     [HttpPost("ModifyTeam")]
     public async Task<ActionResult<bool>> ModifyTeam(Hold hold)
     {
@@ -57,7 +93,7 @@ public class TeamsController : ControllerBase
             {
                 return await Task.FromResult(Ok(false));
             }
-
+                
             dbHold.chauffør = hold.chauffør;
             dbHold.telefon = hold.telefon;
             dbHold.last = hold.last;
@@ -69,7 +105,7 @@ public class TeamsController : ControllerBase
             dbHold.rute_e = hold.rute_e;
             dbHold.rute_f = hold.rute_f;
             await _dbContext.SaveChangesAsync();
-
+                
             return await Task.FromResult(Ok(true));
         }
         catch (Exception ex)
@@ -78,7 +114,7 @@ public class TeamsController : ControllerBase
             return NotFound("Fejlede under ModifyTeam");
         }
     }
-
+                
     [HttpPost("CreateTeam")]
     public async Task<ActionResult<bool>> CreateTeam(Hold hold)
     {
@@ -89,7 +125,7 @@ public class TeamsController : ControllerBase
             {
                 return await Task.FromResult(Ok(false));
             }
-
+                
             var nytHold = new Hold
             {
                 id = hold.id,
@@ -104,10 +140,10 @@ public class TeamsController : ControllerBase
                 rute_e = hold.rute_e,
                 rute_f = hold.rute_f
             };
-
+                
             _dbContext.Hold.Add(nytHold);
             await _dbContext.SaveChangesAsync();
-
+                
             return await Task.FromResult(Ok(true));
         }
         catch (Exception ex)
@@ -116,7 +152,7 @@ public class TeamsController : ControllerBase
             return NotFound("Fejlede under CreateTeam");
         }
     }
-
+                
     [HttpDelete("DeleteTeamById")]
     public async Task<ActionResult<bool>> DeleteTeamById(int id)
     {
@@ -127,10 +163,10 @@ public class TeamsController : ControllerBase
             {
                 return await Task.FromResult(Ok(false));
             }
-
+                
             _dbContext.Remove(dbHold);
             await _dbContext.SaveChangesAsync();
-
+                
             return await Task.FromResult(Ok(true));
         }
         catch (Exception ex)
@@ -141,11 +177,11 @@ public class TeamsController : ControllerBase
     }
 
     [HttpGet("GetAreaPlan")]
-    public async Task<ActionResult<AreaPlan>> GetAreaPlan()
+    public async Task<ActionResult<OmrådePlan>> GetAreaPlan()
     {
         try
         {
-            var areaPlan = new List<AreaPlan>();
+            var områdePlan = new List<OmrådePlan>();
 
             var produktid1 = "";
             var produktnavn1 = "";
@@ -189,7 +225,7 @@ public class TeamsController : ControllerBase
                 join a in _dbContext.Adresser on o.adresse equals a.betegnelse
                     into ax from a in ax.DefaultIfEmpty()
                 where o.slettet == false
-                select new AreaPlanTemp
+                select new OmrådePlanTemp
                 {
                     område = o.leveringsmetode == "henter-selv" ? 0 : (a.x_område ?? 999),
                     rute = o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9"),
@@ -226,7 +262,7 @@ public class TeamsController : ControllerBase
                 var produktantal9 = 0;
 
                 // Find unikke vejnavne i de unikke områder
-                var vejnavne = ordrer
+                var veje_ruter = ordrer
                     .Where(a => a.område == område)
                     .Select(a => new { a.vejnavn, a.rute })
                     .Distinct()
@@ -235,14 +271,14 @@ public class TeamsController : ControllerBase
                     .ToList();
 
                 // Samle data på de unikke vejnavne
-                for (var v = 0; v < vejnavne.Count; v++)
+                for (var v = 0; v < veje_ruter.Count; v++)
                 {
-                    var samletantal = ordrer.Where(o => o.vejnavn == vejnavne[v].vejnavn).Sum(o => o.ordreantal);
-                    var samletvægt = ordrer.Where(o => o.vejnavn == vejnavne[v].vejnavn).Sum(o => o.ordrevægt);
+                    var samletantal = ordrer.Where(o => o.vejnavn == veje_ruter[v].vejnavn && o.rute == veje_ruter[v].rute).Sum(o => o.ordreantal);
+                    var samletvægt = ordrer.Where(o => o.vejnavn == veje_ruter[v].vejnavn && o.rute == veje_ruter[v].rute).Sum(o => o.ordrevægt);
 
                     for (var ol = 0; ol < ordrer.Count; ol++)
                     {
-                        if (ordrer[ol].vejnavn == vejnavne[v].vejnavn)
+                        if (ordrer[ol].vejnavn == veje_ruter[v].vejnavn && ordrer[ol].rute == veje_ruter[v].rute)
                         {
                             if (produktid1 == "" || produktid1 == ordrer[ol].produktid)
                             {
@@ -328,11 +364,11 @@ public class TeamsController : ControllerBase
                         }
                     }
 
-                    var plan = new AreaPlan()
+                    var plan = new OmrådePlan()
                     {
                         område = område,
-                        rute = vejnavne[v].rute,
-                        vejnavn = vejnavne[v].vejnavn,
+                        rute = veje_ruter[v].rute,
+                        vejnavn = veje_ruter[v].vejnavn,
                         samletantal = samletantal,
                         samletvægt = samletvægt,
                         produktantal1 = produktantal1,
@@ -345,11 +381,11 @@ public class TeamsController : ControllerBase
                         produktantal8 = produktantal8,
                         produktantal9 = produktantal9
                     };
-                    areaPlan.Add(plan);
+                    områdePlan.Add(plan);
                 }
             }
 
-            var total = new AreaPlan()
+            var total = new OmrådePlan()
             {
                 samletantal = totalantal,
                 samletvægt = totalvægt,
@@ -363,73 +399,73 @@ public class TeamsController : ControllerBase
                 produktantal8 = produktantaltotal8,
                 produktantal9 = produktantaltotal9
             };
-            areaPlan.Add(total);
+            områdePlan.Add(total);
 
             var hold = _dbContext.Hold.ToList();
 
             // Find og sæt holdene
-            for (int a = 0; a < areaPlan.Count; a++)
+            for (int a = 0; a < områdePlan.Count; a++)
             {
-                areaPlan[a].produktid1 = produktid1;
-                areaPlan[a].produktnavn1 = produktnavn1;
-                areaPlan[a].produktid2 = produktid2;
-                areaPlan[a].produktnavn2 = produktnavn2;
-                areaPlan[a].produktid3 = produktid3;
-                areaPlan[a].produktnavn3 = produktnavn3;
-                areaPlan[a].produktid4 = produktid4;
-                areaPlan[a].produktnavn4 = produktnavn4;
-                areaPlan[a].produktid5 = produktid5;
-                areaPlan[a].produktnavn5 = produktnavn5;
-                areaPlan[a].produktid6 = produktid6;
-                areaPlan[a].produktnavn6 = produktnavn6;
-                areaPlan[a].produktid7 = produktid7;
-                areaPlan[a].produktnavn7 = produktnavn7;
-                areaPlan[a].produktid8 = produktid8;
-                areaPlan[a].produktnavn8 = produktnavn8;
-                areaPlan[a].produktid9 = produktid9;
-                areaPlan[a].produktnavn9 = produktnavn9;
+                områdePlan[a].produktid1 = produktid1;
+                områdePlan[a].produktnavn1 = produktnavn1;
+                områdePlan[a].produktid2 = produktid2;
+                områdePlan[a].produktnavn2 = produktnavn2;
+                områdePlan[a].produktid3 = produktid3;
+                områdePlan[a].produktnavn3 = produktnavn3;
+                områdePlan[a].produktid4 = produktid4;
+                områdePlan[a].produktnavn4 = produktnavn4;
+                områdePlan[a].produktid5 = produktid5;
+                områdePlan[a].produktnavn5 = produktnavn5;
+                områdePlan[a].produktid6 = produktid6;
+                områdePlan[a].produktnavn6 = produktnavn6;
+                områdePlan[a].produktid7 = produktid7;
+                områdePlan[a].produktnavn7 = produktnavn7;
+                områdePlan[a].produktid8 = produktid8;
+                områdePlan[a].produktnavn8 = produktnavn8;
+                områdePlan[a].produktid9 = produktid9;
+                områdePlan[a].produktnavn9 = produktnavn9;
 
                 for (int h = 0; h < hold.Count; h++)
                 {
-                    if (hold[h].rute_a == areaPlan[a].rute)
+                    if (hold[h].rute_a == områdePlan[a].rute)
                     {
-                        areaPlan[a].chauffør = hold[h].chauffør;
-                        areaPlan[a].hjælpere = hold[h].hjælpere;
+                        områdePlan[a].chauffør = hold[h].chauffør;
+                        områdePlan[a].hjælpere = hold[h].hjælpere;
                     }
-                    if (hold[h].rute_b == areaPlan[a].rute)
+                    if (hold[h].rute_b == områdePlan[a].rute)
                     {
-                        areaPlan[a].chauffør = hold[h].chauffør;
-                        areaPlan[a].hjælpere = hold[h].hjælpere;
+                        områdePlan[a].chauffør = hold[h].chauffør;
+                        områdePlan[a].hjælpere = hold[h].hjælpere;
                     }
-                    if (hold[h].rute_c == areaPlan[a].rute)
+                    if (hold[h].rute_c == områdePlan[a].rute)
                     {
-                        areaPlan[a].chauffør = hold[h].chauffør;
-                        areaPlan[a].hjælpere = hold[h].hjælpere;
+                        områdePlan[a].chauffør = hold[h].chauffør;
+                        områdePlan[a].hjælpere = hold[h].hjælpere;
                     }
-                    if (hold[h].rute_d == areaPlan[a].rute)
+                    if (hold[h].rute_d == områdePlan[a].rute)
                     {
-                        areaPlan[a].chauffør = hold[h].chauffør;
-                        areaPlan[a].hjælpere = hold[h].hjælpere;
+                        områdePlan[a].chauffør = hold[h].chauffør;
+                        områdePlan[a].hjælpere = hold[h].hjælpere;
                     }
-                    if (hold[h].rute_e == areaPlan[a].rute)
+                    if (hold[h].rute_e == områdePlan[a].rute)
                     {
-                        areaPlan[a].chauffør = hold[h].chauffør;
-                        areaPlan[a].hjælpere = hold[h].hjælpere;
+                        områdePlan[a].chauffør = hold[h].chauffør;
+                        områdePlan[a].hjælpere = hold[h].hjælpere;
                     }
-                    if (hold[h].rute_f == areaPlan[a].rute)
+                    if (hold[h].rute_f == områdePlan[a].rute)
                     {
-                        areaPlan[a].chauffør = hold[h].chauffør;
-                        areaPlan[a].hjælpere = hold[h].hjælpere;
+                        områdePlan[a].chauffør = hold[h].chauffør;
+                        områdePlan[a].hjælpere = hold[h].hjælpere;
                     }
                 }
             }
 
-            var sortedAreaPlan = areaPlan
+            var sorteretOmrådePlan = områdePlan
                 .OrderBy(o => o.område)
                 .ThenBy(o => o.vejnavn)
                 .ToList();
 
-            return await Task.FromResult(Ok(sortedAreaPlan));
+            return await Task.FromResult(Ok(sorteretOmrådePlan));
         }
         catch (Exception ex)
         {

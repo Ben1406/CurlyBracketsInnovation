@@ -21,4 +21,7 @@ public class Hold
     public string? rute_d { get; set; }
     public string? rute_e { get; set; }
     public string? rute_f { get; set; }
+
+    [NotMapped]
+    public int? ordrevægt { get; set; }
 }

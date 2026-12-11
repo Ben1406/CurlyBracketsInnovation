@@ -142,71 +142,66 @@ async function displayTeamPlan()
     }
 
     const teamHeaderRow = document.createElement("tr");
+
     const teamHeaderColumnId = document.createElement("th");
     teamHeaderColumnId.id = "left-text";
     teamHeaderColumnId.textContent = "Id";
     teamHeaderRow.appendChild(teamHeaderColumnId);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnChauffør = document.createElement("th");
     teamHeaderColumnChauffør.id = "left-text";
     teamHeaderColumnChauffør.textContent = "Chauffør";
     teamHeaderRow.appendChild(teamHeaderColumnChauffør);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnTelefon = document.createElement("th");
     teamHeaderColumnTelefon.id = "left-text";
     teamHeaderColumnTelefon.textContent = "Telefon";
     teamHeaderRow.appendChild(teamHeaderColumnTelefon);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnLast = document.createElement("th");
     teamHeaderColumnLast.id = "center-text";
     teamHeaderColumnLast.textContent = "Last (kg)";
     teamHeaderRow.appendChild(teamHeaderColumnLast);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnHjælpere = document.createElement("th");
     teamHeaderColumnHjælpere.id = "left-text";
     teamHeaderColumnHjælpere.textContent = "Hjælpere";
     teamHeaderRow.appendChild(teamHeaderColumnHjælpere);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnRuteA = document.createElement("th");
     teamHeaderColumnRuteA.id = "center-text";
     teamHeaderColumnRuteA.textContent = "Rute A";
     teamHeaderRow.appendChild(teamHeaderColumnRuteA);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnRuteB = document.createElement("th");
     teamHeaderColumnRuteB.id = "center-text";
     teamHeaderColumnRuteB.textContent = "Rute B";
     teamHeaderRow.appendChild(teamHeaderColumnRuteB);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnRuteC = document.createElement("th");
     teamHeaderColumnRuteC.id = "center-text";
     teamHeaderColumnRuteC.textContent = "Rute C";
     teamHeaderRow.appendChild(teamHeaderColumnRuteC);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnRuteD = document.createElement("th");
     teamHeaderColumnRuteD.id = "center-text";
     teamHeaderColumnRuteD.textContent = "Rute D";
     teamHeaderRow.appendChild(teamHeaderColumnRuteD);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnRuteE = document.createElement("th");
     teamHeaderColumnRuteE.id = "center-text";
     teamHeaderColumnRuteE.textContent = "Rute E";
     teamHeaderRow.appendChild(teamHeaderColumnRuteE);
-    teamHeader.appendChild(teamHeaderRow);
 
     const teamHeaderColumnRuteF = document.createElement("th");
     teamHeaderColumnRuteF.id = "center-text";
     teamHeaderColumnRuteF.textContent = "Rute F";
     teamHeaderRow.appendChild(teamHeaderColumnRuteF);
-    teamHeader.appendChild(teamHeaderRow);
+
+    const teamHeaderColumnOrdrevægt = document.createElement("th");
+    teamHeaderColumnOrdrevægt.id = "right-text";
+    teamHeaderColumnOrdrevægt.textContent = "Total (kg)";
+    teamHeaderRow.appendChild(teamHeaderColumnOrdrevægt);
 
     const teamHeaderColumnCreate = document.createElement("th");
     teamHeaderColumnCreate.classList.add("th-button");
@@ -216,6 +211,7 @@ async function displayTeamPlan()
     createButton.onclick = () => createTeam();
     teamHeaderColumnCreate.appendChild(createButton);
     teamHeaderRow.appendChild(teamHeaderColumnCreate);
+
     teamHeader.appendChild(teamHeaderRow);
 
     await fetch(getFetchPrefix() + '/api/Teams/GetAllTeams')
@@ -277,7 +273,12 @@ async function displayTeamPlan()
         teamBodyColumnRuteF.id = "center-text";
         teamBodyColumnRuteF.textContent = data.rute_f;
         teamBodyRow.appendChild(teamBodyColumnRuteF);
-        
+
+        const teamBodyColumnOrdrevægt = document.createElement("td");
+        teamBodyColumnOrdrevægt.id = "right-text";
+        teamBodyColumnOrdrevægt.textContent = data.ordrevægt / 1000;
+        teamBodyRow.appendChild(teamBodyColumnOrdrevægt);
+
         const teamBodyColumnEdit = document.createElement("td");
         const editButton = document.createElement("button");
         editButton.textContent = "Ret";
@@ -388,7 +389,7 @@ async function displayAreaPlan()
 
     const areaHeaderColumnSamletvægt = document.createElement("th");
     areaHeaderColumnSamletvægt.id = "right-text";
-    areaHeaderColumnSamletvægt.textContent = "Saml.vægt";
+    areaHeaderColumnSamletvægt.textContent = "Vægt";
     areaHeaderRow.appendChild(areaHeaderColumnSamletvægt);
     areaHeader.appendChild(areaHeaderRow);
 
@@ -429,7 +430,7 @@ async function displayAreaPlan()
 
         const areaBodyColumnProdukt1 = document.createElement("td");
         areaBodyColumnProdukt1.id = "center-text";
-        areaBodyColumnProdukt1.textContent = data.produktantal1;
+        areaBodyColumnProdukt1.textContent = data.produktantal1 > 0 ? data.produktantal1 : null;
         areaBodyRow.appendChild(areaBodyColumnProdukt1);
 
         areaBodyColumnProdukt1.style = data.produktnavn1.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
@@ -438,7 +439,7 @@ async function displayAreaPlan()
 
         const areaBodyColumnProdukt2 = document.createElement("td");
         areaBodyColumnProdukt2.id = "center-text";
-        areaBodyColumnProdukt2.textContent = data.produktantal2;
+        areaBodyColumnProdukt2.textContent = data.produktantal2 > 0 ? data.produktantal2 : null;
         areaBodyRow.appendChild(areaBodyColumnProdukt2);
 
         areaBodyColumnProdukt2.style = data.produktnavn2.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
@@ -447,7 +448,7 @@ async function displayAreaPlan()
 
         const areaBodyColumnProdukt3 = document.createElement("td");
         areaBodyColumnProdukt3.id = "center-text";
-        areaBodyColumnProdukt3.textContent = data.produktantal3;
+        areaBodyColumnProdukt3.textContent = data.produktantal3 > 0 ? data.produktantal3 : null;
         areaBodyRow.appendChild(areaBodyColumnProdukt3);
 
         areaBodyColumnProdukt3.style = data.produktnavn3.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
@@ -456,7 +457,7 @@ async function displayAreaPlan()
 
         const areaBodyColumnProdukt4 = document.createElement("td");
         areaBodyColumnProdukt4.id = "center-text";
-        areaBodyColumnProdukt4.textContent = data.produktantal4;
+        areaBodyColumnProdukt4.textContent = data.produktantal4 > 0 ? data.produktantal4 : null;
         areaBodyRow.appendChild(areaBodyColumnProdukt4);
 
         areaBodyColumnProdukt4.style = data.produktnavn4.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
@@ -465,7 +466,7 @@ async function displayAreaPlan()
 
         const areaBodyColumnProdukt5 = document.createElement("td");
         areaBodyColumnProdukt5.id = "center-text";
-        areaBodyColumnProdukt5.textContent = data.produktantal5;
+        areaBodyColumnProdukt5.textContent = data.produktantal5 > 0 ? data.produktantal5 : null;
         areaBodyRow.appendChild(areaBodyColumnProdukt5);
 
         areaBodyColumnProdukt5.style = data.produktnavn5.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
