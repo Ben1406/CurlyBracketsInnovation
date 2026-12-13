@@ -505,3 +505,8 @@ async function displayAreaPlan()
     }))
     .catch(error => console.log(error));
 }
+
+async function generatePlanPdf()
+{
+    alert("Er ikke implementeret endnu - der arbejdes på sagen");
+}

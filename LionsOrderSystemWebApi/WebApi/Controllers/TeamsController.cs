@@ -237,6 +237,7 @@ public class TeamsController : ControllerBase
                     ordrevægt = ol.antal * p.vægtperstyk
                 }
             )
+            .OrderBy(ol => ol.produktid)
             .ToListAsync();
 
             // Hent unikke områder på alle adresser

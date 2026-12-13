@@ -63,7 +63,6 @@ body {
     background-color: var(--hover-clr);
 }
 
-
 .navbar button {
     width: 80px;
     padding: 8px;
@@ -84,7 +83,6 @@ body {
 .title1 {
     display: block;
     margin-top: 50px;
-    margin-bottom: 50px;
     text-align: center;
     font-size: 24px;
     font-weight: bold;
@@ -93,10 +91,35 @@ body {
 .title2 {
     display: block;
     margin-top: 50px;
-    margin-bottom: 50px;
+    margin-bottom: 20px;
     text-align: center;
     font-size: 24px;
     font-weight: bold;
+}
+
+.generate-plan-pdf {
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.generate-plan-pdf .plan-pdf {
+    padding: 6px 12px 6px 12px;
+    margin: 0px 2px 0px 2px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: steelblue;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+
+}
+
+.generate-plan-pdf button:hover {
+    background-color: orange;
 }
 
 .modal-login {
