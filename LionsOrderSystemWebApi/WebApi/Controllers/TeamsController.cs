@@ -474,4 +474,274 @@ public class TeamsController : ControllerBase
             return NotFound("Fejlede under GetTeamById");
         }
     }
+
+    [HttpGet("GenerateDeliveringFilesPdf")]
+    public async Task<ActionResult<OmrådePlan>> GenerateDeliveringFilesPdf()
+    {
+        try
+        {
+            var sedler = new List<Sedler>();
+
+            var produktid1 = "";
+            var produktnavn1 = "";
+            var produktantal1 = 0;
+            var produktantaltotal1 = 0;
+            var produktid2 = "";
+            var produktnavn2 = "";
+            var produktantal2 = 0;
+            var produktantaltotal2 = 0;
+            var produktid3 = "";
+            var produktnavn3 = "";
+            var produktantal3 = 0;
+            var produktantaltotal3 = 0;
+            var produktid4 = "";
+            var produktnavn4 = "";
+            var produktantal4 = 0;
+            var produktantaltotal4 = 0;
+            var produktid5 = "";
+            var produktnavn5 = "";
+            var produktantal5 = 0;
+            var produktantaltotal5 = 0;
+            var produktid6 = "";
+            var produktnavn6 = "";
+            var produktantal6 = 0;
+            var produktantaltotal6 = 0;
+            var produktid7 = "";
+            var produktnavn7 = "";
+            var produktantal7 = 0;
+            var produktantaltotal7 = 0;
+            var produktid8 = "";
+            var produktnavn8 = "";
+            var produktantal8 = 0;
+            var produktantaltotal8 = 0;
+            var produktid9 = "";
+            var produktnavn9 = "";
+            var produktantal9 = 0;
+            var produktantaltotal9 = 0;
+
+            var id = 0;
+            var side = 0;
+            var senesteRute = "x";
+            var senesteVejnavn = "x";
+
+            // Hent alle ordrer som ikke er slettet
+            // ... som knyttes sammen med 'OrdreLinjer' + 'Produkter' + 'Adresser'
+            var ordrer = await (
+                from o in _dbContext.Ordrer
+                join ol in _dbContext.OrdreLinjer on o.ordreid equals ol.ordreid
+                    into olx from ol in olx.DefaultIfEmpty()
+                join p in _dbContext.Produkter on ol.produktid equals p.id
+                    into px from p in px.DefaultIfEmpty()
+                join a in _dbContext.Adresser on o.adresse equals a.betegnelse
+                    into ax from a in ax.DefaultIfEmpty()
+                where o.slettet == false
+                select new SedlerTemp
+                {
+                    navn = o.navn,
+                    vejnavn = o.leveringsmetode == "henter-selv" ? "Nr. Bjertvej" : (a.vejnavn ?? "Nr. Bjertvej"),
+                    husnr = o.leveringsmetode == "henter-selv" ? "22" : (a.husnr ?? "22"),
+                    rute = o.leveringsmetode == "henter-selv" ? "0,1" : (a.x_rute ?? "999,9"),
+                    leveringsmetode = o.leveringsmetode,
+                    note = o.note,
+                    produktid = ol.produktid,
+                    produktnavn = p.kortnavn,
+                    produktvægt = p.vægtperstyk,
+                    ordreantal = ol.antal,
+                    ordrevægt = ol.antal * p.vægtperstyk
+                }
+            )
+            .OrderBy(ol => ol.produktid)
+            .ToListAsync();
+
+            // Hent unikke ruter og veje på alle adresser
+            var ruter_veje = ordrer
+                .Select(o => new { o.rute, o.vejnavn })
+                .Distinct()
+                .Select(o => new Roads { rute = o.rute, vejnavn = o.vejnavn })
+                .OrderBy(r => r.rute)
+                .ThenBy(r => r.vejnavn)
+                .ToList();
+
+            // Generer Sedler
+            for (var rv = 0; rv < ruter_veje.Count; rv++)
+            {
+                id += 1;
+                var rute = ruter_veje[rv].rute;
+                var vejnavn = ruter_veje[rv].vejnavn;
+
+                if (rute != senesteRute || vejnavn != senesteVejnavn)
+                {
+                    senesteRute = rute;
+                    senesteVejnavn = vejnavn;
+                    produktantal1 = 0;
+                    produktantaltotal1 = 0;
+                }
+
+                for (var ol = 0; ol < ordrer.Count; ol++)
+                {
+                    if (ordrer[ol].rute == rute && ordrer[ol].vejnavn == vejnavn)
+                    {
+                        if (produktid1 == "" || produktid1 == ordrer[ol].produktid)
+                        {
+                            produktid1 = ordrer[ol].produktid;
+                            produktnavn1 = ordrer[ol].produktnavn;
+                            produktantal1 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal1 += ordrer[ol].ordreantal ?? 0;
+                        }
+                        else if (produktid2 == "" || produktid2 == ordrer[ol].produktid)
+                        {
+                            produktid2 = ordrer[ol].produktid;
+                            produktnavn2 = ordrer[ol].produktnavn;
+                            produktantal2 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal2 += ordrer[ol].ordreantal ?? 0;
+                        }
+                        else if (produktid3 == "" || produktid3 == ordrer[ol].produktid)
+                        {
+                            produktid3 = ordrer[ol].produktid;
+                            produktnavn3 = ordrer[ol].produktnavn;
+                            produktantal3 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal3 += ordrer[ol].ordreantal ?? 0;
+                        }
+                        else if (produktid4 == "" || produktid4 == ordrer[ol].produktid)
+                        {
+                            produktid4 = ordrer[ol].produktid;
+                            produktnavn4 = ordrer[ol].produktnavn;
+                            produktantal4 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal4 += ordrer[ol].ordreantal ?? 0;
+                        }
+                        else if (produktid5 == "" || produktid5 == ordrer[ol].produktid)
+                        {
+                            produktid5 = ordrer[ol].produktid;
+                            produktnavn5 = ordrer[ol].produktnavn;
+                            produktantal5 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal5 += ordrer[ol].ordreantal ?? 0;
+                        }
+                        else if (produktid6 == "" || produktid6 == ordrer[ol].produktid)
+                        {
+                            produktid6 = ordrer[ol].produktid;
+                            produktnavn6 = ordrer[ol].produktnavn;
+                            produktantal6 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal6 += ordrer[ol].ordreantal ?? 0;
+                        }
+                        else if (produktid7 == "" || produktid7 == ordrer[ol].produktid)
+                        {
+                            produktid7 = ordrer[ol].produktid;
+                            produktnavn7 = ordrer[ol].produktnavn;
+                            produktantal7 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal7 += ordrer[ol].ordreantal ?? 0;
+                        }
+                        else if (produktid8 == "" || produktid8 == ordrer[ol].produktid)
+                        {
+                            produktid8 = ordrer[ol].produktid;
+                            produktnavn8 = ordrer[ol].produktnavn;
+                            produktantal8 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal8 += ordrer[ol].ordreantal ?? 0;
+                        }
+                        else if (produktid9 == "" || produktid9 == ordrer[ol].produktid)
+                        {
+                            produktid9 = ordrer[ol].produktid;
+                            produktnavn9 = ordrer[ol].produktnavn;
+                            produktantal9 += ordrer[ol].ordreantal ?? 0;
+                            produktantaltotal9 += ordrer[ol].ordreantal ?? 0;
+                        }
+
+                        var seddel = new Sedler()
+                        {
+                            id = id,
+                            side = side,
+                            rute = rute,
+                            navn = ordrer[ol].navn,
+                            vejnavn = vejnavn,
+                            husnr = ordrer[ol].husnr,
+                            leveringsmetode = ordrer[ol].leveringsmetode,
+                            note = ordrer[ol].note,
+                            produktantal1 = produktantal1,
+                            produktantal2 = produktantal2,
+                            produktantal3 = produktantal3,
+                            produktantal4 = produktantal4,
+                            produktantal5 = produktantal5,
+                            produktantal6 = produktantal6,
+                            produktantal7 = produktantal7,
+                            produktantal8 = produktantal8,
+                            produktantal9 = produktantal9
+                        };
+
+                        sedler.Add(seddel);
+                    }
+                }
+            }
+
+            var hold = _dbContext.Hold.ToList();
+
+            // Find og sæt holdene
+            for (int a = 0; a < sedler.Count; a++)
+            {
+                sedler[a].produktid1 = produktid1;
+                sedler[a].produktnavn1 = produktnavn1;
+                sedler[a].produktid2 = produktid2;
+                sedler[a].produktnavn2 = produktnavn2;
+                sedler[a].produktid3 = produktid3;
+                sedler[a].produktnavn3 = produktnavn3;
+                sedler[a].produktid4 = produktid4;
+                sedler[a].produktnavn4 = produktnavn4;
+                sedler[a].produktid5 = produktid5;
+                sedler[a].produktnavn5 = produktnavn5;
+                sedler[a].produktid6 = produktid6;
+                sedler[a].produktnavn6 = produktnavn6;
+                sedler[a].produktid7 = produktid7;
+                sedler[a].produktnavn7 = produktnavn7;
+                sedler[a].produktid8 = produktid8;
+                sedler[a].produktnavn8 = produktnavn8;
+                sedler[a].produktid9 = produktid9;
+                sedler[a].produktnavn9 = produktnavn9;
+
+                for (int h = 0; h < hold.Count; h++)
+                {
+                    if (hold[h].rute_a == sedler[a].rute)
+                    {
+                        sedler[a].chauffør = hold[h].chauffør;
+                        sedler[a].hjælpere = hold[h].hjælpere;
+                        sedler[a].last = hold[h].last;
+                    }
+                    if (hold[h].rute_b == sedler[a].rute)
+                    {
+                        sedler[a].chauffør = hold[h].chauffør;
+                        sedler[a].hjælpere = hold[h].hjælpere;
+                        sedler[a].last = hold[h].last;
+                    }
+                    if (hold[h].rute_c == sedler[a].rute)
+                    {
+                        sedler[a].chauffør = hold[h].chauffør;
+                        sedler[a].hjælpere = hold[h].hjælpere;
+                        sedler[a].last = hold[h].last;
+                    }
+                    if (hold[h].rute_d == sedler[a].rute)
+                    {
+                        sedler[a].chauffør = hold[h].chauffør;
+                        sedler[a].hjælpere = hold[h].hjælpere;
+                        sedler[a].last = hold[h].last;
+                    }
+                    if (hold[h].rute_e == sedler[a].rute)
+                    {
+                        sedler[a].chauffør = hold[h].chauffør;
+                        sedler[a].hjælpere = hold[h].hjælpere;
+                        sedler[a].last = hold[h].last;
+                    }
+                    if (hold[h].rute_f == sedler[a].rute)
+                    {
+                        sedler[a].chauffør = hold[h].chauffør;
+                        sedler[a].hjælpere = hold[h].hjælpere;
+                        sedler[a].last = hold[h].last;
+                    }
+                }
+            }
+
+            return await Task.FromResult(Ok(sedler));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under GenerateDeliveringFilesPdf: {ex}");
+            return NotFound("Fejlede under GenerateDeliveringFilesPdf");
+        }
+    }
 }
