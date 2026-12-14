@@ -1,10 +1,11 @@
 let body = document.querySelector('body')
 
-function pageLoaded() {
+async function pageLoaded() {
     checkIfUserIsLoggedIn();
     showUsername();
     displayTeamPlan();
     displayAreaPlan();
+    displayDrivePlan();
 }
 
 function getFetchPrefix()
@@ -37,6 +38,7 @@ function openLogin()
     showUsername();
     displayTeamPlan();
     displayAreaPlan();
+    displayDrivePlan();
 }
 
 function closeLogin()
@@ -46,6 +48,7 @@ function closeLogin()
     showUsername();
     displayTeamPlan();
     displayAreaPlan();
+    displayDrivePlan();
 }
 
 async function userLogin()
@@ -54,6 +57,7 @@ async function userLogin()
     showUsername();
     displayTeamPlan();
     displayAreaPlan();
+    displayDrivePlan();
 
     var name = "";
 
@@ -87,6 +91,7 @@ async function userLogin()
         showUsername();
         displayTeamPlan();
         displayAreaPlan();
+        displayDrivePlan();
         return;
     }
 
@@ -102,6 +107,7 @@ async function userLogin()
     showUsername();
     displayTeamPlan();
     displayAreaPlan();
+    displayDrivePlan();
 }
 
 function checkIfUserIsLoggedIn()
@@ -339,6 +345,7 @@ async function displayAreaPlan()
     }
 
     const areaHeaderRow = document.createElement("tr");
+
     const areaHeaderColumnOmråde = document.createElement("th");
     areaHeaderColumnOmråde.id = "left-text";
     areaHeaderColumnOmråde.textContent = "Område";
@@ -502,6 +509,224 @@ async function displayAreaPlan()
         areaBodyRow.appendChild(areaBodyColumnHjælpere);
 
         areaBody.appendChild(areaBodyRow);
+    }))
+    .catch(error => console.log(error));
+}
+
+async function displayDrivePlan()
+{
+    const driveHeader = document.getElementById("drive-header");
+    driveHeader.innerHTML = "";
+    const driveBody = document.getElementById("drive-body");
+    driveBody.innerHTML = "";
+
+    const login = JSON.parse(sessionStorage.getItem("login")) || [];
+    if (login.length == 0 || login[0].navn.length == 0)
+    {
+        return;
+    }
+
+    const driveHeaderRow = document.createElement("tr");
+
+    const driveHeaderColumnSide = document.createElement("th");
+    driveHeaderColumnSide.id = "left-text";
+    driveHeaderColumnSide.textContent = "Side";
+    driveHeaderRow.appendChild(driveHeaderColumnSide);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnOmråde = document.createElement("th");
+    driveHeaderColumnOmråde.id = "left-text";
+    driveHeaderColumnOmråde.textContent = "Område";
+    driveHeaderRow.appendChild(driveHeaderColumnOmråde);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnRute = document.createElement("th");
+    driveHeaderColumnRute.id = "left-text";
+    driveHeaderColumnRute.textContent = "Rute";
+    driveHeaderRow.appendChild(driveHeaderColumnRute);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnNavn = document.createElement("th");
+    driveHeaderColumnNavn.id = "left-text";
+    driveHeaderColumnNavn.textContent = "Navn";
+    driveHeaderRow.appendChild(driveHeaderColumnNavn);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnVejnavn = document.createElement("th");
+    driveHeaderColumnVejnavn.id = "left-text";
+    driveHeaderColumnVejnavn.textContent = "Vejnavn";
+    driveHeaderRow.appendChild(driveHeaderColumnVejnavn);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnHusnr = document.createElement("th");
+    driveHeaderColumnHusnr.id = "left-text";
+    driveHeaderColumnHusnr.textContent = "Husnr";
+    driveHeaderRow.appendChild(driveHeaderColumnHusnr);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnProdukt1 = document.createElement("th");
+    driveHeaderColumnProdukt1.id = "left-text";
+    driveHeaderColumnProdukt1.textContent = "Prod.1";
+    driveHeaderRow.appendChild(driveHeaderColumnProdukt1);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnProdukt2 = document.createElement("th");
+    driveHeaderColumnProdukt2.id = "left-text";
+    driveHeaderColumnProdukt2.textContent = "Prod.2";
+    driveHeaderRow.appendChild(driveHeaderColumnProdukt2);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnProdukt3 = document.createElement("th");
+    driveHeaderColumnProdukt3.id = "left-text";
+    driveHeaderColumnProdukt3.textContent = "Prod.3";
+    driveHeaderRow.appendChild(driveHeaderColumnProdukt3);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnProdukt4 = document.createElement("th");
+    driveHeaderColumnProdukt4.id = "left-text";
+    driveHeaderColumnProdukt4.textContent = "Prod.4";
+    driveHeaderRow.appendChild(driveHeaderColumnProdukt4);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnProdukt5 = document.createElement("th");
+    driveHeaderColumnProdukt5.id = "left-text";
+    driveHeaderColumnProdukt5.textContent = "Prod.5";
+    driveHeaderRow.appendChild(driveHeaderColumnProdukt5);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnSamletantal = document.createElement("th");
+    driveHeaderColumnSamletantal.id = "right-text";
+    driveHeaderColumnSamletantal.textContent = "Antal";
+    driveHeaderRow.appendChild(driveHeaderColumnSamletantal);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnSamletvægt = document.createElement("th");
+    driveHeaderColumnSamletvægt.id = "right-text";
+    driveHeaderColumnSamletvægt.textContent = "Vægt";
+    driveHeaderRow.appendChild(driveHeaderColumnSamletvægt);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnChauffør = document.createElement("th");
+    driveHeaderColumnChauffør.id = "left-text";
+    driveHeaderColumnChauffør.textContent = "Chauffør";
+    driveHeaderRow.appendChild(driveHeaderColumnChauffør);
+    driveHeader.appendChild(driveHeaderRow);
+
+    const driveHeaderColumnHjælpere = document.createElement("th");
+    driveHeaderColumnHjælpere.id = "left-text";
+    driveHeaderColumnHjælpere.textContent = "Hjælpere";
+    driveHeaderRow.appendChild(driveHeaderColumnHjælpere);
+    driveHeader.appendChild(driveHeaderRow);
+
+    await fetch(getFetchPrefix() + '/api/Teams/DrivePlan')
+    .then(res => { return res.json(); })
+    .then(data => data.forEach(data => {
+        const driveBodyRow = document.createElement("tr");
+
+        const driveBodyColumnSide = document.createElement("td");
+        driveBodyColumnSide.id = "left-text";
+        driveBodyColumnSide.textContent = data.side;
+        driveBodyColumnSide.style = data.område == null ? "border-width: 0px" : driveBodyColumnSide.style;
+        driveBodyRow.appendChild(driveBodyColumnSide);
+
+        const driveBodyColumnOmråde = document.createElement("td");
+        driveBodyColumnOmråde.id = "left-text";
+        driveBodyColumnOmråde.textContent = data.område;
+        driveBodyColumnOmråde.style = data.område == null ? "border-width: 0px" : driveBodyColumnOmråde.style;
+        driveBodyRow.appendChild(driveBodyColumnOmråde);
+
+        const driveBodyColumnRute = document.createElement("td");
+        driveBodyColumnRute.id = "left-text";
+        driveBodyColumnRute.textContent = data.rute;
+        driveBodyColumnRute.style = data.område == null ? "border-width: 0px" : driveBodyColumnRute.style;
+        driveBodyRow.appendChild(driveBodyColumnRute);
+
+        const driveBodyColumnNavn = document.createElement("td");
+        driveBodyColumnNavn.id = "left-text";
+        driveBodyColumnNavn.textContent = data.navn;
+        driveBodyColumnNavn.style = data.område == null ? "border-width: 0px" : driveBodyColumnNavn.style;
+        driveBodyRow.appendChild(driveBodyColumnNavn);
+
+        const driveBodyColumnVejnavn = document.createElement("td");
+        driveBodyColumnVejnavn.id = "left-text";
+        driveBodyColumnVejnavn.textContent = data.vejnavn;
+        driveBodyColumnVejnavn.style = data.område == null ? "border-width: 0px" : driveBodyColumnVejnavn.style;
+        driveBodyRow.appendChild(driveBodyColumnVejnavn);
+
+        const driveBodyColumnHusnr = document.createElement("td");
+        driveBodyColumnHusnr.id = "left-text";
+        driveBodyColumnHusnr.textContent = data.husnr;
+        driveBodyColumnHusnr.style = data.område == null ? "border-width: 0px" : driveBodyColumnHusnr.style;
+        driveBodyRow.appendChild(driveBodyColumnHusnr);
+
+        const driveBodyColumnProdukt1 = document.createElement("td");
+        driveBodyColumnProdukt1.id = "center-text";
+        driveBodyColumnProdukt1.textContent = data.produktantal1 > 0 ? data.produktantal1 : null;
+        driveBodyRow.appendChild(driveBodyColumnProdukt1);
+
+        driveBodyColumnProdukt1.style = data.produktnavn1.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt1.style = data.produktnavn1.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt1.textContent = data.produktnavn1;
+
+        const driveBodyColumnProdukt2 = document.createElement("td");
+        driveBodyColumnProdukt2.id = "center-text";
+        driveBodyColumnProdukt2.textContent = data.produktantal2 > 0 ? data.produktantal2 : null;
+        driveBodyRow.appendChild(driveBodyColumnProdukt2);
+
+        driveBodyColumnProdukt2.style = data.produktnavn2.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt2.style = data.produktnavn2.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt2.textContent = data.produktnavn2;
+
+        const driveBodyColumnProdukt3 = document.createElement("td");
+        driveBodyColumnProdukt3.id = "center-text";
+        driveBodyColumnProdukt3.textContent = data.produktantal3 > 0 ? data.produktantal3 : null;
+        driveBodyRow.appendChild(driveBodyColumnProdukt3);
+
+        driveBodyColumnProdukt3.style = data.produktnavn3.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt3.style = data.produktnavn3.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt3.textContent = data.produktnavn3;
+
+        const driveBodyColumnProdukt4 = document.createElement("td");
+        driveBodyColumnProdukt4.id = "center-text";
+        driveBodyColumnProdukt4.textContent = data.produktantal4 > 0 ? data.produktantal4 : null;
+        driveBodyRow.appendChild(driveBodyColumnProdukt4);
+
+        driveBodyColumnProdukt4.style = data.produktnavn4.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt4.style = data.produktnavn4.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt4.textContent = data.produktnavn4;
+
+        const driveBodyColumnProdukt5 = document.createElement("td");
+        driveBodyColumnProdukt5.id = "center-text";
+        driveBodyColumnProdukt5.textContent = data.produktantal5 > 0 ? data.produktantal5 : null;
+        driveBodyRow.appendChild(driveBodyColumnProdukt5);
+
+        driveBodyColumnProdukt5.style = data.produktnavn5.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt5.style = data.produktnavn5.length > 0 ? "display: table-cell; width: 64px; text-align: center" : "display: none";
+        driveHeaderColumnProdukt5.textContent = data.produktnavn5;
+
+        const driveBodyColumnLeveringsantal = document.createElement("td");
+        driveBodyColumnLeveringsantal.id = "right-text";
+        driveBodyColumnLeveringsantal.textContent = data.leveringsantal;
+        driveBodyRow.appendChild(driveBodyColumnLeveringsantal);
+        
+        const driveBodyColumnLeveringsvægt = document.createElement("td");
+        driveBodyColumnLeveringsvægt.id = "right-text";
+        driveBodyColumnLeveringsvægt.textContent = data.leveringsvægt / 1000;
+        driveBodyRow.appendChild(driveBodyColumnLeveringsvægt);
+
+        const driveBodyColumnChauffør = document.createElement("td");
+        driveBodyColumnChauffør.id = "left-text";
+        driveBodyColumnChauffør.textContent = data.chauffør;
+        driveBodyColumnChauffør.style = data.område == null ? "border-width: 0px" : driveBodyColumnChauffør.style;
+        driveBodyRow.appendChild(driveBodyColumnChauffør);
+
+        const driveBodyColumnHjælpere = document.createElement("td");
+        driveBodyColumnHjælpere.id = "left-text";
+        driveBodyColumnHjælpere.textContent = data.hjælpere;
+        driveBodyColumnHjælpere.style = data.område == null ? "border-width: 0px" : driveBodyColumnHjælpere.style;
+        driveBodyRow.appendChild(driveBodyColumnHjælpere);
+
+        driveBody.appendChild(driveBodyRow);
     }))
     .catch(error => console.log(error));
 }

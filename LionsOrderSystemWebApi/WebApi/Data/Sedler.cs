@@ -20,8 +20,8 @@ public class Sedler
     public string? hjælpere { get; set; }
     public int? last { get; set; }
 
-    public int? leveveringsantal { get; set; }
-    public int? leveveringsvægt { get; set; }
+    public int? leveringsantal { get; set; }
+    public int? leveringsvægt { get; set; }
 
     public string? produktid1 { get; set; }
     public string? produktnavn1 { get; set; }
