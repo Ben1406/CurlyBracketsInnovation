@@ -83,6 +83,7 @@ body {
 .title1 {
     display: block;
     margin-top: 50px;
+    margin-bottom: 20px;
     text-align: center;
     font-size: 24px;
     font-weight: bold;
@@ -100,7 +101,6 @@ body {
 .title3 {
     display: block;
     margin-top: 50px;
-    margin-bottom: 20px;
     text-align: center;
     font-size: 24px;
     font-weight: bold;

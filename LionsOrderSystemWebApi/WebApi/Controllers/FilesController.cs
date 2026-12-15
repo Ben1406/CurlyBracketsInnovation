@@ -6,20 +6,14 @@ namespace WebApi.Controllers;
 
 [ApiController]
 [Route("[controller]")]
-public class FilesController(IWebHostEnvironment env) : ControllerBase
+public class FilesController() : ControllerBase
 {
     [HttpGet("GetListOfFiles")]
     public async Task<ActionResult<List<Files>>> GetListOfFiles()
     {
         try
         {
-            string webFolder = Path.Combine(env.ContentRootPath, "website/images");
-            webFolder = webFolder.Replace(@"api\", "");
-
-            #if DEBUG
-                webFolder = @"C:\git\CurlyBracketsInnovation\LionsOrderSystem\website\images";
-            #endif
-
+            string webFolder = Globals.imageFilesPath();
             Log.Write("WebFolder: " + webFolder);
 
             var fileNames = Directory.GetFiles(webFolder).Select(Path.GetFileName).ToList();

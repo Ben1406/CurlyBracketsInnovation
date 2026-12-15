@@ -1,0 +1,30 @@
+<html>
+<head>
+    <title>Køresedler</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Navn</th>
+            <th>Vej</th>
+            <th>Husnr</th>
+        </tr>
+        {{#each sedler}}
+        <tr>
+            <td>{{navn}}</td>
+            <td>{{vejnavn}}</td>
+            <td>{{husnr}}</td>
+            <td>{{produktantal1}}</td>
+            <td>{{produktantal2}}</td>
+            <td>{{produktantal3}}</td>
+            <td>{{produktantal4}}</td>
+            <td>{{produktantal5}}</td>
+            <td>{{leveringsantal}}</td>
+            <td>{{leveringsvægt}}</td>
+            <td>{{leveringsmetode}}</td>
+            <td>{{note}}</td>
+        </tr>
+        {{/each}}
+    </table>
+</body>
+</html>

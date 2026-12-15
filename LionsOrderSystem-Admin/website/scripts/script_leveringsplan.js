@@ -618,7 +618,7 @@ async function displayDrivePlan()
     driveHeaderRow.appendChild(driveHeaderColumnHjælpere);
     driveHeader.appendChild(driveHeaderRow);
 
-    await fetch(getFetchPrefix() + '/api/Teams/DrivePlan')
+    await fetch(getFetchPrefix() + '/api/Teams/GetDrivePlan')
     .then(res => { return res.json(); })
     .then(data => data.forEach(data => {
         const driveBodyRow = document.createElement("tr");
@@ -733,5 +733,19 @@ async function displayDrivePlan()
 
 async function generatePlanPdf()
 {
-    alert("Er ikke implementeret endnu - der arbejdes på sagen");
+    const response = await fetch(getFetchPrefix() + '/api/Teams/GenerateDrivePdf');
+
+    if (response.ok) {
+        const blob = await response.blob();
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = "Køresedler.pdf";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        window.URL.revokeObjectURL(url);
+    } else {
+        alert("Der opstod en fejl under generering af Køresedler (PDF)");
+    }
 }

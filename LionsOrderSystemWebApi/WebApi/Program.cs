@@ -1,17 +1,20 @@
 using Microsoft.EntityFrameworkCore;
-using WebApi.Data;
 using webApi;
+using WebApi.Data;
+using WebApi.Reports;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddCors();
+builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
-builder.Services.AddHealthChecks();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySQL(Globals.dbConnectionString));
+    options.UseMySQL(Globals.dbConnectionString()));
+
+builder.Services.AddSingleton<SedlerFactory>();
 
 var app = builder.Build();
 
@@ -46,7 +49,6 @@ else
 }
 
 app.UseAuthorization();
-app.MapHealthChecks(new PathString("/health"));
 app.MapControllers();
 
 var response = await PublicApiClient.SyncAllAddressFor7830();
