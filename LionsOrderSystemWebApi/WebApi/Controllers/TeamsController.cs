@@ -271,6 +271,52 @@ public class TeamsController : ControllerBase
                     .OrderBy(v => v.vejnavn)
                     .ToList();
 
+                var produktnumrer = ordrer
+                    .Select(pn => pn.produktid)
+                    .Distinct()
+                    .OrderBy(produktid => produktid)
+                    .ToList();
+
+                for (var pn = 0; pn < produktnumrer.Count; pn++)
+                {
+                    if (produktid1 == "" || produktid1 == produktnumrer[pn])
+                    {
+                        produktid1 = produktnumrer[pn];
+                    }
+                    else if (produktid2 == "" || produktid2 == produktnumrer[pn])
+                    {
+                        produktid2 = produktnumrer[pn];
+                    }
+                    else if (produktid3 == "" || produktid3 == produktnumrer[pn])
+                    {
+                        produktid3 = produktnumrer[pn];
+                    }
+                    else if (produktid4 == "" || produktid4 == produktnumrer[pn])
+                    {
+                        produktid4 = produktnumrer[pn];
+                    }
+                    else if (produktid5 == "" || produktid5 == produktnumrer[pn])
+                    {
+                        produktid5 = produktnumrer[pn];
+                    }
+                    else if (produktid6 == "" || produktid6 == produktnumrer[pn])
+                    {
+                        produktid6 = produktnumrer[pn];
+                    }
+                    else if (produktid7 == "" || produktid7 == produktnumrer[pn])
+                    {
+                        produktid7 = produktnumrer[pn];
+                    }
+                    else if (produktid8 == "" || produktid8 == produktnumrer[pn])
+                    {
+                        produktid8 = produktnumrer[pn];
+                    }
+                    else if (produktid9 == "" || produktid9 == produktnumrer[pn])
+                    {
+                        produktid9 = produktnumrer[pn];
+                    }
+                }
+
                 // Samle data på de unikke vejnavne
                 for (var v = 0; v < veje_ruter.Count; v++)
                 {
@@ -281,81 +327,72 @@ public class TeamsController : ControllerBase
                     {
                         if (ordrer[ol].vejnavn == veje_ruter[v].vejnavn && ordrer[ol].rute == veje_ruter[v].rute)
                         {
-                            if (produktid1 == "" || produktid1 == ordrer[ol].produktid)
+                            if (produktid1 == ordrer[ol].produktid)
                             {
-                                produktid1 = ordrer[ol].produktid;
                                 produktnavn1 = ordrer[ol].produktnavn;
                                 produktantal1 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal1 += ordrer[ol].ordreantal ?? 0;
                                 totalantal += ordrer[ol].ordreantal ?? 0;
                                 totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
-                            else if (produktid2 == "" || produktid2 == ordrer[ol].produktid)
+                            else if (produktid2 == ordrer[ol].produktid)
                             {
-                                produktid2 = ordrer[ol].produktid;
                                 produktnavn2 = ordrer[ol].produktnavn;
                                 produktantal2 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal2 += ordrer[ol].ordreantal ?? 0;
                                 totalantal += ordrer[ol].ordreantal ?? 0;
                                 totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
-                            else if (produktid3 == "" || produktid3 == ordrer[ol].produktid)
+                            else if (produktid3 == ordrer[ol].produktid)
                             {
-                                produktid3 = ordrer[ol].produktid;
                                 produktnavn3 = ordrer[ol].produktnavn;
                                 produktantal3 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal3 += ordrer[ol].ordreantal ?? 0;
                                 totalantal += ordrer[ol].ordreantal ?? 0;
                                 totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
-                            else if (produktid4 == "" || produktid4 == ordrer[ol].produktid)
+                            else if (produktid4 == ordrer[ol].produktid)
                             {
-                                produktid4 = ordrer[ol].produktid;
                                 produktnavn4 = ordrer[ol].produktnavn;
                                 produktantal4 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal4 += ordrer[ol].ordreantal ?? 0;
                                 totalantal += ordrer[ol].ordreantal ?? 0;
                                 totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
-                            else if (produktid5 == "" || produktid5 == ordrer[ol].produktid)
+                            else if (produktid5 == ordrer[ol].produktid)
                             {
-                                produktid5 = ordrer[ol].produktid;
                                 produktnavn5 = ordrer[ol].produktnavn;
                                 produktantal5 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal5 += ordrer[ol].ordreantal ?? 0;
                                 totalantal += ordrer[ol].ordreantal ?? 0;
                                 totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
-                            else if (produktid6 == "" || produktid6 == ordrer[ol].produktid)
+                            else if (produktid6 == ordrer[ol].produktid)
                             {
-                                produktid6 = ordrer[ol].produktid;
                                 produktnavn6 = ordrer[ol].produktnavn;
                                 produktantal6 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal6 += ordrer[ol].ordreantal ?? 0;
                                 totalantal += ordrer[ol].ordreantal ?? 0;
                                 totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
-                            else if (produktid7 == "" || produktid7 == ordrer[ol].produktid)
+                            else if (produktid7 == ordrer[ol].produktid)
                             {
-                                produktid7 = ordrer[ol].produktid;
                                 produktnavn7 = ordrer[ol].produktnavn;
                                 produktantal7 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal7 += ordrer[ol].ordreantal ?? 0;
                                 totalantal += ordrer[ol].ordreantal ?? 0;
                                 totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
-                            else if (produktid8 == "" || produktid8 == ordrer[ol].produktid)
+                            else if (produktid8 == ordrer[ol].produktid)
                             {
-                                produktid8 = ordrer[ol].produktid;
                                 produktnavn8 = ordrer[ol].produktnavn;
                                 produktantal8 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal8 += ordrer[ol].ordreantal ?? 0;
                                 totalantal += ordrer[ol].ordreantal ?? 0;
                                 totalvægt += ordrer[ol].ordrevægt ?? 0;
                             }
-                            else if (produktid9 == "" || produktid9 == ordrer[ol].produktid)
+                            else if (produktid9 == ordrer[ol].produktid)
                             {
-                                produktid9 = ordrer[ol].produktid;
                                 produktnavn9 = ordrer[ol].produktnavn;
                                 produktantal9 += ordrer[ol].ordreantal ?? 0;
                                 produktantaltotal9 += ordrer[ol].ordreantal ?? 0;
@@ -563,11 +600,57 @@ public class TeamsController : ControllerBase
                 .OrderBy(ordreid => ordreid)
                 .ToList();
 
+            var produktnumrer = ordrer
+                .Select(pn => pn.produktid)
+                .Distinct()
+                .OrderBy(produktid => produktid)
+                .ToList();
+
+            for (var pn = 0; pn < produktnumrer.Count; pn++)
+            {
+                if (produktid1 == "" || produktid1 == produktnumrer[pn])
+                {
+                    produktid1 = produktnumrer[pn];
+                }
+                else if (produktid2 == "" || produktid2 == produktnumrer[pn])
+                {
+                    produktid2 = produktnumrer[pn];
+                }
+                else if (produktid3 == "" || produktid3 == produktnumrer[pn])
+                {
+                    produktid3 = produktnumrer[pn];
+                }
+                else if (produktid4 == "" || produktid4 == produktnumrer[pn])
+                {
+                    produktid4 = produktnumrer[pn];
+                }
+                else if (produktid5 == "" || produktid5 == produktnumrer[pn])
+                {
+                    produktid5 = produktnumrer[pn];
+                }
+                else if (produktid6 == "" || produktid6 == produktnumrer[pn])
+                {
+                    produktid6 = produktnumrer[pn];
+                }
+                else if (produktid7 == "" || produktid7 == produktnumrer[pn])
+                {
+                    produktid7 = produktnumrer[pn];
+                }
+                else if (produktid8 == "" || produktid8 == produktnumrer[pn])
+                {
+                    produktid8 = produktnumrer[pn];
+                }
+                else if (produktid9 == "" || produktid9 == produktnumrer[pn])
+                {
+                    produktid9 = produktnumrer[pn];
+                }
+            }
+
             // Generer Sedler
             for (var on = 0; on < ordrenumrer.Count; on++)
             {
                 var ordreid = ordrenumrer[on];
-
+            
                 if (ordreid != senesteOrdreId)
                 {
                     senesteOrdreId = ordreid;
@@ -590,14 +673,14 @@ public class TeamsController : ControllerBase
                     produktantal9 = 0;
                     produktvægt9 = 0;
                 }
-
+            
                 var seddel = new Sedler() { ordreid = ordreid };
-
+            
                 var ordrelinjer = ordrer
                     .Where(ol => ol.ordreid == ordreid)
                     .OrderBy(ol => ol.produktid)
                     .ToList();
-
+            
                 for (var ol = 0; ol < ordrelinjer.Count; ol++)
                 {
                     seddel.område = ordrelinjer[ol].område;
@@ -607,72 +690,63 @@ public class TeamsController : ControllerBase
                     seddel.husnr = ordrelinjer[ol].husnr;
                     seddel.leveringsmetode = ordrelinjer[ol].leveringsmetode;
                     seddel.note = ordrelinjer[ol].note;
-
-                    if (produktid1 == "" || produktid1 == ordrelinjer[ol].produktid)
+            
+                    if (produktid1 == ordrelinjer[ol].produktid)
                     {
-                        produktid1 = ordrelinjer[ol].produktid;
                         produktnavn1 = ordrelinjer[ol].produktnavn;
                         produktantal1 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt1 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
-                    else if (produktid2 == "" || produktid2 == ordrelinjer[ol].produktid)
+                    else if (produktid2 == ordrelinjer[ol].produktid)
                     {
-                        produktid2 = ordrelinjer[ol].produktid;
                         produktnavn2 = ordrelinjer[ol].produktnavn;
                         produktantal2 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt2 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
-                    else if (produktid3 == "" || produktid3 == ordrelinjer[ol].produktid)
+                    else if (produktid3 == ordrelinjer[ol].produktid)
                     {
-                        produktid3 = ordrelinjer[ol].produktid;
                         produktnavn3 = ordrelinjer[ol].produktnavn;
                         produktantal3 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt3 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
-                    else if (produktid4 == "" || produktid4 == ordrelinjer[ol].produktid)
+                    else if (produktid4 == ordrelinjer[ol].produktid)
                     {
-                        produktid4 = ordrelinjer[ol].produktid;
                         produktnavn4 = ordrelinjer[ol].produktnavn;
                         produktantal4 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt4 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
-                    else if (produktid5 == "" || produktid5 == ordrelinjer[ol].produktid)
+                    else if (produktid5 == ordrelinjer[ol].produktid)
                     {
-                        produktid5 = ordrelinjer[ol].produktid;
                         produktnavn5 = ordrelinjer[ol].produktnavn;
                         produktantal5 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt5 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
-                    else if (produktid6 == "" || produktid6 == ordrelinjer[ol].produktid)
+                    else if (produktid6 == ordrelinjer[ol].produktid)
                     {
-                        produktid6 = ordrelinjer[ol].produktid;
                         produktnavn6 = ordrelinjer[ol].produktnavn;
                         produktantal6 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt6 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
-                    else if (produktid7 == "" || produktid7 == ordrelinjer[ol].produktid)
+                    else if (produktid7 == ordrelinjer[ol].produktid)
                     {
-                        produktid7 = ordrelinjer[ol].produktid;
                         produktnavn7 = ordrelinjer[ol].produktnavn;
                         produktantal7 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt7 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
-                    else if (produktid8 == "" || produktid8 == ordrelinjer[ol].produktid)
+                    else if (produktid8 == ordrelinjer[ol].produktid)
                     {
-                        produktid8 = ordrelinjer[ol].produktid;
                         produktnavn8 = ordrelinjer[ol].produktnavn;
                         produktantal8 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt8 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
-                    else if (produktid9 == "" || produktid9 == ordrelinjer[ol].produktid)
+                    else if (produktid9 == ordrelinjer[ol].produktid)
                     {
-                        produktid9 = ordrelinjer[ol].produktid;
                         produktnavn9 = ordrelinjer[ol].produktnavn;
                         produktantal9 += ordrelinjer[ol].ordreantal ?? 0;
                         produktvægt9 += ordrelinjer[ol].ordrevægt ?? 0;
                     }
                 }
-
+            
                 seddel.produktantal1 = produktantal1;
                 seddel.produktvægt1 = produktvægt1;
                 seddel.produktantal2 = produktantal2;
@@ -691,12 +765,12 @@ public class TeamsController : ControllerBase
                 seddel.produktvægt8 = produktvægt8;
                 seddel.produktantal9 = produktantal9;
                 seddel.produktvægt9 = produktvægt9;
-
+            
                 sedler.Add(seddel);
             }
-
+            
             var hold = _dbContext.Hold.ToList();
-
+            
             // Find og sæt holdene
             for (var a = 0; a < sedler.Count; a++)
             {
@@ -718,7 +792,7 @@ public class TeamsController : ControllerBase
                 sedler[a].produktnavn8 = produktnavn8;
                 sedler[a].produktid9 = produktid9;
                 sedler[a].produktnavn9 = produktnavn9;
-
+            
                 for (var h = 0; h < hold.Count; h++)
                 {
                     if (hold[h].rute_a == sedler[a].rute)
