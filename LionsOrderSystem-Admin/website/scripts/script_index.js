@@ -134,9 +134,13 @@ function displayDashbord()
 
     dashboard.style.display = "flex";
 
+    const areaText = document.getElementById("area-text");
+    console.log(areaText.readonly);
+
     updateProducts();
     updateAddresses();
     updateOrders();
+    updateText();
 }
 
 async function updateProducts()
@@ -209,4 +213,56 @@ async function updateOrders()
 
     const ordTotal = document.getElementById("ord-total");
     ordTotal.textContent = "I alt: " + countTotal;
+}
+
+async function updateText()
+{
+    var text = "";
+
+    await fetch(getFetchPrefix() + '/api/Text/GetText/1')
+    .then(res => { return res.json(); })
+    .then(data => {
+        text = data.tekst;
+    });
+
+    const areaText = document.getElementById("area-text");
+    areaText.value = text;
+}
+
+async function editText()
+{
+    const textEdit = document.getElementById("text-edit");
+    const areaText = document.getElementById("area-text");
+    if (areaText.readOnly == true) {
+        areaText.readOnly = false;
+        textEdit.textContent = "Gem";
+
+    } else {
+        await saveText(1, areaText.value);
+        areaText.readOnly = true;
+        textEdit.textContent = "Rediger";
+        updateText();
+    }
+}
+
+async function saveText(id, text)
+{
+    const newtext = {
+        id: id,
+        tekst: text
+    };
+
+    const response = await fetch(getFetchPrefix() + '/api/Text/SetText', {
+        method: "POST",
+        body: JSON.stringify(newtext),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    });
+
+    if (!response.ok)
+    {
+        console.log("Error: " + response.statusText);
+        return;
+    }
 }

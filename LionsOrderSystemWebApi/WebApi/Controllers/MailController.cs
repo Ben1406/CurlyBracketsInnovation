@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.Text;
+using System.Text.RegularExpressions;
 using WebApi.Data;
 
 namespace WebApi.Controllers;
@@ -28,6 +29,8 @@ public class MailController : ControllerBase
             {
                 return NotFound($"Fandt ingen ordre/ordrelinjer på ordrenr. {sendMail.ordreid}");
             }
+
+            var leveringstekst = _dbContext.Tekster.FirstOrDefault(t => t.id == 1);
 
             var bodyHTML = new StringBuilder();
 
@@ -121,7 +124,8 @@ public class MailController : ControllerBase
             }
             else
             {
-                bodyHTML.AppendLine(@"Vi levere periodevis, hvilket typisk betyder at du får din bestilling indenfor 14 dage.");
+                var levTekst = Regex.Replace(leveringstekst?.tekst ?? "Vi levere periodevis og kontakter dig om tidspunktet.", @"\r?\n", "<br>");
+                bodyHTML.AppendLine(levTekst);
             }
             bodyHTML.AppendLine(@"</p>");
             bodyHTML.AppendLine(@"</td>");

@@ -123,6 +123,14 @@ async function displayOrderItems() {
     if (paymentMethod == "bank") paymentText = "Overfør " + grandtotalFormat + " til reg.nr. 9070 kontonr. 2021032452 og skriv ' " + orderId + " ' i tekst-til-modtager-feltet." ;
     paymentElement.textContent = paymentText;
 
+    var leveringstekst = "";
+
+    await fetch(getFetchPrefix() + '/api/Text/GetText/1')
+    .then(res => { return res.json(); })
+    .then(data => {
+        leveringstekst = data.tekst;
+    });
+
     var deliveryText1 = "";
     var deliveryText2 = "";
     if (deliveryMethod == "henter-selv") {
@@ -130,11 +138,17 @@ async function displayOrderItems() {
         deliveryText2 = "Vi kontakter dig og aftaler tid og sted.";
     }
     else {
-        deliveryText1 = "Vi levere periodevis, hvilket typisk betyder";
-        deliveryText2 = "at du får din bestilling indenfor 14 dage.";
+        if (leveringstekst.length == 0)
+        {
+            deliveryText1 = "Vi levere periodevis og kontakter dig om tidspunktet.";
+            deliveryText2 = "";
+        } else {
+            deliveryText1 = leveringstekst.replace(/(?:\r\n|\r|\n)/g, '<br>');
+            deliveryText2 = "";
+        }
     }
-    delivery1Element.textContent = deliveryText1;
-    delivery2Element.textContent = deliveryText2;
+    delivery1Element.innerHTML = deliveryText1;
+    delivery2Element.innerHTML = deliveryText2;
 
     clearSessionStorage();
     sendMail();

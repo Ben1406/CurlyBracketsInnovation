@@ -24,7 +24,7 @@ a {
 
 body {
     display: grid;
-    grid-template-rows: 60px auto 1fr auto;
+    grid-template-rows: 60px auto auto 1fr auto;
     min-height: 100vh;
     min-height: 100dvh;
     background-color: var(--base-clr);
@@ -179,6 +179,29 @@ body {
     border-radius: 12px;
 }
 
+.delivery {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    width: 732px;
+    height: 200px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+}
+
+.delivery button {
+    padding: 4px 12px 4px 12px;
+    height: 32px;
+    width: 78px;
+    margin: auto auto 6px auto;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: steelblue;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
 .box-title {
     font-weight: bold;
     text-decoration: underline;
@@ -186,4 +209,14 @@ body {
 
 .box-value {
     margin-top: 10px;
+}
+
+.area-text {
+    font-family: "Poppins", sans-serif;
+    font-size: 16px;
+}
+
+.area-text[readonly] {
+    background-color: transparent;
+    color: white;
 }
