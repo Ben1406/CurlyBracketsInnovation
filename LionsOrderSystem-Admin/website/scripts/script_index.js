@@ -123,16 +123,19 @@ function showUsername()
 
 function displayDashbord()
 {
-    const dashboard = document.getElementsByClassName("dashboard")[0];
+    const dashboard1 = document.getElementsByClassName("dashboard")[0];
+    const dashboard2 = document.getElementsByClassName("dashboard")[1];
 
     const login = JSON.parse(sessionStorage.getItem("login")) || [];
     if (login.length == 0 || login[0].navn.length == 0)
     {
-        dashboard.style.display = "none";
+        dashboard1.style.display = "none";
+        dashboard2.style.display = "none";
         return;
     }
 
-    dashboard.style.display = "flex";
+    dashboard1.style.display = "flex";
+    dashboard2.style.display = "flex";
 
     const areaText = document.getElementById("area-text");
     console.log(areaText.readonly);
