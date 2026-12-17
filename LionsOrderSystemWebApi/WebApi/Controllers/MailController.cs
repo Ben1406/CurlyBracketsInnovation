@@ -63,7 +63,7 @@ public class MailController : ControllerBase
             bodyHTML.AppendLine($@"<p style=""margin: 0 0 16px 0; font-size: 16px; line-height: 1.5;"">Kære <strong>{ordre.navn}</strong>,</p>");
             bodyHTML.AppendLine(@"<p style=""margin: 0 0 16px 0; font-size: 16px; line-height: 1.5;"">Tak for din bestilling.</p>");
             bodyHTML.AppendLine(@"<p style=""margin: 0 0 16px 0; font-size: 16px; line-height: 1.5;"">");
-            bodyHTML.AppendLine(@"Dit køb kommer også til at gøre gavn for andre. Hos Lions går overskuddet nemlig ubeskåret til velgørende og humanitære formål &ndash; både lokalt, nationalt og internationalt.");
+            bodyHTML.AppendLine(@"Dit køb kommer også til at gøre gavn for andre. Hos Lions går al overskuddet nemlig ubeskåret til velgørende og humanitære formål &ndash; både lokalt, nationalt og internationalt.");
             bodyHTML.AppendLine(@"</p>");
             bodyHTML.AppendLine(@"</td>");
             bodyHTML.AppendLine(@"</tr>");

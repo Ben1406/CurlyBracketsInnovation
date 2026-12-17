@@ -151,7 +151,7 @@ async function displayTeamPlan()
 
     const teamHeaderColumnId = document.createElement("th");
     teamHeaderColumnId.id = "left-text";
-    teamHeaderColumnId.textContent = "Id";
+    teamHeaderColumnId.textContent = "Hold Id";
     teamHeaderRow.appendChild(teamHeaderColumnId);
 
     const teamHeaderColumnChauffør = document.createElement("th");

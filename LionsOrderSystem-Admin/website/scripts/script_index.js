@@ -204,9 +204,9 @@ async function updateOrders()
     const ordPrice = document.getElementById("ord-price");
     ordPrice.textContent = "Beløb: " + countPrice + " kr.";
 
-    const ordTotal = document.getElementById("ord-total");
-    ordTotal.textContent = "Bestilt: " + countTotal;
-
     const ordPaid = document.getElementById("ord-paid");
     ordPaid.textContent = "Betalt: " + countBetalt;
+
+    const ordTotal = document.getElementById("ord-total");
+    ordTotal.textContent = "I alt: " + countTotal;
 }

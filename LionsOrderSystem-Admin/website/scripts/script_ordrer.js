@@ -251,7 +251,7 @@ async function deleteOrder(orderId)
 {
     if (!confirm("Er du sikker på, at du vil slette ordren?")) return;
 
-    const response = await fetch(getFetchPrefix() + '/api/Orders/DeleteOrderById?id=' + orderId, {
+    const response = await fetch(getFetchPrefix() + '/api/Orders/DeleteOrderById?ordreid=' + orderId, {
         method: "DELETE"
     });
 

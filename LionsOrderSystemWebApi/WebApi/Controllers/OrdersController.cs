@@ -83,13 +83,58 @@ public class OrdersController : ControllerBase
         }
     }
 
+    [HttpGet("GetLastOrderlineId")]
+    public async Task<ActionResult<OrdreLinjer>> GetLastOrderlineId(int ordreid)
+    {
+        try
+        {
+            var sidsteordrelinje = _dbContext.OrdreLinjer.Where(ol => ol.ordreid == ordreid).OrderByDescending(ol => ol.ordrelinjeid).FirstOrDefault();
+            if (sidsteordrelinje is null) return new OrdreLinjer()
+            {
+                ordreid = ordreid,
+                ordrelinjeid = 0,
+                produktid = "",
+                produktbeskrivelse = "",
+                produktbeskrivelse2 = "",
+                antal = 0,
+                normalprisperstyk = 0,
+                tilbudsprisperstyk = 0,
+                tilbudminstyk = 0,
+                totalpris = 0
+            };
+            return await Task.FromResult(Ok(sidsteordrelinje));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under GetLastOrderlineId: {ex}");
+            return NotFound("Fejlede under GetLastOrderlineId");
+        }
+    }
+
+    [HttpGet("GetOrderlineById")]
+    public async Task<ActionResult<Ordrer?>> GetOrderlineById(int ordreid, int ordrelinjeid)
+    {
+        try
+        {
+            var ordrelinje = _dbContext.OrdreLinjer.FirstOrDefault(ol => ol.ordreid == ordreid && ol.ordrelinjeid == ordrelinjeid);
+
+            if (ordrelinje is null) return NotFound("Ordrelinje med id blev ikke fundet.");
+            return await Task.FromResult(Ok(ordrelinje));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under GetOrderlineById: {ex}");
+            return NotFound("Fejlede under GetOrderlineById");
+        }
+    }
+
     [HttpGet("GetAllOrderLines/{ordreid}")]
     public async Task<ActionResult<List<OrdreLinjer>>> GetAllOrderLines(int ordreid)
     {
         try
         {
             var ordreLinjer = _dbContext.OrdreLinjer.Where(o => o.ordreid == ordreid).OrderBy(o => o.ordrelinjeid).ToList();
-            if (ordreLinjer is null) return BadRequest("[]");
+            if (ordreLinjer is null) return NotFound("Ordrelinjer blev ikke fundet.");
             return await Task.FromResult(Ok(ordreLinjer));
         }
         catch (Exception ex)
@@ -132,26 +177,39 @@ public class OrdersController : ControllerBase
     }
 
     [HttpPost("SetNewOrderLine")]
-    public async Task<ActionResult<bool>> SetNewOrderLine(OrdreLinjer ordreLinjer)
+    public async Task<ActionResult<bool>> SetNewOrderLine(OrdreLinjer ordreLinje)
     {
         try
         {
+            var dbOrdrelinje = _dbContext.OrdreLinjer.FirstOrDefault(ol => ol.ordreid == ordreLinje.ordreid && ol.produktid == ordreLinje.produktid);
+            if (dbOrdrelinje is not null && dbOrdrelinje.ordreid == ordreLinje.ordreid && dbOrdrelinje.produktid == ordreLinje.produktid)
+            {
+                return NotFound("Kunne ikke indsætte ordrelinje.");
+            }
+
             var nyOrdreLinje = new OrdreLinjer
             {
-                ordreid = ordreLinjer.ordreid,
-                ordrelinjeid = ordreLinjer.ordrelinjeid,
-                produktid = ordreLinjer.produktid,
-                produktbeskrivelse = ordreLinjer.produktbeskrivelse,
-                produktbeskrivelse2 = ordreLinjer.produktbeskrivelse2,
-                antal = ordreLinjer.antal,
-                normalprisperstyk = ordreLinjer.normalprisperstyk,
-                tilbudsprisperstyk = ordreLinjer.tilbudsprisperstyk,
-                tilbudminstyk = ordreLinjer.tilbudminstyk,
-                totalpris = ordreLinjer.totalpris
+                ordreid = ordreLinje.ordreid,
+                ordrelinjeid = ordreLinje.ordrelinjeid,
+                produktid = ordreLinje.produktid,
+                produktbeskrivelse = ordreLinje.produktbeskrivelse,
+                produktbeskrivelse2 = ordreLinje.produktbeskrivelse2,
+                antal = ordreLinje.antal,
+                normalprisperstyk = ordreLinje.normalprisperstyk,
+                tilbudsprisperstyk = ordreLinje.tilbudsprisperstyk,
+                tilbudminstyk = ordreLinje.tilbudminstyk,
+                totalpris = ordreLinje.totalpris
             };
-
             _dbContext.OrdreLinjer.Add(nyOrdreLinje);
             await _dbContext.SaveChangesAsync();
+
+            var dbOrdre = _dbContext.Ordrer.FirstOrDefault(o => o.ordreid == ordreLinje.ordreid);
+            if (dbOrdre is not null)
+            {
+                var sumTotalPris = _dbContext.OrdreLinjer.Where(ol => ol.ordreid == ordreLinje.ordreid).Sum(ol => ol.totalpris);
+                dbOrdre.totalpris = sumTotalPris;
+                await _dbContext.SaveChangesAsync();
+            }
 
             return await Task.FromResult(Ok(true));
         }
@@ -170,7 +228,7 @@ public class OrdersController : ControllerBase
             var dbOrdre = _dbContext.Ordrer.FirstOrDefault(o => o.ordreid == ordre.ordreid);
             if (dbOrdre is null || dbOrdre.ordreid != ordre.ordreid)
             {
-                return await Task.FromResult(Ok(false));
+                return NotFound("Kunne ikke ændre ordren.");
             }
 
             dbOrdre.bestillingsdato = ordre.bestillingsdato;
@@ -190,24 +248,92 @@ public class OrdersController : ControllerBase
         }
         catch (Exception ex)
         {
-            Log.Write($"Fejlede under ModifyProduct: {ex}");
-            return NotFound("Fejlede under ModifyProduct");
+            Log.Write($"Fejlede under ModifyOrder: {ex}");
+            return NotFound("Fejlede under ModifyOrder");
+        }
+    }
+
+    [HttpPost("ModifyOrderline")]
+    public async Task<ActionResult<bool>> ModifyOrderline(OrdreLinjer ordrelinje)
+    {
+        try
+        {
+            var dbOrdrelinje = _dbContext.OrdreLinjer.FirstOrDefault(ol => ol.ordreid == ordrelinje.ordreid && ol.ordrelinjeid == ordrelinje.ordrelinjeid);
+            if (dbOrdrelinje is null || dbOrdrelinje.ordreid != dbOrdrelinje.ordreid || dbOrdrelinje.ordrelinjeid != ordrelinje.ordrelinjeid)
+            {
+                return NotFound("Kunne ikke ændre ordrelinjen.");
+            }
+
+            dbOrdrelinje.produktid = ordrelinje.produktid;
+            dbOrdrelinje.produktbeskrivelse = ordrelinje.produktbeskrivelse;
+            dbOrdrelinje.produktbeskrivelse2 = ordrelinje.produktbeskrivelse2;
+            dbOrdrelinje.antal = ordrelinje.antal;
+            dbOrdrelinje.normalprisperstyk = ordrelinje.normalprisperstyk;
+            dbOrdrelinje.tilbudsprisperstyk = ordrelinje.tilbudsprisperstyk;
+            dbOrdrelinje.tilbudminstyk = ordrelinje.tilbudminstyk;
+            dbOrdrelinje.totalpris = ordrelinje.totalpris;
+            await _dbContext.SaveChangesAsync();
+
+            var dbOrdre = _dbContext.Ordrer.FirstOrDefault(o => o.ordreid == ordrelinje.ordreid);
+            if (dbOrdre is not null)
+            {
+                var sumTotalPris = _dbContext.OrdreLinjer.Where(ol => ol.ordreid == ordrelinje.ordreid).Sum(ol => ol.totalpris);
+                dbOrdre.totalpris = sumTotalPris;
+                await _dbContext.SaveChangesAsync();
+            }
+
+            return await Task.FromResult(Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under ModifyOrderline: {ex}");
+            return NotFound("Fejlede under ModifyOrderline");
         }
     }
 
     [HttpDelete("DeleteOrderById")]
-    public async Task<ActionResult<bool>> DeleteOrderById(int id)
+    public async Task<ActionResult<bool>> DeleteOrderById(int ordreid)
     {
         try
         {
-            var dbOrdre = _dbContext.Ordrer.FirstOrDefault(o => o.ordreid == id);
-            if (dbOrdre is null || dbOrdre.ordreid != id)
+            var dbOrdre = _dbContext.Ordrer.FirstOrDefault(o => o.ordreid == ordreid);
+            if (dbOrdre is null || dbOrdre.ordreid != ordreid)
             {
-                return await Task.FromResult(Ok(false));
+                return NotFound("Kunne ikke slette ordren.");
             }
 
             dbOrdre.slettet = true;
             await _dbContext.SaveChangesAsync();
+
+            return await Task.FromResult(Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under DeleteOrderById: {ex}");
+            return NotFound("Fejlede under DeleteOrderById");
+        }
+    }
+
+    [HttpDelete("DeleteOrderlineById")]
+    public async Task<ActionResult<bool>> DeleteOrderlineById(int ordreid, int ordrelinjeid)
+    {
+        try
+        {
+            var dbOrdrelinje = _dbContext.OrdreLinjer.FirstOrDefault(ol => ol.ordreid == ordreid && ol.ordrelinjeid == ordrelinjeid);
+            if (dbOrdrelinje is null || dbOrdrelinje.ordreid != ordreid || dbOrdrelinje.ordrelinjeid != ordrelinjeid)
+            {
+                return NotFound("Kunne ikke slette ordrelinjen.");
+            }
+            _dbContext.Remove(dbOrdrelinje);
+            await _dbContext.SaveChangesAsync();
+
+            var dbOrdre = _dbContext.Ordrer.FirstOrDefault(o => o.ordreid == ordreid);
+            if (dbOrdre is not null)
+            {
+                var sumTotalPris = _dbContext.OrdreLinjer.Where(ol => ol.ordreid == ordreid).Sum(ol => ol.totalpris);
+                dbOrdre.totalpris = sumTotalPris;
+                await _dbContext.SaveChangesAsync();
+            }
 
             return await Task.FromResult(Ok(true));
         }

@@ -89,6 +89,19 @@ body {
     font-weight: bold;
 }
 
+.nb {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.nb span {
+    text-align: center;
+    width: auto;
+    font-size: 12px;
+}
+
 .title2 {
     display: block;
     margin-top: 50px;

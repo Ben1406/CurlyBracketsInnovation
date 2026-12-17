@@ -48,6 +48,21 @@ public class ProductsController : ControllerBase
         }
     }
 
+    [HttpGet("GetAllActiveProducts")]
+    public async Task<ActionResult<List<Produkter>>> GetAllActiveProducts()
+    {
+        try
+        {
+            var produkter = _dbContext.Produkter.Where(p => p.slettet == false && p.aktiv == true).OrderBy(p => p.id).ToList();
+            return await Task.FromResult(Ok(produkter));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under GetAllActiveProducts: {ex}");
+            return NotFound("Fejlede under GetAllActiveProducts");
+        }
+    }
+
     [HttpGet("GetProductById/{id}")]
     public async Task<ActionResult<Produkter?>> GetProductById(string id)
     {

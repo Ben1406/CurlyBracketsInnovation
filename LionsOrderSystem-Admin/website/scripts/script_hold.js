@@ -215,9 +215,9 @@ async function saveTeam()
     const teamRuteE = document.getElementsByClassName("team-rute-e")[0];
     const teamRuteF = document.getElementsByClassName("team-rute-f")[0];
 
-    if (teamId.value.length == 0)
+    if (teamId.value <= 0)
     {
-        alert("Mangler team id");
+        alert("Ugyldig team id");
         return;
     }
 

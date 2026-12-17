@@ -1,4 +1,5 @@
 let body = document.querySelector('body')
+let allowDelete = false;
 
 async function pageLoaded() {
     checkIfUserIsLoggedIn();
@@ -162,6 +163,8 @@ async function displayOrder()
     .then(data => {
         ordId.value = data.ordreid;
         ordId.disabled = true;
+        ordTotalprice.value = data.totalpris;
+        ordTotalprice.disabled = true;
 
         ordOrderdate.value = dateFns.format(data.bestillingsdato, "yyyy-MM-dd");
         ordPaymentdate.value = data.betalingsdato > "2000-01-01" ? dateFns.format(data.betalingsdato, "yyyy-MM-dd") : null;
@@ -172,12 +175,14 @@ async function displayOrder()
         ordDelivery.value = data.leveringsmetode;
         ordPayment.value = data.betalingsmetode;
         ordNote.value = data.note;
-        ordTotalprice.value = data.totalpris;
     })
 }
 
 async function displayOrderLines()
 {
+    var countOrderlines = 0;
+    allowDelete = false;
+
     const tableHeader = document.getElementById("table-header");
     tableHeader.innerHTML = "";
     const tableBody = document.getElementById("table-body");
@@ -219,10 +224,22 @@ async function displayOrderLines()
     tableHeaderRow.appendChild(tableHeaderColumnTotalpris);
     tableHeader.appendChild(tableHeaderRow);
 
+    const tableHeaderColumnCreate = document.createElement("th");
+    tableHeaderColumnCreate.classList.add("th-button");
+    const createButton = document.createElement("button");
+    createButton.textContent = "OPRET NY";
+    createButton.classList.add("create-button");
+    createButton.onclick = () => createOrderline();
+    tableHeaderColumnCreate.appendChild(createButton);
+    tableHeaderRow.appendChild(tableHeaderColumnCreate);
+    tableHeader.appendChild(tableHeaderRow);
+
     await fetch(getFetchPrefix() + '/api/Orders/GetAllOrderLines/' + paramId)
     .then(res => { return res.json(); })
     .then(data => data.forEach(data => {
         const tableBodyRow = document.createElement("tr");
+
+        countOrderlines += 1;
 
         const tableBodyColumnProduktid = document.createElement("td");
         tableBodyColumnProduktid.id = "left-text";
@@ -244,8 +261,26 @@ async function displayOrderLines()
         tableBodyColumnTotalpris.textContent = data.totalpris;
         tableBodyRow.appendChild(tableBodyColumnTotalpris);
 
+        const tableBodyColumnEdit = document.createElement("td");
+        const editButton = document.createElement("button");
+        editButton.textContent = "Ret";
+        editButton.classList.add("edit-button");
+        editButton.onclick = () => editOrderline(data.ordreid, data.ordrelinjeid);
+        tableBodyColumnEdit.appendChild(editButton);
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Slet";
+        deleteButton.classList.add("edit-button");
+        deleteButton.onclick = () => deleteOrderline(data.ordreid, data.ordrelinjeid);
+        tableBodyColumnEdit.appendChild(deleteButton);
+        tableBodyRow.appendChild(tableBodyColumnEdit);
+
         tableBody.appendChild(tableBodyRow);
     }));
+
+    if (countOrderlines > 1)
+    {
+        allowDelete = true;
+    }
 }
 
 async function saveOrder()
@@ -315,4 +350,51 @@ async function postOrder(order)
         console.log("Error: " + response.statusText);
         return;
     }
+}
+
+async function createOrderline()
+{
+    const ordId = document.getElementsByClassName("ord-id")[0];
+    const orderId = ordId.value;
+
+    var orderlineid = 0;
+
+    await fetch(getFetchPrefix() + '/api/Orders/GetLastOrderlineId?ordreid=' + orderId)
+        .then(res => { return res.json(); })
+        .then(lastorderline => {
+            orderlineid = lastorderline.ordrelinjeid;
+        });
+
+    orderlineid += 1;
+
+    window.location.href = "ordrelinje.html?mode=create&orderid=" + orderId + "&orderlineid=" + orderlineid;
+}
+
+function editOrderline(orderId, orderlineid)
+{
+    window.location.href = "ordrelinje.html?mode=edit&orderid=" + orderId + "&orderlineid=" + orderlineid;
+}
+
+async function deleteOrderline(orderId, orderlineid)
+{
+    if (allowDelete == false)
+    {
+        alert("Du kan ikke slette den sidste ordrelinje - slet i stedet hele ordren.");
+        return;
+    }
+
+    if (!confirm("Er du sikker på, at du vil slette ordrelinjen?")) return;
+
+    const response = await fetch(getFetchPrefix() + '/api/Orders/DeleteOrderlineById?ordreid=' + orderId + "&ordrelinjeid=" + orderlineid, {
+        method: "DELETE"
+    });
+
+    if (!response.ok)
+    {
+        console.log("Error: " + response.statusText);
+        return;
+    }
+
+    displayOrder();
+    displayOrderLines();
 }
