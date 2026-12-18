@@ -37,8 +37,7 @@ async function displayOrderItems() {
     const orderItemsContainer = document.querySelector(".order-items");
     const yourOrderNumberElement = document.querySelector(".your-order-number");
     const paymentElement = document.querySelector(".payment");
-    const delivery1Element = document.querySelector(".delivery1");
-    const delivery2Element = document.querySelector(".delivery2");
+    const deliveryElement = document.querySelector(".delivery");
     const orderStorage = JSON.parse(sessionStorage.getItem("order")) || [];
 
     orderItemsContainer.innerHTML = "";
@@ -124,6 +123,7 @@ async function displayOrderItems() {
     paymentElement.textContent = paymentText;
 
     var leveringstekst = "";
+    var afhentningstekst = "";
 
     await fetch(getFetchPrefix() + '/api/Text/GetText/1')
     .then(res => { return res.json(); })
@@ -131,24 +131,30 @@ async function displayOrderItems() {
         leveringstekst = data.tekst;
     });
 
-    var deliveryText1 = "";
-    var deliveryText2 = "";
+    await fetch(getFetchPrefix() + '/api/Text/GetText/2')
+    .then(res => { return res.json(); })
+    .then(data => {
+        afhentningstekst = data.tekst;
+    });
+
+    var deliveryText = "";
     if (deliveryMethod == "henter-selv") {
-        deliveryText1 = "Du kan hente din bestilling hos Lions Club Vinderup.";
-        deliveryText2 = "Vi kontakter dig og aftaler tid og sted.";
+        if (afhentningstekst.length == 0)
+        {
+            deliveryText = "Du skal hente din bestilling hos Lions Club Vinderup.<br>Vi kontakter dig og aftaler nærmere om tid og sted.";
+        } else {
+            deliveryText = afhentningstekst.replace(/(?:\r\n|\r|\n)/g, '<br>');
+        }
     }
     else {
         if (leveringstekst.length == 0)
         {
-            deliveryText1 = "Vi levere periodevis og kontakter dig om tidspunktet.";
-            deliveryText2 = "";
+            deliveryText = "Vi levere periodevis, hvilket typisk betyder at du får din bestilling indenfor 14 dage.";
         } else {
-            deliveryText1 = leveringstekst.replace(/(?:\r\n|\r|\n)/g, '<br>');
-            deliveryText2 = "";
+            deliveryText = leveringstekst.replace(/(?:\r\n|\r|\n)/g, '<br>');
         }
     }
-    delivery1Element.innerHTML = deliveryText1;
-    delivery2Element.innerHTML = deliveryText2;
+    deliveryElement.innerHTML = deliveryText;
 
     clearSessionStorage();
     sendMail();

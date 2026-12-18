@@ -31,6 +31,7 @@ public class MailController : ControllerBase
             }
 
             var leveringstekst = _dbContext.Tekster.FirstOrDefault(t => t.id == 1);
+            var afhentningstekst = _dbContext.Tekster.FirstOrDefault(t => t.id == 2);
             var betaling = _dbContext.Betalinger.FirstOrDefault(t => t.id == 1);
 
             var bodyHTML = new StringBuilder();
@@ -104,9 +105,11 @@ public class MailController : ControllerBase
             bodyHTML.AppendLine(@"</tr>");
 
             // Mail delivery method
+            var levMetode = ordre?.leveringsmetode == "henter-selv" ? "Afhentning" : "Levering";
+
             bodyHTML.AppendLine(@"<tr>");
             bodyHTML.AppendLine(@"<td style=""padding: 16px 32px;"">");
-            bodyHTML.AppendLine(@"<h2 style=""margin: 0 0 8px 0; font-size: 16px; color: #00338d;"">Levering &amp; Afhentning</h2>");
+            bodyHTML.AppendLine(@$"<h2 style=""margin: 0 0 8px 0; font-size: 16px; color: #00338d;"">{levMetode}</h2>");
             bodyHTML.AppendLine(@"<p style=""margin: 0; font-size: 16px; line-height: 1.5;"">");
 
             var deliveryText = "";
@@ -125,8 +128,8 @@ public class MailController : ControllerBase
 
             if (ordre?.leveringsmetode == "henter-selv")
             {
-                bodyHTML.AppendLine(@"Du skal hente din bestilling hos Lions Club Vinderup.<br>");
-                bodyHTML.AppendLine(@"Vi kontakter dig og aftaler nærmere om tid og sted.");
+                var afhTekst = Regex.Replace(afhentningstekst?.tekst ?? "Du skal hente din bestilling hos Lions Club Vinderup<br>og kontakter dig om tidspunktet.", @"\r?\n", "<br>");
+                bodyHTML.AppendLine(afhTekst);
             }
             else
             {

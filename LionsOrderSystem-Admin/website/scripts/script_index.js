@@ -126,6 +126,7 @@ function displayDashbord()
     const dashboard1 = document.getElementsByClassName("dashboard")[0];
     const dashboard2 = document.getElementsByClassName("dashboard")[1];
     const dashboard3 = document.getElementsByClassName("dashboard")[2];
+    const dashboard4 = document.getElementsByClassName("dashboard")[3];
 
     const login = JSON.parse(sessionStorage.getItem("login")) || [];
     if (login.length == 0 || login[0].navn.length == 0)
@@ -133,12 +134,14 @@ function displayDashbord()
         dashboard1.style.display = "none";
         dashboard2.style.display = "none";
         dashboard3.style.display = "none";
+        dashboard4.style.display = "none";
         return;
     }
 
     dashboard1.style.display = "flex";
     dashboard2.style.display = "flex";
     dashboard3.style.display = "flex";
+    dashboard4.style.display = "flex";
 
     updateProducts();
     updateAddresses();
@@ -221,16 +224,25 @@ async function updateOrders()
 
 async function updateText()
 {
-    var text = "";
+    var text1 = "";
+    var text2 = "";
 
     await fetch(getFetchPrefix() + '/api/Text/GetText/1')
     .then(res => { return res.json(); })
     .then(data => {
-        text = data.tekst;
+        text1 = data.tekst;
     });
 
-    const areaText = document.getElementById("area-text");
-    areaText.value = text;
+    await fetch(getFetchPrefix() + '/api/Text/GetText/2')
+    .then(res => { return res.json(); })
+    .then(data => {
+        text2 = data.tekst;
+    });
+
+    const areaText1 = document.getElementById("area-text-delivery");
+    areaText1.value = text1;
+    const areaText2 = document.getElementById("area-text-pickup");
+    areaText2.value = text2;
 }
 
 async function updatePayment()
@@ -271,16 +283,32 @@ async function updatePayment()
     payLabelCash.style.fontWeight = kontant ? 'bold' : 'normal';
 }
 
-async function editText()
+async function editText1()
 {
-    const textEdit = document.getElementById("text-edit");
-    const areaText = document.getElementById("area-text");
+    const textEdit = document.getElementById("text-edit-delivery");
+    const areaText = document.getElementById("area-text-delivery");
     if (areaText.readOnly == true) {
         areaText.readOnly = false;
         textEdit.textContent = "Gem";
 
     } else {
         await saveText(1, areaText.value);
+        areaText.readOnly = true;
+        textEdit.textContent = "Rediger";
+        updateText();
+    }
+}
+
+async function editText2()
+{
+    const textEdit = document.getElementById("text-edit-pickup");
+    const areaText = document.getElementById("area-text-pickup");
+    if (areaText.readOnly == true) {
+        areaText.readOnly = false;
+        textEdit.textContent = "Gem";
+
+    } else {
+        await saveText(2, areaText.value);
         areaText.readOnly = true;
         textEdit.textContent = "Rediger";
         updateText();
