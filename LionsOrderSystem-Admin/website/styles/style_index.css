@@ -24,7 +24,7 @@ a {
 
 body {
     display: grid;
-    grid-template-rows: 60px auto auto 1fr auto;
+    grid-template-rows: 60px auto auto auto 1fr;
     min-height: 100vh;
     min-height: 100dvh;
     background-color: var(--base-clr);
@@ -202,13 +202,46 @@ body {
     cursor: pointer;
 }
 
-.box-title {
+.payment {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    width: 250px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+}
+
+.payment button {
+    padding: 4px 12px 4px 12px;
+    height: 32px;
+    width: 78px;
+    margin: 18px auto 6px auto;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: steelblue;
+    color: white;
     font-weight: bold;
-    text-decoration: underline;
+    cursor: pointer;
+}
+
+.pay-value {
+    text-align: left;
+    margin-top: 10px;
+}
+
+.pay-input {
+    margin-left: 48px;
+    margin-right: 6px;
 }
 
 .box-value {
+    text-align: center;
     margin-top: 10px;
+}
+
+.box-title {
+    font-weight: bold;
+    text-decoration: underline;
 }
 
 .area-text {

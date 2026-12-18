@@ -176,6 +176,30 @@ async function displayOrder()
         ordPayment.value = data.betalingsmetode;
         ordNote.value = data.note;
     })
+
+    var bank = 0;
+    var mobilepay = 0;
+    var kreditkort = 0;
+    var kontant = 0;
+
+    await fetch(getFetchPrefix() + '/api/Payment/GetPayment/1')
+    .then(res => { return res.json(); })
+    .then(data => {
+        bank = data.bank;
+        mobilepay = data.mobilepay;
+        kreditkort = data.kreditkort;
+        kontant = data.kontant;
+    });
+
+    const paymentSelector = document.getElementById("ord-payment");
+    const bankOption = paymentSelector.querySelector('option[value="bank"]');
+    bankOption.hidden = !bank;
+    const mobilepayOption = paymentSelector.querySelector('option[value="mobilepay"]');;
+    mobilepayOption.hidden = !mobilepay;
+    const creditcardOption = paymentSelector.querySelector('option[value="kreditkort"]');;
+    creditcardOption.hidden = !kreditkort;
+    const cashOption = paymentSelector.querySelector('option[value="kontant"]');;
+    cashOption.hidden = !kontant;
 }
 
 async function displayOrderLines()
@@ -281,6 +305,32 @@ async function displayOrderLines()
     {
         allowDelete = true;
     }
+}
+
+async function mailOrder()
+{
+    if (!confirm("Er du sikker på, at du vil gensende mail?")) return;
+
+    const ordId = document.getElementsByClassName("ord-id")[0];
+    const orderId = ordId.value;
+
+    const sendMail = {
+        ordreid: orderId
+    };
+
+    const response = await fetch(getFetchPrefix() + '/api/Mail/SendOrderMail', {
+        method: "POST",
+        body: JSON.stringify(sendMail),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    });
+
+    if (!response.ok)
+    {
+        console.log("Error: " + response.statusText);
+        return false;
+    };
 }
 
 async function saveOrder()

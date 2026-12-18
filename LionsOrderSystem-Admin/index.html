@@ -76,6 +76,31 @@
         </div>
     </div>
 
+    <div class="dashboard">
+        <div class="payment">
+            <div class="box-title">
+                <span>BETALING</span>
+            </div>
+            <div class="pay-value" id="pay-bank">
+                <input class="pay-input" type="checkbox" checked disabled></input>
+                <label id="pay-label-bank" for="pay-input">Bankoverførsel</label>
+            </div>
+            <div class="pay-value" id="pay-mobilepay">
+                <input class="pay-input" type="checkbox" checked disabled></input>
+                <label id="pay-label-mobilepay" for="pay-input">MobilePay/Vipps</label>
+            </div>
+            <div class="pay-value" id="pay-creditcard">
+                <input class="pay-input" type="checkbox" checked disabled></input>
+                <label id="pay-label-kreditkort" for="pay-input">Kreditkort</label>
+            </div>
+            <div class="pay-value" id="pay-cash">
+                <input class="pay-input" type="checkbox" checked disabled></input>
+                <label id="pay-label-kontant" for="pay-input">Kontant</label>
+            </div>
+            <button class="pay-edit" id="pay-edit" onclick="editPayment()">Rediger</button>
+        </div>
+    </div>
+
     <div class="modal-login" id="modal-login">
         <div class="modal-login-body">
             <span class="modal-close" id="modal-close" onclick="closeLogin()">&times;</span>

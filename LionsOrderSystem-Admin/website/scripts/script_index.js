@@ -125,25 +125,26 @@ function displayDashbord()
 {
     const dashboard1 = document.getElementsByClassName("dashboard")[0];
     const dashboard2 = document.getElementsByClassName("dashboard")[1];
+    const dashboard3 = document.getElementsByClassName("dashboard")[2];
 
     const login = JSON.parse(sessionStorage.getItem("login")) || [];
     if (login.length == 0 || login[0].navn.length == 0)
     {
         dashboard1.style.display = "none";
         dashboard2.style.display = "none";
+        dashboard3.style.display = "none";
         return;
     }
 
     dashboard1.style.display = "flex";
     dashboard2.style.display = "flex";
-
-    const areaText = document.getElementById("area-text");
-    console.log(areaText.readonly);
+    dashboard3.style.display = "flex";
 
     updateProducts();
     updateAddresses();
     updateOrders();
     updateText();
+    updatePayment();
 }
 
 async function updateProducts()
@@ -232,6 +233,44 @@ async function updateText()
     areaText.value = text;
 }
 
+async function updatePayment()
+{
+    var bank = 0;
+    var mobilepay = 0;
+    var kreditkort = 0;
+    var kontant = 0;
+
+    await fetch(getFetchPrefix() + '/api/Payment/GetPayment/1')
+    .then(res => { return res.json(); })
+    .then(data => {
+        bank = data.bank;
+        mobilepay = data.mobilepay;
+        kreditkort = data.kreditkort;
+        kontant = data.kontant;
+    });
+
+    const payBank = document.getElementsByClassName("pay-input")[0];
+    const payLabelBank = document.getElementById("pay-label-bank");
+    payBank.checked = bank;
+    payLabelBank.style.color = bank ? 'green' : 'white';
+    payLabelBank.style.fontWeight = bank ? 'bold' : 'normal';
+    const payMobilepay = document.getElementsByClassName("pay-input")[1];
+    const payLabelMobilepay = document.getElementById("pay-label-mobilepay");
+    payMobilepay.checked = mobilepay;
+    payLabelMobilepay.style.color = mobilepay ? 'green' : 'white';
+    payLabelMobilepay.style.fontWeight = mobilepay ? 'bold' : 'normal';
+    const payCreditcard = document.getElementsByClassName("pay-input")[2];
+    const payLabelCreditcard = document.getElementById("pay-label-kreditkort");
+    payCreditcard.checked = kreditkort;
+    payLabelCreditcard.style.color = kreditkort ? 'green' : 'white';
+    payLabelCreditcard.style.fontWeight = kreditkort ? 'bold' : 'normal';
+    const payCash = document.getElementsByClassName("pay-input")[3];
+    const payLabelCash = document.getElementById("pay-label-kontant");
+    payCash.checked = kontant;
+    payLabelCash.style.color = kontant ? 'green' : 'white';
+    payLabelCash.style.fontWeight = kontant ? 'bold' : 'normal';
+}
+
 async function editText()
 {
     const textEdit = document.getElementById("text-edit");
@@ -258,6 +297,69 @@ async function saveText(id, text)
     const response = await fetch(getFetchPrefix() + '/api/Text/SetText', {
         method: "POST",
         body: JSON.stringify(newtext),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    });
+
+    if (!response.ok)
+    {
+        console.log("Error: " + response.statusText);
+        return;
+    }
+}
+
+async function editPayment()
+{
+    const payLabelBank = document.getElementById("pay-label-bank");
+    payLabelBank.style.color = 'white';
+    payLabelBank.style.fontWeight = 'normal';
+    const payLabelMobilepay = document.getElementById("pay-label-mobilepay");
+    payLabelMobilepay.style.color = 'white';
+    payLabelMobilepay.style.fontWeight = 'normal';
+    const payLabelCreditcard = document.getElementById("pay-label-kreditkort");
+    payLabelCreditcard.style.color = 'white';
+    payLabelCreditcard.style.fontWeight = 'normal';
+    const payLabelCash = document.getElementById("pay-label-kontant");
+    payLabelCash.style.color = 'white';
+    payLabelCash.style.fontWeight = 'normal';
+
+    const payEdit = document.getElementById("pay-edit");
+    const payBank = document.getElementsByClassName("pay-input")[0];
+    const payMobilepay = document.getElementsByClassName("pay-input")[1];
+    const payCreditcard = document.getElementsByClassName("pay-input")[2];
+    const payCash = document.getElementsByClassName("pay-input")[3];
+    if (payBank.disabled == true) {
+        payBank.disabled = false;
+        payMobilepay.disabled = false;
+        //payCreditcard.disabled = false;
+        payCash.disabled = false;
+        payEdit.textContent = "Gem";
+
+    } else {
+        await savePayment(1, payBank.checked, payMobilepay.checked, payCreditcard.checked, payCash.checked);
+        payBank.disabled = true;
+        payMobilepay.disabled = true;
+        //payCreditcard.disabled = true;
+        payCash.disabled = true;
+        payEdit.textContent = "Rediger";
+        updatePayment();
+    }
+}
+
+async function savePayment(id, bank, mobilepay, creditcard, cash)
+{
+    const newpayment = {
+        id: id,
+        bank: bank,
+        mobilepay: mobilepay,
+        kreditkort: creditcard,
+        kontant: cash
+    };
+
+    const response = await fetch(getFetchPrefix() + '/api/Payment/SetPayment', {
+        method: "POST",
+        body: JSON.stringify(newpayment),
         headers: {
             'Content-Type': 'application/json'
         }

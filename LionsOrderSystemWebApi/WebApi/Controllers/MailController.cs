@@ -31,6 +31,7 @@ public class MailController : ControllerBase
             }
 
             var leveringstekst = _dbContext.Tekster.FirstOrDefault(t => t.id == 1);
+            var betaling = _dbContext.Betalinger.FirstOrDefault(t => t.id == 1);
 
             var bodyHTML = new StringBuilder();
 
@@ -89,6 +90,11 @@ public class MailController : ControllerBase
                 bodyHTML.AppendLine($@"Reg.nr. <strong>9070</strong><br>");
                 bodyHTML.AppendLine($@"Kontonr. <strong>2021032452</strong><br>");
                 bodyHTML.AppendLine($@"Skriv <strong>{ordre.ordreid}</strong> i tekst-til-modtager feltet.");
+            }
+            if (ordre?.betalingsmetode == "kontant")
+            {
+                var levmetode = ordre?.leveringsmetode == "henter-selv" ? "afhentning" : "levering";
+                bodyHTML.AppendLine($@"Betal <strong>kr. {ordre.totalpris:#0.00}</strong> i kontanter ved {levmetode}<br>");
             }
             bodyHTML.AppendLine(@"</p>");
             bodyHTML.AppendLine(@"</td>");

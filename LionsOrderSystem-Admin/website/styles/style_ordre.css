@@ -226,9 +226,9 @@ body {
     font-weight: normal;
 }
 
-.save-button {
-    width: 88px;
-    margin-right: 320px;
+.save-button, .mail-button {
+    width: 136px;
+    margin-right: 274px;
     font-size: 12px;
     font-weight: bold;
     padding: 6px 24px 6px 24px;
@@ -239,7 +239,7 @@ body {
     cursor: pointer;
 }
 
-.save-button:hover {
+.save-button:hover, .mail-button:hover {
     background-color: orange;
 }
 

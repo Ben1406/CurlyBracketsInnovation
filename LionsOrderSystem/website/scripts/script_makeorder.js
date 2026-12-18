@@ -33,7 +33,7 @@ function displayBasketItemCount() {
     basketItemCount.textContent = basketTotal;
 }
 
-function displayOrder() {
+async function displayOrder() {
     const basket = JSON.parse(sessionStorage.getItem("basket")) || [];
 
     var grandtotal = 0;
@@ -62,6 +62,30 @@ function displayOrder() {
     const grandtotalElement = document.getElementById("grandtotal");
     const grandtotalFormat = new Intl.NumberFormat("da-DK", { style: "currency", currency: "DKK" }).format(grandtotal);
     grandtotalElement.textContent = grandtotalFormat;
+
+    var bank = 0;
+    var mobilepay = 0;
+    var kreditkort = 0;
+    var kontant = 0;
+
+    await fetch(getFetchPrefix() + '/api/Payment/GetPayment/1')
+    .then(res => { return res.json(); })
+    .then(data => {
+        bank = data.bank;
+        mobilepay = data.mobilepay;
+        kreditkort = data.kreditkort;
+        kontant = data.kontant;
+    });
+
+    const paymentSelector = document.getElementById("paymentmethodSelect");
+    const bankOption = paymentSelector.querySelector('option[value="bank"]');
+    bankOption.hidden = !bank;
+    const mobilepayOption = paymentSelector.querySelector('option[value="mobilepay"]');;
+    mobilepayOption.hidden = !mobilepay;
+    const creditcardOption = paymentSelector.querySelector('option[value="kreditkort"]');;
+    creditcardOption.hidden = !kreditkort;
+    const cashOption = paymentSelector.querySelector('option[value="kontant"]');;
+    cashOption.hidden = !kontant;
 }
 
 async function fillAddresses() {
