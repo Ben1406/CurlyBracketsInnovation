@@ -24,7 +24,7 @@ a {
 
 body {
     display: grid;
-    grid-template-rows: 60px auto auto auto 1fr;
+    grid-template-rows: 60px auto auto auto auto 1fr;
     min-height: 100vh;
     min-height: 100dvh;
     background-color: var(--base-clr);
@@ -168,7 +168,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 100px;
+    margin-top: 60px;
     gap: 60px;
 }
 
