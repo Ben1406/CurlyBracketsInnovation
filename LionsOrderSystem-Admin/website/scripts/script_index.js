@@ -262,7 +262,7 @@ async function updatePayment()
     const payCreditcard = document.getElementsByClassName("pay-input")[2];
     const payLabelCreditcard = document.getElementById("pay-label-kreditkort");
     payCreditcard.checked = kreditkort;
-    payLabelCreditcard.style.color = kreditkort ? 'green' : 'white';
+    payLabelCreditcard.style.color = kreditkort ? 'green' : 'gray';
     payLabelCreditcard.style.fontWeight = kreditkort ? 'bold' : 'normal';
     const payCash = document.getElementsByClassName("pay-input")[3];
     const payLabelCash = document.getElementById("pay-label-kontant");
@@ -318,7 +318,7 @@ async function editPayment()
     payLabelMobilepay.style.color = 'white';
     payLabelMobilepay.style.fontWeight = 'normal';
     const payLabelCreditcard = document.getElementById("pay-label-kreditkort");
-    payLabelCreditcard.style.color = 'white';
+    payLabelCreditcard.style.color = 'gray';
     payLabelCreditcard.style.fontWeight = 'normal';
     const payLabelCash = document.getElementById("pay-label-kontant");
     payLabelCash.style.color = 'white';
