@@ -279,7 +279,7 @@ async function addImage() {
         console.error(error);
     } finally {
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Upload fil';
+        submitBtn.textContent = 'Tilføj billede';
     }
 
     displayImages();
