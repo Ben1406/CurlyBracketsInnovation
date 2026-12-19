@@ -32,7 +32,7 @@ async function fetchProductsAll() {
         if (data.aktiv == true) {
             const elementWithOffer = `
             <a class="product-card">
-                <img class="product-logo" src=website/images/${data.billedenavn} alt="venter på foto">
+                <img class="product-logo" src="website/images/${data.billedenavn}" alt="venter på foto">
                 <div class="product-text">
                     <p class="product-title">${data.beskrivelse}</p>
                     <p>${data.beskrivelse2}</p>
@@ -43,7 +43,7 @@ async function fetchProductsAll() {
             `
             const elementWithoutOffer = `
             <a class="product-card">
-                <img class="product-logo" src=website/images/${data.billedenavn} alt="venter på foto">
+                <img class="product-logo" src="website/images/${data.billedenavn}" alt="venter på foto">
                 <div class="product-text">
                     <p class="product-title">${data.beskrivelse}</p>
                     <p>${data.beskrivelse2}</p>
@@ -55,7 +55,7 @@ async function fetchProductsAll() {
 
             const elementSoldOut = `
             <a class="product-card">
-                <img class="product-logo" src=website/images/${data.billedenavn} alt="venter på foto">
+                <img class="product-logo" src="website/images/${data.billedenavn}" alt="venter på foto">
                 <div class="product-text">
                     <p class="product-title">${data.beskrivelse}</p>
                     <p>${data.beskrivelse2}</p>
@@ -66,7 +66,7 @@ async function fetchProductsAll() {
 
             const elementNotReleased = `
             <a class="product-card">
-                <img class="product-logo" src=website/images/${data.billedenavn} alt="venter på foto">
+                <img class="product-logo" src="website/images/${data.billedenavn}" alt="venter på foto">
                 <div class="product-text">
                     <p class="product-title">${data.beskrivelse}</p>
                     <p>${data.beskrivelse2}</p>
