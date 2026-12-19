@@ -1,0 +1,64 @@
+<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lions Club Vinderup</title>
+    <link rel="stylesheet" href="website\styles\style_billeder.css">
+    <script type="text/javascript" src="website\scripts\script_billeder.js" defer></script>
+</head>
+<body onload="pageLoaded()">
+    <nav class="navbar">
+        <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="produkter.html">Produkter</a></li>
+            <li><a href="billeder.html">Billeder</a></li>
+            <li><a href="adresser.html">Adresser</a></li>
+            <li><a href="ordrer.html">Ordrer</a></li>
+            <li><a href="leveringsplan.html">Leveringsplan</a></li>
+        </ul>
+        <button id="user-login" onclick="openLogin()">Login</button>
+        <label class="user-name" id="user-name"></label>
+    </nav>
+
+    <div class="title1">
+        <p id="title1">PRODUKT BILLEDER</p>
+    </div>
+
+    <div class="nb">
+        <span>N.B.:</span>
+        <span>Et slettet billede kan ikke genskabes - eneste mulighed er at tilføje det igen.</span>
+        <span>Optimal størrelse på et produkt billede er 180x120 pixels</span>
+    </div>
+
+    <div class="images-wrap"></div>
+        <div class="image-container">
+        </div>
+    </div>
+
+    <div class="title2">
+        <p id="title2">UPLOAD</p>
+    </div>
+
+    <div class="new-image-wrap">
+        <div class="upload-container">
+            <form class="new-image-form" id="uploadForm">
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept="image/*" onchange="fileChanged()" required></input>
+                </div>
+                <img class="preview" id="preview" alt="Forhåndsvisning af billede"></img>
+                <button id="submitBtn" onclick="addImage()">Tilføj billede</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-login" id="modal-login">
+        <div class="modal-login-body">
+            <span class="modal-close" id="modal-close" onclick="closeLogin()">&times;</span>
+            <h2>Login</h2>
+            <input id="user" type="text" placeholder="Initialer"></input>
+            <input id="pass" type="password" placeholder="Adgangskode"></input>
+            <button type="submit" class="login-button" id="login-button" onclick="userLogin()">Login</button>
+        </div>
+    </div>
+</body>
+</html>

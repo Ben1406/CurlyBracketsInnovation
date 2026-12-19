@@ -12,7 +12,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseMySQL(Globals.dbConnectionString()));
+    options.UseMySQL(Globals.DbConnectionString()));
 
 builder.Services.AddSingleton<SedlerFactory>();
 

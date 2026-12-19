@@ -81,6 +81,7 @@ async function userLogin()
     {
         alert("Initialer eller adgangskode er forkert");
         showUsername();
+        displayDashbord();
         return;
     }
 

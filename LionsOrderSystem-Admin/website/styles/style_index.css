@@ -80,11 +80,6 @@ body {
     color: black;
 }
 
-.lions-logo {
-    height: 120px;
-    width: 120px;
-}
-
 .modal-login {
     position: fixed;
     inset: 0;

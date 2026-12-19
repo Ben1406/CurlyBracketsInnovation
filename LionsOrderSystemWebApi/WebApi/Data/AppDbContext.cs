@@ -20,7 +20,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .AddJsonFile("appsettings.json")
             .Build();
 
-        var connectionString = Globals.dbConnectionString();
+        var connectionString = Globals.DbConnectionString();
         optionsBuilder.UseMySQL(connectionString);
     }
 }

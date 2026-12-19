@@ -236,7 +236,7 @@ async function fillLogoList()
     const prodBilledenavn = document.getElementsByClassName("prod-billedenavn")[0];
     prodBilledenavn.innerHTML = "";
 
-    await fetch(getFetchPrefix() + '/api/Files/GetListOfFiles')
+    await fetch(getFetchPrefix() + '/api/Files/GetListOfImageFiles')
     .then(res => { return res.json(); })
     .then(data => data.forEach(data => {
         const logoOption = document.createElement("option");

@@ -8,24 +8,23 @@ namespace WebApi.Controllers;
 [Route("[controller]")]
 public class FilesController() : ControllerBase
 {
-    [HttpGet("GetListOfFiles")]
-    public async Task<ActionResult<List<Files>>> GetListOfFiles()
+    [HttpGet("GetListOfImageFiles")]
+    public async Task<ActionResult<List<Files>>> GetListOfImageFiles()
     {
         try
         {
-            string webFolder = Globals.imageFilesPath();
-            Log.Write("WebFolder: " + webFolder);
+            string webFolder = Globals.ImageFilesPath();
+            var files = Directory.EnumerateFiles(webFolder)
+                .Where(file => _allowedExtensions.Contains(Path.GetExtension(file)))
+                .Select(file => new Files { Name = Path.GetFileName(file) })
+                .ToList();
 
-            var fileNames = Directory.GetFiles(webFolder).Select(Path.GetFileName).ToList();
-
-            var files = new List<Files>();
-            foreach (var file in fileNames)
-            {
-                if (!string.IsNullOrEmpty(file))
-                {
-                    files.Add(new Files() { Name = file });
-                }
-            }
+            files.RemoveAll(f => f.Name.Equals("empty.png", StringComparison.OrdinalIgnoreCase));
+            files.RemoveAll(f => f.Name.Equals("basket.png", StringComparison.OrdinalIgnoreCase));
+            files.RemoveAll(f => f.Name.Equals("lions_logo.png", StringComparison.OrdinalIgnoreCase));
+            files.RemoveAll(f => f.Name.Equals("have_grp.png", StringComparison.OrdinalIgnoreCase));
+            files.RemoveAll(f => f.Name.Equals("grillsennep_grp.png", StringComparison.OrdinalIgnoreCase));
+            files.RemoveAll(f => f.Name.Equals("julesennep_grp.png", StringComparison.OrdinalIgnoreCase));
 
             return Ok(files);
         }
@@ -36,44 +35,72 @@ public class FilesController() : ControllerBase
         }
     }
 
-    //[HttpPost("UploadImage")]
-    //[RequestSizeLimit(10_485_760)]
-    //public async Task<ActionResult> UploadImage(IFormFile? file)
-    //{
-    //    try
-    //    {
-    //        if (file is null || file.Length == 0)
-    //        {
-    //            return BadRequest(new { message = "No file uploaded." });
-    //        }
+    [HttpDelete("DeleteImageFile")]
+    public async Task<ActionResult<bool>> DeleteImageFile(string filnavn)
+    {
+        try
+        {
+            string webFolder = Globals.ImageFilesPath();
+            string safeFileName = Path.GetFileName(filnavn);
+            string extension = Path.GetExtension(safeFileName);
+            if (!_allowedExtensions.Contains(extension))
+            {
+                return await Task.FromResult(BadRequest(false));
+            }
 
-    //        if (!AllowedMimeTypes.Contains(file.ContentType))
-    //        {
-    //            return BadRequest(new { message = "Invalid image format." });
-    //        }
+            string fullPath = Path.Combine(webFolder, safeFileName);
+            if (System.IO.File.Exists(fullPath))
+            {
+                System.IO.File.Delete(fullPath);
+            }
 
-    //        var webRoot = env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-    //        var uploadPath = Path.Combine(webRoot, "website/images");
+            return await Task.FromResult(Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under DeleteImageFile: {ex}");
+            return NotFound("Fejlede under DeleteImageFile");
+        }
+    }
 
-    //        var safeFileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
-    //        var fullPath = Path.Combine(uploadPath, safeFileName);
+    [HttpPost("UploadImage")]
+    [RequestSizeLimit(10_485_760)]
+    public async Task<ActionResult> UploadImage(IFormFile? fil)
+    {
+        try
+        {
+            if (fil == null || fil.Length == 0)
+            {
+                return BadRequest("Ingen fil valgt.");
+            }
 
-    //        await using var stream = new FileStream(fullPath, FileMode.Create);
-    //        await file.CopyToAsync(stream);
+            string webFolder = Globals.ImageFilesPath();
 
-    //        return Ok(new { fileName = safeFileName });
-    //    }
-    //    catch (Exception ex)
-    //    {
-    //        Log.Write($"Fejlede under UploadImage: {ex}");
-    //        return NotFound("Fejlede under UploadImage");
-    //    }
-    //}
+            string safeFileName = Path.GetFileName(fil.FileName);
+            string extension = Path.GetExtension(safeFileName);
+            if (!_allowedExtensions.Contains(extension))
+            {
+                return BadRequest("Filtypen er ikke tilladt.");
+            }
 
-    //private static readonly string[] AllowedMimeTypes =
-    //[
-    //    "image/jpeg",
-    //    "image/png",
-    //    "image/webp"
-    //];
+            Directory.CreateDirectory(webFolder);
+            string fullPath = Path.Combine(webFolder, safeFileName);
+            using (var stream = new FileStream(fullPath, FileMode.Create))
+            {
+                await fil.CopyToAsync(stream);
+            }
+
+            return Ok(new { fileName = safeFileName });
+        }
+        catch (Exception ex)
+        {
+            Log.Write($"Fejlede under UploadImage: {ex}");
+            return NotFound("Fejlede under UploadImage");
+        }
+    }
+
+    private HashSet<string> _allowedExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ".jpg", ".jpeg", ".png", ".gif", ".webp", ".bmp", ".svg"
+    };
 }

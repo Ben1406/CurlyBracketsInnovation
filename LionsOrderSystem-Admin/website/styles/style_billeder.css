@@ -1,0 +1,302 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto&display=swap");
+
+:root {
+    --base-clr: #11121a;
+    --line-clr: #42434a;
+    --hover-clr: #222533;
+    --text-clr: #e6e6ef;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-family: "Poppins", sans-serif;
+    line-height: 1.5rem;
+}
+
+a {
+    color: var(--text-clr);
+    text-decoration: none;
+}
+
+body {
+    display: grid;
+    grid-template-rows: 60px auto auto auto auto auto 1fr;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: var(--base-clr);
+    color: var(--text-clr);
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    align-items: center;
+    background-color: var(--line-clr);
+}
+
+.navbar ul {
+    list-style-type: none;
+    background-color: var(--line-clr);
+}
+
+.navbar li {
+    float: left;
+}
+
+.navbar a {
+    padding-left: 25px;
+    padding-right: 25px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.navbar a:hover {
+    background-color: var(--hover-clr);
+}
+
+.navbar button {
+    width: 80px;
+    padding: 8px;
+    margin-left: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    border-radius: 8px;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    transition: 0.5s ease;
+}
+
+.navbar button:hover {
+    background: white;
+    color: black;
+}
+
+.title1 {
+    display: block;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.nb {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.nb span {
+    text-align: center;
+    width: auto;
+    font-size: 12px;
+}
+
+.title2 {
+    display: block;
+    margin-top: 50px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.modal-login {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-login.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-login-body {
+    width: 320px;
+    padding: 28px;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    color: white;
+    position: relative;
+    transform: scale(0.92) translateY(20px);
+    opacity: 0;
+}
+
+.modal-login.active .modal-login-body {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.modal-close {
+    position: absolute;
+    right: 12px;
+    top: 8px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.modal-login-body h2 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-login-body input {
+    width: 298px;
+    padding: 11px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    outline: none;
+    transition: 0.2s;
+}
+
+.modal-login-body input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.modal-login-body input::focus {
+    border-color: #ffd54f;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.login-button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #ffd54f;
+    color: black;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.images-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-container {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(144px, auto));
+    justify-content: center;
+}
+
+.image-box {
+    display: grid;
+    grid-template-rows: auto auto auto;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    margin: 12px 12px 12px 0px;
+    width: 148px;
+}
+
+.image-box button {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 2px 36px 6px 36px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: steelblue;
+    color: white;
+    cursor: pointer;
+}
+
+.image-box button:hover {
+    background: orange;
+}
+
+.image-item {
+    margin: 12px 12px 0px 12px;
+    height: 180px;
+    width: 120px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+}
+
+.span-item {
+    font-size: 10px;
+    text-align: center;
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.new-image-wrap {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: top;
+}
+
+.upload-container {
+    padding: 4px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+.file-input-wrapper {
+    margin: 4px 0;
+}
+
+.file-input-wrapper input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+.new-image-form button {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: steelblue;
+    color: white;
+    padding: 6px 6px;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.new-image-form button:hover {
+    background-color: orange;
+}
+
+.new-image-form button:disabled {
+    background-color: #99c2eb;
+    cursor: not-allowed;
+}
+
+.preview {
+    display: none;
+    margin: 12px 90px 12px 90px;
+    height: 180px;
+    width: 120px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+}
