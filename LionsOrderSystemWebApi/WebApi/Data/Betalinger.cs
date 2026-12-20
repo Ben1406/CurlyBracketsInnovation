@@ -13,6 +13,5 @@ public class Betalinger
 
     public bool bank { get; set; }
     public bool mobilepay { get; set; }
-    public bool kreditkort { get; set; }
     public bool kontant { get; set; }
 }

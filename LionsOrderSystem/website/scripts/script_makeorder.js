@@ -65,7 +65,6 @@ async function displayOrder() {
 
     var bank = 0;
     var mobilepay = 0;
-    var kreditkort = 0;
     var kontant = 0;
 
     await fetch(getFetchPrefix() + '/api/Payment/GetPayment/1')
@@ -73,7 +72,6 @@ async function displayOrder() {
     .then(data => {
         bank = data.bank;
         mobilepay = data.mobilepay;
-        kreditkort = data.kreditkort;
         kontant = data.kontant;
     });
 
@@ -82,8 +80,6 @@ async function displayOrder() {
     bankOption.hidden = !bank;
     const mobilepayOption = paymentSelector.querySelector('option[value="mobilepay"]');;
     mobilepayOption.hidden = !mobilepay;
-    const creditcardOption = paymentSelector.querySelector('option[value="kreditkort"]');;
-    creditcardOption.hidden = !kreditkort;
     const cashOption = paymentSelector.querySelector('option[value="kontant"]');;
     cashOption.hidden = !kontant;
 }

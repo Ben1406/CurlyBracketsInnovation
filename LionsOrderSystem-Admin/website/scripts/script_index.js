@@ -250,7 +250,6 @@ async function updatePayment()
 {
     var bank = 0;
     var mobilepay = 0;
-    var kreditkort = 0;
     var kontant = 0;
 
     await fetch(getFetchPrefix() + '/api/Payment/GetPayment/1')
@@ -258,7 +257,6 @@ async function updatePayment()
     .then(data => {
         bank = data.bank;
         mobilepay = data.mobilepay;
-        kreditkort = data.kreditkort;
         kontant = data.kontant;
     });
 
@@ -272,12 +270,7 @@ async function updatePayment()
     payMobilepay.checked = mobilepay;
     payLabelMobilepay.style.color = mobilepay ? 'green' : 'white';
     payLabelMobilepay.style.fontWeight = mobilepay ? 'bold' : 'normal';
-    const payCreditcard = document.getElementsByClassName("pay-input")[2];
-    const payLabelCreditcard = document.getElementById("pay-label-kreditkort");
-    payCreditcard.checked = kreditkort;
-    payLabelCreditcard.style.color = kreditkort ? 'green' : 'gray';
-    payLabelCreditcard.style.fontWeight = kreditkort ? 'bold' : 'normal';
-    const payCash = document.getElementsByClassName("pay-input")[3];
+    const payCash = document.getElementsByClassName("pay-input")[2];
     const payLabelCash = document.getElementById("pay-label-kontant");
     payCash.checked = kontant;
     payLabelCash.style.color = kontant ? 'green' : 'white';
@@ -346,9 +339,6 @@ async function editPayment()
     const payLabelMobilepay = document.getElementById("pay-label-mobilepay");
     payLabelMobilepay.style.color = 'white';
     payLabelMobilepay.style.fontWeight = 'normal';
-    const payLabelCreditcard = document.getElementById("pay-label-kreditkort");
-    payLabelCreditcard.style.color = 'gray';
-    payLabelCreditcard.style.fontWeight = 'normal';
     const payLabelCash = document.getElementById("pay-label-kontant");
     payLabelCash.style.color = 'white';
     payLabelCash.style.fontWeight = 'normal';
@@ -356,33 +346,29 @@ async function editPayment()
     const payEdit = document.getElementById("pay-edit");
     const payBank = document.getElementsByClassName("pay-input")[0];
     const payMobilepay = document.getElementsByClassName("pay-input")[1];
-    const payCreditcard = document.getElementsByClassName("pay-input")[2];
-    const payCash = document.getElementsByClassName("pay-input")[3];
+    const payCash = document.getElementsByClassName("pay-input")[2];
     if (payBank.disabled == true) {
         payBank.disabled = false;
         payMobilepay.disabled = false;
-        //payCreditcard.disabled = false;
         payCash.disabled = false;
         payEdit.textContent = "Gem";
 
     } else {
-        await savePayment(1, payBank.checked, payMobilepay.checked, payCreditcard.checked, payCash.checked);
+        await savePayment(1, payBank.checked, payMobilepay.checked, payCash.checked);
         payBank.disabled = true;
         payMobilepay.disabled = true;
-        //payCreditcard.disabled = true;
         payCash.disabled = true;
         payEdit.textContent = "Rediger";
         updatePayment();
     }
 }
 
-async function savePayment(id, bank, mobilepay, creditcard, cash)
+async function savePayment(id, bank, mobilepay, cash)
 {
     const newpayment = {
         id: id,
         bank: bank,
         mobilepay: mobilepay,
-        kreditkort: creditcard,
         kontant: cash
     };
 

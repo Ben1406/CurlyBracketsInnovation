@@ -43,7 +43,6 @@ public class PaymentController : ControllerBase
 
             dbBetaling.bank = betaling.bank;
             dbBetaling.mobilepay = betaling.mobilepay;
-            dbBetaling.kreditkort = betaling.kreditkort;
             dbBetaling.kontant = betaling.kontant;
             await _dbContext.SaveChangesAsync();
 
