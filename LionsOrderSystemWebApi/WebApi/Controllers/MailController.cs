@@ -30,6 +30,11 @@ public class MailController : ControllerBase
                 return NotFound($"Fandt ingen ordre/ordrelinjer på ordrenr. {sendMail.ordreid}");
             }
 
+            if (string.IsNullOrEmpty(ordre.mail))
+            {
+                return await Task.FromResult(Ok(false));
+            }
+
             var leveringstekst = _dbContext.Tekster.FirstOrDefault(t => t.id == 1);
             var afhentningstekst = _dbContext.Tekster.FirstOrDefault(t => t.id == 2);
             var betaling = _dbContext.Betalinger.FirstOrDefault(t => t.id == 1);
@@ -255,7 +260,7 @@ public class MailController : ControllerBase
             }
 
             Log.Write($"Mail sendt til {ordre?.mail} ({ordre?.navn})");
-            return true;
+            return await Task.FromResult(Ok(true));
         }
         catch (Exception ex)
         {

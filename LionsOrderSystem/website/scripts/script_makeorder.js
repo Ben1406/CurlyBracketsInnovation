@@ -183,7 +183,7 @@ async function confirmOrder() {
     }
 
     const validateEmail = mailValue.toLowerCase().match(/\S+@\S+\.\S+/)
-    if (mailValue != validateEmail)
+    if (mailValue.length > 0 && mailValue != validateEmail)
     {
         alert("Ugyldig mailadresse");
         return;
